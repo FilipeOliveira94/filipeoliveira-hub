@@ -29,6 +29,7 @@ Language, size and risk, and model policy: `~/.agents/claude/workflow.md` (repo 
 - **Language:** English for everything; site content always in a PT and EN pair (§6).
 - **Hi risk here:** the deploy workflow and the assets deploy key (D-021); content claims without a source (§6); anything that could publish a photo, a phone number or a CV file.
 - **Model exceptions:** none
+- **Shared resources:** the `make dev` server (Astro's port 4321; Astro moves to the next free port when it is taken, so use the URL it prints). Everything else is per worktree: `dist/`, `.assets/`, `.lighthouseci/`, and the axe and Lighthouse servers, which take a free port.
 
 ## 4. Required workflow
 
@@ -37,7 +38,7 @@ For each issue:
 1. Read `PROJECT_STATUS.md`, the issue in `ROADMAP.md` and the related decisions in `DECISIONS.md`.
 2. Check dependencies, assumptions, risks and the issue's acceptance criterion.
 3. Check the issue's Size and Risk (section 4.1) and plan it. Above Sm + Lo, present the plan and wait for Filipe's approval before editing files.
-4. Create a branch for the issue from an up-to-date `main` (section 5).
+4. Work in the thread's own git worktree, on a new branch for the issue from an up-to-date `main` (section 5).
 5. Implement the smallest coherent increment that meets the acceptance.
 6. Run the issue's checks (`make check`, `make build` and whatever the acceptance asks for) and read the result.
 7. Fix regressions caused by the change.
@@ -54,6 +55,7 @@ An entry point of the issue that was not run is not verified. Say which one and 
 ### 4.1 Size and risk
 
 - Every issue carries a Size (Sm, Md, Lg) and a Risk (Lo, Med, Hi) on the scale in `~/.agents/claude/workflow.md`. Ratings go in the roadmap's "Expected/Seen Risk" and "Expected/Seen Size" columns (format in the same file); until an issue has one, Claude rates it in the plan.
+- The roadmap changes twice per phase ("Size and risk" in `workflow.md`). The first issue of a phase rates every unrated issue of the phase and writes those expected halves. Other issue PRs leave the roadmap's rows alone; the plan rating, a raised rating and the seen rating go to the change ledger through `change-ledger finish`, and the PR text states them. The phase's last open issue records its seen rating with `change-ledger set`, runs `change-ledger roadmap --write` and sets the Status of the phase's issues. Exception: when Filipe changes an issue's scope in feedback, its PR updates that issue's row.
 - **Sm + Lo:** Claude plans and implements straight through to the PR.
 - **Anything else:** Claude plans and **stops**: it presents the plan in the thread and waits for Filipe's approval before touching code. Approval arrives in the same thread, sometimes with adjustments; apply them before implementing.
 - **Hi risk or Lg size:** the thread runs at Opus high effort, set when it starts; Claude never switches its model or effort by itself; a switch happens only when Filipe decides it. An Lg plan says whether to split the issue.
@@ -61,7 +63,8 @@ An entry point of the issue that was not run is not verified. Say which one and 
 
 ## 5. Git and delivery
 
-- From phase 0 on, all work is **branch + PR per issue**. One branch per issue, one PR per issue.
+- From phase 0 on, all work is **branch + PR per issue**. One branch per issue, one PR per issue, one T3 thread per issue.
+- Each issue thread works in its own git worktree, never in the main checkout; a thread that finds itself in the main checkout moves into a worktree before its first edit (`issue-cycle`, step 2). Never switch the branch of a checkout you did not create.
 - Filipe's order to implement authorizes Claude in T3 to commit, push **only the issue branch**, open the PR and read the CI. Nobody but Filipe pushes to `main`.
 - Merge is Filipe's; GitHub deletes the merged branch automatically. No agent or bot merges, deletes a branch or pushes to `main`.
 - Use Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `ci:`, `refactor:`).
@@ -125,7 +128,7 @@ Filipe makes the final decisions and approves significant changes.
 
 Before the closing commit, on the issue branch, check each item and update only what the verified evidence supports:
 
-- `ROADMAP.md`: the issue status, a Changelog line, the Last updated date, and the seen half of its Risk and Size.
+- `ROADMAP.md`: only at the phase's start and end (§4.1). The first issue of a phase writes the expected ratings of the phase's unrated issues. The phase's last open issue runs `change-ledger roadmap --write` for the seen halves and sets the Status of the phase's issues; those two PRs also add a Changelog line and update the Last updated date. Any other issue PR leaves `ROADMAP.md` alone and gives its seen rating to `change-ledger finish`.
 - `PROJECT_STATUS.md`: the phase table, Next work consistent with the acceptance, and the Last updated date.
 - `docs/status-log.md`: a new entry with what was done and what the checks showed.
 - `DECISIONS.md`: a decision changes state, or gets a value in the Implemented column, only with evidence from a verified issue.
