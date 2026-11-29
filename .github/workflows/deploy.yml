@@ -128,6 +128,11 @@ jobs:
       # job-seeking sentence; with the deploy key, the four grid photos (I-11).
       - name: Check the home pages
         run: npm run home -- ${{ env.REQUIRE_PHOTOS == 'true' && '--require-photos' || '' }}
+      # Canonical, Open Graph, JSON-LD, sitemap.xml and robots.txt (I-17).
+      - name: Check the search metadata
+        run: npm run seo
+        env:
+          BASE_PATH: /
       - name: Accessibility (axe, light and dark)
         run: npm run axe
         env:
@@ -154,6 +159,10 @@ jobs:
         run: npm run links
         env:
           BASE_PATH: /filipeoliveira-hub
+      - name: Check the search metadata under the project path
+        run: npm run seo
+        env:
+          BASE_PATH: /filipeoliveira-hub
 
       # The build that is published, with the URL and base path GitHub Pages
       # reports. An empty base path (custom domain) means the root.
@@ -165,6 +174,12 @@ jobs:
       - name: Check links in the published build
         run: npm run links
         env:
+          BASE_PATH: ${{ needs.pages-config.outputs.base_path || '/' }}
+      # The canonical, og:url and sitemap URLs carry the domain (I-17, I-23).
+      - name: Check the search metadata in the published build
+        run: npm run seo
+        env:
+          SITE_URL: ${{ needs.pages-config.outputs.origin }}
           BASE_PATH: ${{ needs.pages-config.outputs.base_path || '/' }}
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

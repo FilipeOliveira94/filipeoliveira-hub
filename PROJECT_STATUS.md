@@ -26,10 +26,11 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 ## Next work
 
 1. **I-31 scheduled run** — Monday 2026-11-30, 09:00 UTC: check that the first scheduled run of `deploy.yml` fetched the activity ("Fetch the GitHub activity" step) and deployed. The push runs already fetch it (799 commits and 217 PRs on 2026-11-29).
-2. **Phase 1 exit** — checked live on 2026-11-29: the PT and EN home pages serve the hero, the four photos, the counter and the experience in light and dark. One gap: on `/en/` the header logo still reads "Engenheiro de Dados & Software", because the subtitle is text inside `fi-logo-light.svg`. Fix it, then close the phase.
-3. **Phase 2** — I-12 (diagram component), I-13 (case study template, `docs/case-template.md`) and I-15 (projects page) delivered. Next: I-17 (SEO), which does not depend on Filipe's answers; I-14 can start its questions
-4. **Filipe: Data Studio dashboards** — reconnect the data source of Course Sales and IT Management; their project cards get their links back then (I-15).
-5. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered at any time. A case written there can be linked from its consulting card on the projects page (I-15).
+2. **Phase 1 exit** — checked live on 2026-11-29: the PT and EN home pages serve the hero, the four photos, the counter and the experience in light and dark. The one gap, the `/en/` header logo reading "Engenheiro de Dados & Software", is fixed in the I-17 PR with the EN lockup of assets PR #10; check it live after that merge, then close the phase.
+3. **Phase 2** — I-12 (diagram component), I-13 (case study template, `docs/case-template.md`), I-15 (projects page) and I-17 (SEO) delivered. Next: I-14 can start its questions to Filipe. The header "Cases" link and a cases index come with the first published case (I-14).
+4. **I-17 after merge** — run the structured-data validator (validator.schema.org and Google's Rich Results Test) on the live `/` and `/en/`, and record the result in `docs/status-log.md`.
+5. **Filipe: Data Studio dashboards and project images** — reconnect the data source of Course Sales and IT Management, so their cards get their links back; generate the consulting cards' images from the I-15 prompts (I-15).
+6. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered at any time. A case written there is linked from its consulting card on the projects page (I-15).
 
 ---
 

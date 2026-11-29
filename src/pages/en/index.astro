@@ -2,6 +2,7 @@
 // EN home page; its PT pair is ../index.astro (D-003). The English title is
 // D-022's, reviewed by Filipe with the other English texts (I-18).
 import Home from '../../components/Home.astro';
+import { t } from '../../i18n/ui';
 ---
 
-<Home title="Data & Software Engineer" />
+<Home title={t('en').jobTitle} />
