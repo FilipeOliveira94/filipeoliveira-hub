@@ -15,6 +15,7 @@ const pt = {
   name: 'Português',
   contact: 'Contato',
   email: 'E-mail',
+  yearsExperience: 'anos de experiência',
 } as const;
 
 export type UiKey = keyof typeof pt;
@@ -30,6 +31,7 @@ const en: Record<UiKey, string> = {
   name: 'English',
   contact: 'Contact',
   email: 'E-mail',
+  yearsExperience: 'years of experience',
 };
 
 export const ui: Record<Lang, Record<UiKey, string>> = { 'pt-BR': pt, en };

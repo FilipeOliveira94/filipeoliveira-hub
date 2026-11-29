@@ -4,6 +4,18 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-28 — Years counter (I-09)
+
+Branch `feat/i-09-years-counter`. Sm + Lo, implemented straight through (D-009).
+
+- `src/lib/years.ts`: `CAREER_START = '2019-09-01'` and `yearsSince(start, today)`, full years that turn on the anniversary day. It takes YYYY-MM-DD strings or a `Date` read in local time, so the browser uses the visitor's date.
+- `src/components/YearsCounter.astro`: renders `yearsSince(CAREER_START)` at build time in a `data-years-since` span; a small script, inlined by Astro, recomputes it on load. The placeholder home pages show it with "anos de experiência" / "years of experience" (new `yearsExperience` key in `ui.ts`). I-11 places it in the real home page.
+- `years.test.mjs`: 2026-08-31 → 6, 2026-09-01 → 7, 2026-11-15 → 7, plus edge cases, local-time `Date` input and a malformed date. Another test scans `src/content`, `pages`, `components`, `i18n` and `layouts` for a number followed by "anos" or "years" and finds none.
+- Browser, with `astro preview` and Chromium: `/` shows 7 with the real date and 8 with the clock set to 2027-09-02; `/en/` shows 7 at 2027-08-31.
+- Checks: `make verify` passes (ESLint, `astro check`, 88 unit tests, docs-lint, image check, links at `/` and `/filipeoliveira-hub`, pairs, axe light and dark on 4 pages, Lighthouse assertions). Seen rating: Lo risk, Sm size.
+
+---
+
 ### 2026-11-28 — Collections and schemas (I-08)
 
 Branch `feat/i-08-collections`. Plan approved by Filipe as proposed.
