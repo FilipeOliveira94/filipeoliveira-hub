@@ -1,0 +1,59 @@
+---
+# Sample of the case study template (I-13). A draft: it is never published;
+# `make case-sample` and `astro dev` build it. Every text is a placeholder
+# that says what the section holds (docs/case-template.md).
+title: Sample case study
+summary: Sample text of the template. In one or two sentences, this says what the problem was and what the project achieved.
+variant: full
+date: 2026-11-29
+role: Sample role (what I did in the project)
+stack: [Technology A, Technology B, Technology C]
+metrics:
+  - value: '00%'
+    label: sample number
+    source: docs/case-template.md
+  - value: '0'
+    label: another sample number
+    source: docs/case-template.md
+links:
+  - kind: repo
+    url: https://github.com/FilipeOliveira94/filipeoliveira-hub
+draft: true
+---
+
+import Diagram from '../../../components/Diagram.astro';
+
+## Context and problem
+
+Sample text. This section says who had the problem, why it mattered and what existed before the project.
+
+## Constraints
+
+Sample text. Deadline, budget, available data, rules and any limit that shaped the solution.
+
+## Architecture
+
+Sample text. A context diagram and a flow diagram, each with its text summary next to it. The diagram below is the one from I-12, used only to show the component.
+
+<Diagram
+  name="deploy-flow"
+  title="Site build and deploy"
+  description="Flow of the deploy.yml workflow, from the checks to publishing on GitHub Pages."
+  summary={'Every push, pull request or weekly run runs lint, astro check and the tests, builds the site with astro build and checks the links, the PT/EN pairs, accessibility with axe and Lighthouse.\n\nOnly runs on main publish to GitHub Pages. On a pull request the flow ends at the checks.'}
+/>
+
+## Decisions and trade-offs
+
+Sample text. Each decision has its own subheading.
+
+### Sample decision
+
+What was chosen, the alternatives that were ruled out and why.
+
+## Results
+
+Sample text. Each number appears in the summary block with its source: a file in the repository, a document or Filipe's answer recorded in the issue.
+
+## What I would do differently
+
+Sample text. What would change, given what is known today.

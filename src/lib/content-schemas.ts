@@ -27,22 +27,37 @@ const year = z.number().int().min(1900).max(2100);
 /** A number shown in a case study, with where it comes from. */
 export const metric = z.strictObject({ value: text, label: text, source });
 
-/** Frontmatter of a case study (one MDX file per language). */
-export const caseSchema = z.strictObject({
-  title: text,
-  summary: text,
-  // `short` is the professional case study of I-32 (D-028).
-  variant: z.enum(['full', 'short']),
-  date: z.coerce.date(),
-  tags: z.array(text).default([]),
-  metrics: z.array(metric).default([]),
-  draft: z.boolean().default(false),
-});
-
 // An external https URL, or a site path that goes through the base path
 // helper when rendered (I-01).
 const href = z.string().regex(/^(https:\/\/\S+|\/\S*)$/, 'Use an https:// URL or a site path starting with "/"');
 const link = z.strictObject({ kind: z.enum(['repo', 'report', 'live', 'case']), url: href });
+
+/**
+ * Frontmatter of a case study (one MDX file per language). The template
+ * (I-13, docs/case-template.md) renders the summary block from title,
+ * summary, role, stack and metrics, and the links section from `links`; the
+ * other sections are `##` headings of the body, checked by
+ * src/lib/case-sections.ts.
+ */
+export const caseSchema = z
+  .strictObject({
+    title: text,
+    summary: text,
+    // `short` is the professional case study of I-32 (D-028).
+    variant: z.enum(['full', 'short']),
+    date: z.coerce.date(),
+    role: text,
+    stack: z.array(text).min(1),
+    tags: z.array(text).default([]),
+    metrics: z.array(metric).default([]),
+    links: z.array(z.strictObject({ kind: z.enum(['repo', 'report', 'live']), url: href })).default([]),
+    draft: z.boolean().default(false),
+  })
+  // A short case links to something public only when there is one (I-32).
+  .refine((c) => c.variant === 'short' || c.links.length > 0, {
+    message: 'A full case study needs at least one link',
+    path: ['links'],
+  });
 
 /**
  * An entry of projects.yaml (D-029). `image` is Astro's image() helper in the

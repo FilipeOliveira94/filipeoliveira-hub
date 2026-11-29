@@ -1,0 +1,59 @@
+---
+# Sample of the case study template (I-13). A draft: it is never published;
+# `make case-sample` and `astro dev` build it. Every text is a placeholder
+# that says what the section holds (docs/case-template.md).
+title: Estudo de caso de exemplo
+summary: Texto de exemplo do template. Aqui vai, em uma ou duas frases, o problema e o resultado do projeto.
+variant: full
+date: 2026-11-29
+role: Papel de exemplo (o que eu fiz no projeto)
+stack: [Tecnologia A, Tecnologia B, Tecnologia C]
+metrics:
+  - value: '00%'
+    label: número de exemplo
+    source: docs/case-template.md
+  - value: '0'
+    label: outro número de exemplo
+    source: docs/case-template.md
+links:
+  - kind: repo
+    url: https://github.com/FilipeOliveira94/filipeoliveira-hub
+draft: true
+---
+
+import Diagram from '../../../components/Diagram.astro';
+
+## Contexto e problema
+
+Texto de exemplo. Esta seção diz quem tinha o problema, por que ele importava e o que existia antes do projeto.
+
+## Restrições
+
+Texto de exemplo. Prazo, orçamento, dados disponíveis, regras e qualquer limite que moldou a solução.
+
+## Arquitetura
+
+Texto de exemplo. Um diagrama de contexto e um diagrama de fluxo, cada um com o resumo em texto ao lado. O diagrama abaixo é o do I-12, usado só para mostrar o componente.
+
+<Diagram
+  name="deploy-flow"
+  title="Build e deploy do site"
+  description="Fluxo do workflow deploy.yml, das verificações à publicação no GitHub Pages."
+  summary={'Cada push, pull request ou execução semanal roda o lint, o astro check e os testes, gera o site com astro build e verifica os links, os pares PT/EN, a acessibilidade com axe e o Lighthouse.\n\nSó as execuções em main publicam no GitHub Pages. Num pull request o fluxo termina nas verificações.'}
+/>
+
+## Decisões e trade-offs
+
+Texto de exemplo. Cada decisão tem o seu subtítulo.
+
+### Decisão de exemplo
+
+O que foi escolhido, as alternativas descartadas e por quê.
+
+## Resultados
+
+Texto de exemplo. Cada número aparece no bloco de resumo com a sua fonte: um arquivo do repositório, um documento ou a resposta do Filipe registrada na issue.
+
+## O que eu faria diferente
+
+Texto de exemplo. O que mudaria com o que se sabe hoje.

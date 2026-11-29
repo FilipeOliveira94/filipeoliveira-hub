@@ -48,6 +48,7 @@ export const HOME: Record<Lang, string> = { 'pt-BR': '/', en: '/en/' };
 
 /**
  * Header links, only to pages that exist (Filipe, I-06). Cases and Projects
- * join when I-13 and I-15 add their pages.
+ * join when their pages have content: Cases with the first published case
+ * (I-14; I-13 adds only the case page), Projects with I-15.
  */
 export const NAV: { key: 'home'; path: Record<Lang, string> }[] = [{ key: 'home', path: HOME }];

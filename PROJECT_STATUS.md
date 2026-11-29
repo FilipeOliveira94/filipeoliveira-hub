@@ -5,7 +5,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | Project | Current |
 | --- | --- |
 | Repository | [FilipeOliveira94/filipeoliveira-hub](https://github.com/FilipeOliveira94/filipeoliveira-hub) |
-| Last updated | 2026-11-29 (America/Sao_Paulo). I-12 delivered: the branded diagram component, the first phase 2 issue |
+| Last updated | 2026-11-29 (America/Sao_Paulo). I-13 delivered: the case study template with the eight sections, a short variant and a draft sample |
 | Current phase | Phase 1 — Identity and home |
 | Phase status | In progress |
 
@@ -27,7 +27,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 
 1. **I-31 scheduled run** — Monday 2026-11-30, 09:00 UTC: check that the first scheduled run of `deploy.yml` fetched the activity ("Fetch the GitHub activity" step) and deployed. The push runs already fetch it (799 commits and 217 PRs on 2026-11-29).
 2. **Phase 1 exit** — checked live on 2026-11-29: the PT and EN home pages serve the hero, the four photos, the counter and the experience in light and dark. One gap: on `/en/` the header logo still reads "Engenheiro de Dados & Software", because the subtitle is text inside `fi-logo-light.svg`. Fix it, then close the phase.
-3. **Phase 2** — I-12 delivered (diagram component). Next: I-13 (case study template), I-15 (projects page) or I-17 (SEO), which do not depend on Filipe's answers.
+3. **Phase 2** — I-12 (diagram component) and I-13 (case study template, `docs/case-template.md`) delivered. Next: I-15 (projects page) or I-17 (SEO), which do not depend on Filipe's answers; I-14 can start its questions to Filipe. The header "Cases" link and a cases index come with the first published case (I-14).
 4. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered at any time.
 
 ---
@@ -60,9 +60,9 @@ Acceptance text of each issue: `ROADMAP.md` → Phase 1. Phase 0 evidence: `docs
 | Validation | Detail |
 | --- | --- |
 | Date | 2026-11-29 |
-| Environment | WSL2, Node 22.23.4, Playwright Chromium |
-| Checks | `ASSETS_DIR=<assets checkout> make verify` passes: ESLint, `astro check` (0 errors), 127 unit tests, docs-lint, the image check, links in both base path modes, PT/EN pairs, the new home check, axe in light and dark on 4 pages, and the Lighthouse assertions (100 in every category on the 4 pages) |
-| Result | I-11 browser proof: 7 statements passed (first fold, header overlay, photo grid and counter, neutral tiles without assets, in PT and EN, light and dark, 1440 and 390 px; no console errors, failed or third-party requests); 1 untested (the CI photo check, which needs the deploy key on GitHub). Evidence in `~/evidence/filipeoliveira-hub/I-11/` |
+| Environment | WSL2, Node 22.23.4, Playwright Chromium 1255 |
+| Checks | `make verify` passes: ESLint, `astro check` (0 errors), 143 unit tests (3 skipped), docs-lint, the image check, links in both base path modes, PT/EN pairs, the home check, axe in light and dark on 4 pages and the Lighthouse assertions. `make case-sample` passes: the drafts build renders the eight sections in order on `/cases/sample/` and `/en/cases/sample/`, and its links, pairs and axe (6 pages, light and dark) pass |
+| Result | I-13 browser proof: 7 statements passed (eight sections in PT and EN, summary block with sources, diagram per theme, 390 px without sideways scroll, home highlight link with drafts on, no case in the published build, no console errors, failed or third-party requests). Evidence in `~/evidence/filipeoliveira-hub/I-13/` |
 
 --- | --- |
 | Date | 2026-11-26 |

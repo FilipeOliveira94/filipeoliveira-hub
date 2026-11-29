@@ -32,6 +32,13 @@ const pt = {
   education: 'Formação',
   languages: 'Idiomas',
   featuredCase: 'Estudo de caso em destaque',
+  caseRole: 'Papel',
+  caseStack: 'Stack',
+  caseResults: 'Resultados',
+  caseSource: 'Fonte',
+  linkRepo: 'Repositório',
+  linkReport: 'Relatório',
+  linkLive: 'Site publicado',
 } as const;
 
 export type UiKey = keyof typeof pt;
@@ -64,6 +71,13 @@ const en: Record<UiKey, string> = {
   education: 'Education',
   languages: 'Languages',
   featuredCase: 'Featured case study',
+  caseRole: 'Role',
+  caseStack: 'Stack',
+  caseResults: 'Results',
+  caseSource: 'Source',
+  linkRepo: 'Repository',
+  linkReport: 'Report',
+  linkLive: 'Live site',
 };
 
 export const ui: Record<Lang, Record<UiKey, string>> = { 'pt-BR': pt, en };
