@@ -24,7 +24,7 @@ const lang = langOf(sitePath);
 const ui = t(lang);
 const canonical = href(sitePath);
 const robots = robotsContent(sitePath);
-const image = href(OG_IMAGE.path);
+const image = href(OG_IMAGE.path[lang]);
 const structured = jsonLd({
   lang,
   homeUrl: href(HOME[lang]),

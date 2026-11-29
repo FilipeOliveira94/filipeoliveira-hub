@@ -15,7 +15,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { htmlPages, normalizeBase, resolveFile } from './lib/dist.mjs';
-import { absoluteUrl, isNoindexPath, sitePathOfPage, sitemapPages } from '../src/lib/seo.mjs';
+import { OG_IMAGE, absoluteUrl, isNoindexPath, sitePathOfPage, sitemapPages } from '../src/lib/seo.mjs';
+import { langOf } from '../src/lib/lang.ts';
 
 const DEFAULT_SITE = 'http://localhost:4321';
 const EXEMPT_PAGES = new Set(['404.html']);
@@ -82,7 +83,9 @@ export async function checkSeo(distDir, site = DEFAULT_SITE, basePath = '/') {
     const image = prop('og:image');
     if (image) {
       const prefix = absoluteUrl(site, base, '/');
-      if (!image.startsWith(prefix)) errors.push(`${page}: og:image ${image} is not on ${prefix}`);
+      const want = absoluteUrl(site, base, OG_IMAGE.path[langOf(sitePath)]);
+      if (image !== want) errors.push(`${page}: og:image ${image} should be ${want}`);
+      else if (!image.startsWith(prefix)) errors.push(`${page}: og:image ${image} is not on ${prefix}`);
       else if (!(await resolveFile(distDir, `/${image.slice(prefix.length)}`))) errors.push(`${page}: og:image ${image} is not in the build`);
     }
     if (!metas.some((m) => m.name === 'twitter:card' && m.content)) errors.push(`${page}: no twitter:card`);

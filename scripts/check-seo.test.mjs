@@ -10,7 +10,10 @@ const SITE = 'https://filipeoliveira-hub.com.br';
 const LD = '{"@context":"https://schema.org","@graph":[{"@type":"WebSite"},{"@type":"Person"}]}';
 
 /** The head BaseHead writes for a page at url, with overrides. */
-function page(url, { canonical = url, image = `${SITE}/og.png`, ld = LD, robots = 'noindex, nofollow', drop = [] } = {}) {
+/** The OG image of a page URL on SITE: /en/og.png for EN pages, /og.png for PT. */
+const imageOf = (url) => `${SITE}${/\/en\//.test(url) ? '/en' : ''}/og.png`;
+
+function page(url, { canonical = url, image = imageOf(url), ld = LD, robots = 'noindex, nofollow', drop = [] } = {}) {
   const og = {
     'og:type': 'website',
     'og:site_name': 'Filipe Oliveira',
@@ -38,6 +41,7 @@ async function build(overrides = {}, { site = SITE, base = '/', sitemap, robots 
   const dir = await mkdtemp(path.join(tmpdir(), 'check-seo-'));
   const files = {
     'og.png': 'png',
+    'en/og.png': 'png',
     '404.html': '',
     'sitemap.xml': sitemap ?? sitemapXml(site, base, PAGES),
     'robots.txt': robots ?? robotsTxt(site, base),
@@ -45,7 +49,7 @@ async function build(overrides = {}, { site = SITE, base = '/', sitemap, robots 
   const prefix = base.replace(/\/$/, '');
   for (const p of PAGES) {
     const sitePath = p === 'index.html' ? '/' : `/${p.slice(0, -'index.html'.length)}`;
-    files[p] = page(`${site}${prefix}${sitePath}`, { image: `${site}${prefix}/og.png` });
+    files[p] = page(`${site}${prefix}${sitePath}`, { image: `${site}${prefix}${sitePath.startsWith('/en/') ? '/en' : ''}/og.png` });
   }
   Object.assign(files, overrides);
   for (const [name, contents] of Object.entries(files)) {
@@ -90,7 +94,16 @@ test('a missing Open Graph tag or Twitter card fails', async () => {
 });
 
 test('an og:image that is not in the build fails', async () => {
-  assert.deepEqual(await errorsOf({ 'og.png': null }), [...PAGES].sort().map((p) => `${p}: og:image ${SITE}/og.png is not in the build`));
+  assert.deepEqual(await errorsOf({ 'en/og.png': null }), [
+    `en/brand/index.html: og:image ${SITE}/en/og.png is not in the build`,
+    `en/index.html: og:image ${SITE}/en/og.png is not in the build`,
+  ]);
+});
+
+test('an EN page that points to the PT image fails', async () => {
+  assert.deepEqual(await errorsOf({ 'en/index.html': page(`${SITE}/en/`, { image: `${SITE}/og.png` }) }), [
+    `en/index.html: og:image ${SITE}/og.png should be ${SITE}/en/og.png`,
+  ]);
 });
 
 test('broken or missing JSON-LD fails', async () => {

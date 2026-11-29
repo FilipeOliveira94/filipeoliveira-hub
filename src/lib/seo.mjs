@@ -15,8 +15,11 @@ export const RELEASED = false;
  */
 export const NOINDEX_PATHS = ['/brand/', '/en/brand/'];
 
-/** The site-wide Open Graph image, made at build time by src/pages/og.png.ts. */
-export const OG_IMAGE = { path: '/og.png', width: 1200, height: 630 };
+/**
+ * The Open Graph image of each language, made at build time from the logo
+ * lockup of that language by src/pages/og.png.ts and src/pages/en/og.png.ts.
+ */
+export const OG_IMAGE = { path: { 'pt-BR': '/og.png', en: '/en/og.png' }, width: 1200, height: 630 };
 
 /** Pages GitHub Pages serves for any path, never listed in the sitemap. */
 const NOT_ROUTES = new Set(['404.html']);
