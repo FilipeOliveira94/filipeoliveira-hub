@@ -5,7 +5,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | Project | Current |
 | --- | --- |
 | Repository | [FilipeOliveira94/filipeoliveira-hub](https://github.com/FilipeOliveira94/filipeoliveira-hub) |
-| Last updated | 2026-11-28 (America/Sao_Paulo). I-09 delivered: dynamic years counter |
+| Last updated | 2026-11-28 (America/Sao_Paulo). I-10 delivered: experience summary |
 | Current phase | Phase 1 — Identity and home |
 | Phase status | In progress |
 
@@ -25,7 +25,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 
 ## Next work
 
-1. **I-10** — the experience summary fills `src/content/experience.yaml` (I-07 and I-08 are delivered).
+1. **I-30** — the hero video and the if/fi moment; it settles first how the build gets the videos.
 2. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered while phase 1 is built.
 
 ---
@@ -39,7 +39,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | I-07 | PT/EN routing | Delivered | `docs/status-log.md` 2026-11-28 (PT/EN routing) |
 | I-08 | Collections and schemas | Delivered | `docs/status-log.md` 2026-11-28 (collections and schemas) |
 | I-09 | Dynamic years counter in data | Delivered | `docs/status-log.md` 2026-11-28 (years counter) |
-| I-10 | Experience summary | Not started | — |
+| I-10 | Experience summary | Delivered | `docs/status-log.md` 2026-11-28 (experience summary) |
 | I-30 | Hero: video and if/fi moment | Not started | — |
 | I-31 | Fi grid with real activity | Not started | — |
 | I-11 | Home page | Not started | — |
@@ -59,7 +59,7 @@ Acceptance text of each issue: `ROADMAP.md` → Phase 1. Phase 0 evidence: `docs
 | --- | --- |
 | Date | 2026-11-28 |
 | Environment | WSL2, Node 22.23.4, Playwright Chromium |
-| Checks | `make verify` passes: ESLint, `astro check` (0 errors), 83 unit tests, docs-lint, the image check, links in both base path modes, PT/EN pairs with `hreflang`, axe in light and dark on 4 pages, and the Lighthouse assertions |
+| Checks | `make verify` passes: ESLint, `astro check` (0 errors), 94 unit tests, docs-lint, the image check, links in both base path modes, PT/EN pairs with `hreflang`, axe in light and dark on 4 pages, and the Lighthouse assertions |
 | Result | `astro build` fails on a case study with a bad `variant`, a case without its EN pair, a metric without `source`, a project `tag` without `en`, an entry without `id` and invalid YAML; a valid case pair and a project with an `image` build (temporary fixtures, removed) |
 
 --- | --- |
