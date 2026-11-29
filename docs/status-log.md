@@ -17,6 +17,19 @@ Branch `feat/i-15-projects`. Med risk, Md size (expected and seen). Plan approve
 
 ---
 
+### 2026-11-29 — Case study template (I-13)
+
+Branch `feat/i-13-case-template`. Lo risk, Md size (expected and seen; about 530 lines of code, tests and config).
+
+- The eight sections come from the PO plan (v3, §7), which lived outside the repository; `docs/case-template.md` now records them with the frontmatter and the authoring rules.
+- `caseSchema` gains `role`, `stack` (at least one) and `links` (`repo`, `report`, `live`); a full case needs at least one link, a short one (I-32) may have none.
+- `src/components/CaseStudy.astro` renders the summary block (section 1: summary, role, stack, metrics with their source) and the links (section 8) from the frontmatter, and the body's `##` sections between them. `src/lib/case-sections.ts` breaks the build when the `##` headings are not exactly those of the variant, in order, in the page's language (full: sections 2-7; short: context, architecture, results). Routes: `/cases/<slug>/` and `/en/cases/<slug>/`.
+- Drafts (Filipe chose option A): `draft: true` cases are built only by `astro dev` or with `SHOW_DRAFTS=true`, into `OUT_DIR` (`dist-drafts/`). `make case-sample` builds the draft sample (`src/content/cases/{pt,en}/sample.mdx`, placeholder text and the I-12 `deploy-flow` diagram) and runs `scripts/check-case-sample.mjs`, links, pairs and axe on it. CI covers the template once I-14 publishes a case; `deploy.yml` is unchanged.
+- The home case highlight links to the case page (`withBase`), and still shows nothing while no case is published.
+- Checks: `make verify` passes (143 unit tests, 3 skipped). `make case-sample` passes (6 pages in axe). Renaming `## Constraints` in the EN sample makes the drafts build exit 1 with `missing section "## Constraints"`. The published build has no `/cases/` page and no highlight. Browser proof with puppeteer on the drafts build: PT and EN, light and dark, 1440 and 390 px; evidence in `~/evidence/filipeoliveira-hub/I-13/`.
+
+---
+
 ### 2026-11-29 — Branded diagram component (I-12)
 
 Branch `feat/i-12-diagram`. Lo risk, Sm size (expected and seen).

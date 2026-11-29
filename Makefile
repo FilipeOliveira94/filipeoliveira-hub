@@ -7,7 +7,7 @@ BASE_PATH ?= /
 CHROME_PATH ?= $(lastword $(wildcard $(HOME)/.cache/ms-playwright/chromium-*/chrome-linux64/chrome))
 export CHROME_PATH
 
-.PHONY: help install dev build activity check lint test links photos pairs home axe lighthouse domain verify docs-lint clean
+.PHONY: help install dev build activity check lint test links photos pairs home axe lighthouse domain verify case-sample docs-lint clean
 
 help: ## Lists the available targets
 	@awk 'BEGIN {FS = ":.*##"; printf "Targets:\n"} /^[a-zA-Z_-]+:.*?##/ { printf "  %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -60,8 +60,14 @@ verify: lint check test docs-lint photos ## Everything CI runs: builds and check
 	$(NPM) run pairs && $(NPM) run home && BASE_PATH=/ $(NPM) run axe && $(NPM) run lighthouse
 	BASE_PATH=/filipeoliveira-hub $(NPM) run build && BASE_PATH=/filipeoliveira-hub $(NPM) run links
 
+case-sample: ## Builds the draft sample case study into dist-drafts/ and checks its sections, links, pairs and axe (I-13)
+	SHOW_DRAFTS=true OUT_DIR=./dist-drafts BASE_PATH=/ $(NPM) run build
+	node scripts/check-case-sample.mjs dist-drafts
+	BASE_PATH=/ node scripts/check-links.mjs dist-drafts && node scripts/check-pairs.mjs dist-drafts
+	BASE_PATH=/ node scripts/check-axe.mjs dist-drafts
+
 docs-lint: ## Checks the Markdown tables (no empty header)
 	python3 scripts/check_markdown_tables.py
 
-clean: ## Removes dist/, .astro/, .lighthouseci/ and WSL Chrome profiles (keeps node_modules)
-	rm -rf dist .astro .lighthouseci ./C:*
+clean: ## Removes dist/, dist-drafts/, .astro/, .lighthouseci/ and WSL Chrome profiles (keeps node_modules)
+	rm -rf dist dist-drafts .astro .lighthouseci ./C:*

@@ -18,7 +18,15 @@ const fails = (schema, data, pathText) => {
 };
 
 const pair = { pt: 'Dados', en: 'Data' };
-const kase = { title: 'T', summary: 'S', variant: 'full', date: '2026-11-28' };
+const kase = {
+  title: 'T',
+  summary: 'S',
+  variant: 'full',
+  date: '2026-11-28',
+  role: 'Data engineer',
+  stack: ['dbt'],
+  links: [{ kind: 'repo', url: 'https://github.com/x/y' }],
+};
 const project = projectSchema(z.string());
 const proj = { id: 'demo', title: 'Demo', group: 'earlier', kind: 'personal', tag: pair };
 const job = { id: 'acme', company: 'Acme', role: pair, start: '2024-05', end: null, source: 'CV' };
@@ -40,6 +48,19 @@ test('invalid case frontmatter fails: bad variant, missing title, unknown key, b
   fails(caseSchema, { ...kase, title: undefined }, 'title');
   fails(caseSchema, { ...kase, titel: 'typo' });
   fails(caseSchema, { ...kase, date: 'yesterday' }, 'date');
+});
+
+test('a case study needs a role and a non-empty stack', () => {
+  fails(caseSchema, { ...kase, role: undefined }, 'role');
+  fails(caseSchema, { ...kase, stack: [] }, 'stack');
+});
+
+test('a full case study needs a link; a short one may have none', () => {
+  fails(caseSchema, { ...kase, links: [] }, 'links');
+  fails(caseSchema, { ...kase, links: undefined }, 'links');
+  ok(caseSchema, { ...kase, variant: 'short', links: undefined });
+  fails(caseSchema, { ...kase, links: [{ kind: 'case', url: '/cases/x/' }] }, 'links.0.kind');
+  fails(caseSchema, { ...kase, links: [{ kind: 'repo', url: 'http://x.y' }] }, 'links.0.url');
 });
 
 test('a project parses and needs both languages in its texts', () => {
