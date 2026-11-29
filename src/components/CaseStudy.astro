@@ -1,0 +1,169 @@
+---
+// The case study template (I-13, docs/case-template.md), shared by the PT and
+// EN routes. It renders the summary block (section 1) from the frontmatter,
+// the body's `##` sections (2-7, or the short variant's three), and the links
+// (8). A body whose sections differ from its variant's breaks the build.
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { checkSections, SECTION_LABELS } from '../lib/case-sections';
+import { type Lang } from '../lib/lang';
+import { withBase } from '../lib/paths';
+import { t as dictionary } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'cases'>;
+  lang: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const { data } = entry;
+const t = dictionary(lang);
+const labels = SECTION_LABELS[lang];
+const { Content, headings } = await render(entry);
+const errors = checkSections(data.variant, lang, headings);
+if (errors.length > 0) {
+  throw new Error(`Case study ${entry.id} (${data.variant}):\n${errors.join('\n')}`);
+}
+const linkLabel = { repo: t.linkRepo, report: t.linkReport, live: t.linkLive };
+---
+
+<BaseLayout title={`${data.title} — Filipe Oliveira`} description={data.summary}>
+  <article class="case">
+    <header>
+      <h1>{data.title}</h1>
+      <p class="lede">{data.summary}</p>
+    </header>
+
+    <section class="summary" aria-labelledby="case-summary">
+      <h2 id="case-summary">{labels.summary}</h2>
+      <dl>
+        <div>
+          <dt>{t.caseRole}</dt>
+          <dd>{data.role}</dd>
+        </div>
+        <div>
+          <dt>{t.caseStack}</dt>
+          <dd>
+            <ul class="stack">{data.stack.map((item) => <li>{item}</li>)}</ul>
+          </dd>
+        </div>
+      </dl>
+      {
+        data.metrics.length > 0 && (
+          <>
+            <h3>{t.caseResults}</h3>
+            <ul class="metrics">
+              {data.metrics.map((m) => (
+                <li>
+                  <span class="value">{m.value}</span>
+                  <span class="label">{m.label}</span>
+                  <span class="source">
+                    {t.caseSource}: {m.source}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+    </section>
+
+    <div class="body">
+      <Content />
+    </div>
+
+    {
+      data.links.length > 0 && (
+        <section class="links" aria-labelledby="case-links">
+          <h2 id="case-links">{labels.links}</h2>
+          <ul>
+            {data.links.map((l) => (
+              <li>
+                <a href={withBase(l.url)}>{linkLabel[l.kind]}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .case {
+    max-width: 46rem;
+    margin: 0 auto;
+  }
+  .lede {
+    font-size: var(--text-md);
+    color: var(--color-text-muted);
+  }
+  .summary {
+    margin: var(--space-6) 0;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  dl {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+  dt {
+    font-weight: var(--weight-bold);
+  }
+  dd {
+    margin: 0;
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-1) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stack li {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-strong);
+    font-size: var(--text-sm);
+  }
+  .summary h2 {
+    margin-top: 0;
+    font-size: var(--text-lg);
+  }
+  .summary h3 {
+    margin-top: var(--space-5);
+    font-size: var(--text-base);
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .metrics li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .value {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+  }
+  .source {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+  .body :global(h2),
+  .links h2 {
+    margin-top: var(--space-7);
+  }
+  .links ul {
+    padding-left: var(--space-5);
+  }
+</style>

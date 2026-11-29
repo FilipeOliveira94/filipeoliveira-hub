@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-drafts/
 .astro/
 # Lighthouse CI reports (I-04), and the Chrome profiles chrome-launcher leaves
 # under a Windows-style name when it runs in WSL.

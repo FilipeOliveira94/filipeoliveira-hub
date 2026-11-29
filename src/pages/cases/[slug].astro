@@ -1,0 +1,10 @@
+---
+// PT case study page; its EN pair is ../en/cases/[slug].astro (D-003, I-13).
+import CaseStudy from '../../components/CaseStudy.astro';
+import { casePaths } from '../../lib/cases';
+
+export const getStaticPaths = () => casePaths('pt-BR');
+const { entry } = Astro.props;
+---
+
+<CaseStudy entry={entry} lang="pt-BR" />
