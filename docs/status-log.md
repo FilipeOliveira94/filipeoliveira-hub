@@ -4,6 +4,17 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-29 — Branded diagram component (I-12)
+
+Branch `feat/i-12-diagram`. Lo risk, Sm size (expected and seen).
+
+- `src/components/Diagram.astro` takes a diagram name, a title, a description and a text summary. It inlines `src/assets/diagrams/<name>/light.svg` and `dark.svg` and shows the one of the current theme with CSS only (the same `prefers-color-scheme` and `data-theme` rules as `tokens.css`), so a page with a diagram loads no diagram JS. The page's title and description replace the SVG's `<title>` and `<desc>`, so the accessible name follows the page language; the title and description sit above the diagram and the summary below it. A wide diagram scrolls inside a focusable region instead of shrinking past 70% of its width.
+- `src/lib/diagrams.ts` breaks the build when a diagram lacks its light or dark version, its title, description or summary, a `role="img"`, a valid `viewBox`, a `<title>` or `<desc>`, or carries a `<script>` or an event handler. Unit tests in `src/lib/diagrams.test.mjs`.
+- Sample on `/brand/` and `/en/brand/`: `deploy-flow`, the `deploy.yml` flow (checks, build, page checks, deploy only from `main`), drawn with the `diagram-design` skill and the `filipe` profile, exported with `export_svg.py --system-fonts`; `verify_geometry.py` and `self_check.py` pass on both versions. The labels are command and product names, the same in PT and EN.
+- Checks: `npm run lint`, `astro check` (0 errors), `npm test` (131 pass), `npm run build`, `links`, `pairs`, `home`, `make axe` (4 pages, light and dark), `photos` and `docs-lint` pass. Removing `dark.svg` or blanking the summary makes `npm run build` exit 1 with the diagram's error. Browser check on `astro preview`: the light SVG shows in light and the dark one in dark; the brand page has only its two existing scripts (language switcher and footer).
+
+---
+
 ### 2026-11-29 — Agent docs aligned with agent-config #15 to #21
 
 Branch `docs/agent-config-sync`, docs only, not a roadmap issue. Lo risk, Sm size.
