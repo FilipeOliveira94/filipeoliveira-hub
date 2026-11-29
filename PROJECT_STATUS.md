@@ -5,7 +5,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | Project | Current |
 | --- | --- |
 | Repository | [FilipeOliveira94/filipeoliveira-hub](https://github.com/FilipeOliveira94/filipeoliveira-hub) |
-| Last updated | 2026-11-28 (America/Sao_Paulo). I-08 delivered: content collections with Zod schemas |
+| Last updated | 2026-11-28 (America/Sao_Paulo). I-09 delivered: dynamic years counter |
 | Current phase | Phase 1 — Identity and home |
 | Phase status | In progress |
 
@@ -25,9 +25,8 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 
 ## Next work
 
-1. **I-09** — the years counter; it depends only on I-01.
-2. **I-10** — the experience summary fills `src/content/experience.yaml` (I-07 and I-08 are delivered).
-3. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered while phase 1 is built.
+1. **I-10** — the experience summary fills `src/content/experience.yaml` (I-07 and I-08 are delivered).
+2. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered while phase 1 is built.
 
 ---
 
@@ -39,7 +38,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | I-06 | Base layout | Verified | `docs/status-log.md` 2026-11-26 (base layout); PR #12 merged |
 | I-07 | PT/EN routing | Delivered | `docs/status-log.md` 2026-11-28 (PT/EN routing) |
 | I-08 | Collections and schemas | Delivered | `docs/status-log.md` 2026-11-28 (collections and schemas) |
-| I-09 | Dynamic years counter in data | Not started | — |
+| I-09 | Dynamic years counter in data | Delivered | `docs/status-log.md` 2026-11-28 (years counter) |
 | I-10 | Experience summary | Not started | — |
 | I-30 | Hero: video and if/fi moment | Not started | — |
 | I-31 | Fi grid with real activity | Not started | — |

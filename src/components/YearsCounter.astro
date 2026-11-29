@@ -1,0 +1,21 @@
+---
+// Years of experience (I-09, D-009): computed at build time, then corrected in
+// the browser so the page stays right between deploys.
+import { CAREER_START, yearsSince } from '../lib/years';
+
+interface Props {
+  start?: string;
+}
+
+const { start = CAREER_START } = Astro.props;
+---
+
+<span data-years-since={start}>{yearsSince(start)}</span>
+
+<script>
+  import { yearsSince } from '../lib/years';
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-years-since]')) {
+    el.textContent = String(yearsSince(el.dataset.yearsSince ?? ''));
+  }
+</script>
