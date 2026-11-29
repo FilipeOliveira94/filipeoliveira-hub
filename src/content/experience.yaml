@@ -1,3 +1,39 @@
 # experience collection (I-08); schema in src/lib/content-schemas.ts.
-# I-10 fills it. Every entry needs a unique id.
-[]
+# I-10: the six entries of Filipe's CV, PT and EN versions; nothing outside it
+# (D-007). src/lib/experience.test.mjs pins these values to the CV.
+- id: stack-data-engineer
+  company: Stack Tecnologias
+  role: { pt: Engenheiro de Dados, en: Data Engineer }
+  start: '2024-05'
+  end: '2026-05'
+  source: CV
+- id: stack-tech-lead
+  company: Stack Tecnologias
+  role: { pt: Tech Lead em Engenharia de Dados, en: Data Engineering Tech Lead }
+  start: '2023-02'
+  end: '2024-04'
+  source: CV
+- id: dnc-data-lead
+  company: Escola DNC
+  role: { pt: Data Lead, en: Data Lead }
+  start: '2022-01'
+  end: '2023-01'
+  source: CV
+- id: dnc-business-analytics
+  company: Escola DNC
+  role: { pt: Business Analytics Specialist, en: Business Analytics Specialist }
+  start: '2021-03'
+  end: '2021-12'
+  source: CV
+- id: dnc-bi-intern
+  company: Escola DNC
+  role: { pt: Business Intelligence Intern, en: Business Intelligence Intern }
+  start: '2020-09'
+  end: '2021-02'
+  source: CV
+- id: suzano-forestry-intern
+  company: Suzano Papel e Celulose
+  role: { pt: Estagiário de Planejamento Estratégico Florestal, en: Forestry Strategic Planning Intern }
+  start: '2019-09'
+  end: '2020-03'
+  source: CV

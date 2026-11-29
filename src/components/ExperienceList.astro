@@ -1,0 +1,46 @@
+---
+// Experience summary (I-10): period, role and company of each CV entry, newest
+// first. No other text (D-007). I-11 places it on the home page.
+import { getCollection } from 'astro:content';
+import { formatMonth } from '../lib/months';
+import { langOf, sitePathOf } from '../lib/lang';
+import { t } from '../i18n/ui';
+
+const lang = langOf(sitePathOf(Astro.url.pathname, import.meta.env.BASE_URL));
+const ui = t(lang);
+const roleOf = (role: { pt: string; en: string }) => (lang === 'en' ? role.en : role.pt);
+const entries = (await getCollection('experience')).map((e) => e.data).sort((a, b) => b.start.localeCompare(a.start));
+---
+
+<section class="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">{ui.experience}</h2>
+  <ol>
+    {
+      entries.map((e) => (
+        <li>
+          <p class="role">{roleOf(e.role)}</p>
+          <p class="muted">
+            {e.company} · <time datetime={e.start}>{formatMonth(e.start, lang)}</time> –{' '}
+            {e.end ? <time datetime={e.end}>{formatMonth(e.end, lang)}</time> : ui.present}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  p {
+    margin: 0;
+  }
+  .role {
+    font-weight: 700;
+  }
+</style>
