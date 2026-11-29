@@ -18,6 +18,8 @@ const pt = {
   yearsExperience: 'anos de experiência',
   experience: 'Experiência',
   present: 'atual',
+  heroPause: 'Pausar animação',
+  heroResume: 'Retomar animação',
 } as const;
 
 export type UiKey = keyof typeof pt;
@@ -36,6 +38,8 @@ const en: Record<UiKey, string> = {
   yearsExperience: 'years of experience',
   experience: 'Experience',
   present: 'present',
+  heroPause: 'Pause animation',
+  heroResume: 'Resume animation',
 };
 
 export const ui: Record<Lang, Record<UiKey, string>> = { 'pt-BR': pt, en };

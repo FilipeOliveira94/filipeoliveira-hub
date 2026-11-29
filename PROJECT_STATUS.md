@@ -5,7 +5,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | Project | Current |
 | --- | --- |
 | Repository | [FilipeOliveira94/filipeoliveira-hub](https://github.com/FilipeOliveira94/filipeoliveira-hub) |
-| Last updated | 2026-11-28 (America/Sao_Paulo). I-10 delivered: experience summary |
+| Last updated | 2026-11-28 (America/Sao_Paulo). I-30 delivered: hero video and the if/fi moment |
 | Current phase | Phase 1 — Identity and home |
 | Phase status | In progress |
 
@@ -25,8 +25,10 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 
 ## Next work
 
-1. **I-30** — the hero video and the if/fi moment; it settles first how the build gets the videos.
-2. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered while phase 1 is built.
+1. **Filipe: `ASSETS_RELEASE_TOKEN`** — create the read-only fine-grained token and store the secret (ADR-0001 addendum), so CI builds the hero with its video.
+2. **I-31** — the Fi grid with real activity.
+3. **I-11** — the home page, on top of the hero.
+4. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered while phase 1 is built.
 
 ---
 
@@ -40,7 +42,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | I-08 | Collections and schemas | Delivered | `docs/status-log.md` 2026-11-28 (collections and schemas) |
 | I-09 | Dynamic years counter in data | Delivered | `docs/status-log.md` 2026-11-28 (years counter) |
 | I-10 | Experience summary | Delivered | `docs/status-log.md` 2026-11-28 (experience summary) |
-| I-30 | Hero: video and if/fi moment | Not started | — |
+| I-30 | Hero: video and if/fi moment | Delivered | `docs/status-log.md` 2026-11-28 (hero video) |
 | I-31 | Fi grid with real activity | Not started | — |
 | I-11 | Home page | Not started | — |
 
@@ -59,8 +61,8 @@ Acceptance text of each issue: `ROADMAP.md` → Phase 1. Phase 0 evidence: `docs
 | --- | --- |
 | Date | 2026-11-28 |
 | Environment | WSL2, Node 22.23.4, Playwright Chromium |
-| Checks | `make verify` passes: ESLint, `astro check` (0 errors), 94 unit tests, docs-lint, the image check, links in both base path modes, PT/EN pairs with `hreflang`, axe in light and dark on 4 pages, and the Lighthouse assertions |
-| Result | `astro build` fails on a case study with a bad `variant`, a case without its EN pair, a metric without `source`, a project `tag` without `en`, an entry without `id` and invalid YAML; a valid case pair and a project with an `image` build (temporary fixtures, removed) |
+| Checks | `ASSETS_DIR=<assets checkout> make verify` passes: ESLint, `astro check` (0 errors), 101 unit tests, docs-lint, the image check, links in both base path modes, PT/EN pairs, axe in light and dark on 4 pages, and the Lighthouse assertions (100 in every category on the 4 pages; home LCP 1.2 s, CLS 0) |
+| Result | I-30 browser proof: 16 statements passed (video in light and dark, landscape and portrait, PT and EN, with the poster as LCP; reduced motion; pause off screen and by keyboard; the footer if/fi; the neutral hero without assets); 3 untested (Safari codecs, Save-Data, the CI download before the token exists). Evidence in `~/evidence/filipeoliveira-hub/I-30/` |
 
 --- | --- |
 | Date | 2026-11-26 |
@@ -77,10 +79,10 @@ Full index: [`DECISIONS.md`](DECISIONS.md). Only the ones that block the current
 | ID | Relevance | State |
 | --- | --- | --- |
 | D-003 | I-07 puts PT at the root and EN under `/en/` | `approved` |
-| D-021 | I-30 and I-11 fetch the photo and hero originals from the private assets repository | `approved` |
+| D-021 | I-11 fetches the photo from the private assets repository; I-30 added the hero videos with a read-only token | `approved` |
 | D-022 | I-11 uses the approved title | `approved` |
 | D-023 | I-05 and I-06 use the approved brand in light and dark | `approved` |
-| D-025 | I-30 builds the hero | `approved` |
+| D-025 | I-30 built the hero; I-31 adds the Fi grid | `approved` |
 | D-027 | I-05 copies the brand files only into the allowed directories | `approved` |
 | D-019 | Branch + PR per issue; Claude in T3 opens the PR and Filipe merges | `approved` |
 
@@ -108,7 +110,7 @@ Full index: [`DECISIONS.md`](DECISIONS.md). Only the ones that block the current
 - The domain check (`make domain`) reads the live site and is not in CI. A broken DNS record or a dropped custom domain in Settings → Pages is caught only when someone runs it.
 - The repository is public. Drafts are visible in it, even with `draft: true`.
 - The photo and the CV were received in the T3 thread and are not in the repository. I-11 and I-16 depend on them. The photo never enters this repository: it goes to the private `filipeoliveira-hub-assets` repository, which needs the deploy key and the secret before I-11 (D-021).
-- The hero videos are in private Releases of the assets repository, which the deploy key cannot download. I-30 settles the access.
+- The hero videos come with `ASSETS_RELEASE_TOKEN`, a fine-grained token with an expiry date. Until Filipe sets it, CI builds the hero with the poster only; once set, an expired token fails the build until it is renewed.
 - The final plan left the push and the creation of the repository to Filipe. Under the current flow, the merge into `main` is Filipe's (D-019).
 
 ## Blockers

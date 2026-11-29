@@ -7,7 +7,7 @@
 | Decided | 2026-11-17 |
 | Owner | Filipe |
 | Index ID | D-021 |
-| Related issues | I-03, I-04, I-11 |
+| Related issues | I-03, I-04, I-11, I-30 |
 | Supersedes | — |
 | Superseded by | — |
 
@@ -44,6 +44,20 @@ The assets repository serves this site only. A deploy key is valid for a single 
   4. Store the private key as a secret: `gh secret set ASSETS_DEPLOY_KEY -R FilipeOliveira94/filipeoliveira-hub < <temporary folder>/assets_key`.
   5. Check that the key clones the assets repository and that a push is refused.
   6. Delete `assets_key` and `assets_key.pub` from disk.
+
+## Addendum 2026-11-28 — hero videos (I-30)
+
+The hero videos (D-025) are not in the assets repository's git: they are in its private Release `hero-flow-v4`, and a deploy key reaches only git. Filipe chose a fine-grained personal access token, scoped to `filipeoliveira-hub-assets` only with `Contents: read`, stored as the `ASSETS_RELEASE_TOKEN` secret. The workflow step "Fetch the hero videos" runs `gh release download` with it, only when both secrets exist, and sets the token on that step alone. The posters are tracked in the assets repository and come with the deploy key checkout.
+
+`scripts/prepare-assets.mjs` copies complete sets of posters and videos into `public/generated/hero/`, which git ignores. Without them the build passes: the hero shows the poster, or a neutral background. With both secrets, `REQUIRE_HERO_ASSETS=true` makes a missing poster or video fail the build, so an expired token stops the deploy instead of publishing the hero without its video.
+
+Alternatives considered: a public Release in this repository (no secret, but a second copy of the videos to keep in sync) and a GitHub App token (no expiry, too much setup for one download).
+
+Filipe's manual steps:
+
+1. Create a fine-grained token: resource owner FilipeOliveira94, "Only select repositories" → `filipeoliveira-hub-assets`, permission `Contents: read-only`, nothing else, with an expiry date.
+2. `gh secret set ASSETS_RELEASE_TOKEN -R FilipeOliveira94/filipeoliveira-hub` and paste the token.
+3. Renew it before it expires; a lapsed token fails the build with "Fetch the hero videos".
 
 ## Evidence / validation
 

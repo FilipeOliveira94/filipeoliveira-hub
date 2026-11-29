@@ -1,0 +1,93 @@
+---
+// The if/fi moment (I-30, D-025), rebuilt from the assets repository's
+// brand/hero/if-fi.html and placed in the site footer (Filipe's choice in
+// I-30, so the hero keeps only the name and title). "if" swaps into "fi" once
+// each time the footer comes into view, then stays on "fi": the motion lasts
+// under 5 s, so it needs no pause control (WCAG 2.2.2). With reduced motion,
+// or without JS, it is still. The slogan is the brand line, in English on both
+// languages, and stays visible so its contrast never depends on a fade.
+---
+
+<div class="iffi">
+  <span class="word" aria-hidden="true"
+    ><span class="sw a">ı<span class="d"></span></span><span class="sw b">f</span></span
+  >
+  <p class="slogan" lang="en">every if needs a fi</p>
+</div>
+
+<style>
+  .iffi {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .word {
+    font-weight: var(--weight-bold);
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--color-text);
+  }
+  .sw {
+    display: inline-block;
+    position: relative;
+  }
+  /* Centre of the ı stem in Urbanist 700: ~0.12em, measured on the glyph,
+     not on the span, which the negative letter-spacing shortens. */
+  .sw .d {
+    position: absolute;
+    left: 0.12em;
+    bottom: 0.66em;
+    width: 0.17em;
+    height: 0.17em;
+    border-radius: 22%;
+    background: var(--color-dot);
+    transform: translateX(-50%);
+  }
+  .slogan {
+    margin: 0;
+  }
+</style>
+
+<script>
+  // if (0.8 s) → swap (0.76 s) → fi, once per entry into view.
+  document.querySelectorAll<HTMLElement>('.iffi').forEach((box) => {
+    const a = box.querySelector<HTMLElement>('.a');
+    const b = box.querySelector<HTMLElement>('.b');
+    if (!a || !b) return;
+    document.fonts.ready.then(() => {
+      const wa = a.getBoundingClientRect().width;
+      const wb = b.getBoundingClientRect().width;
+      const fa = [
+        { transform: 'translate(0,0)' },
+        { transform: `translate(${wb / 2}px,-.3em)`, offset: 0.5 },
+        { transform: `translate(${wb}px,0)` },
+      ];
+      const fb = [
+        { transform: 'translate(0,0)' },
+        { transform: `translate(${-wa / 2}px,.16em)`, offset: 0.5 },
+        { transform: `translate(${-wa}px,0)` },
+      ];
+      const still = () => {
+        a.style.transform = `translateX(${wb}px)`;
+        b.style.transform = `translateX(${-wa}px)`;
+      };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return still();
+
+      const o: KeyframeAnimationOptions = { duration: 760, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      let running: Animation[] = [];
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) {
+          timer = setTimeout(() => (running = [a.animate(fa, o), b.animate(fb, o)]), 800);
+        } else {
+          // Back to "if" off screen, so the next entry plays it again.
+          clearTimeout(timer);
+          running.forEach((anim) => anim.cancel());
+          running = [];
+        }
+      }).observe(box);
+    });
+  });
+</script>

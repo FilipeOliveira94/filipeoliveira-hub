@@ -4,6 +4,20 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-28 — Hero video and the if/fi moment (I-30)
+
+Branch `feat/i-30-hero`. Hi risk, Md size; plan approved by Filipe with two answers: a read-only fine-grained token for the videos, and the if/fi moment in the footer instead of the hero.
+
+- `src/components/Hero.astro` rebuilds the assets repository's `brand/hero/flow/4/preview.html` on the PT and EN home pages: name and the D-022 title over the v4 flow video, poster as LCP, scrim and text zone from `tools/hero-video/4/scrim.mjs` (measured there: worst case ink 9.2:1, muted 4.7:1). The theme follows the system setting only (D-023), so the reference's `data-theme` code is dropped. Pause button labels are in `ui.ts`.
+- `BaseLayout` gains a `hero` slot at full width; page content moves into a `.page` column with the same width and padding as before.
+- `scripts/prepare-assets.mjs` (pre-scripts of `build` and `dev`) copies complete sets of posters and videos from `.assets/` or `ASSETS_DIR` into the gitignored `public/generated/hero/`; without them it writes nothing and the hero shows a neutral background. `REQUIRE_HERO_ASSETS=true` fails on an incomplete set.
+- `deploy.yml`: "Fetch the hero videos" runs `gh release download hero-flow-v4` with `ASSETS_RELEASE_TOKEN` on that step only, when both secrets exist; with both, the build requires the full set (ADR-0001 addendum).
+- `src/components/IfFi.astro` in the footer: "if" swaps into "fi" once each time it comes into view, under 5 s, and stays still with reduced motion. The slogan stays visible.
+- Checks: `ASSETS_DIR=<assets checkout> make verify` passes (101 unit tests, axe light and dark, links in both base path modes, Lighthouse 100 in every category on 4 pages, home LCP 1.2 s, CLS 0). `REQUIRE_HERO_ASSETS=true` without assets fails the build (exit 1). Browser proof: 16 statements passed, 3 untested (Safari's HEVC/H.264, Save-Data, the CI download before the secret exists).
+- Pending on Filipe: create `ASSETS_RELEASE_TOKEN`. Until then CI builds with the posters only.
+
+---
+
 ### 2026-11-28 — Experience summary (I-10)
 
 Branch `feat/i-10-experience`. Hi risk, plan approved by Filipe with the company as a name only.

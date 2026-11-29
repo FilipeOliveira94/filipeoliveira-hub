@@ -1,5 +1,7 @@
 ---
-// Site footer (I-06): name, year and the contact links Filipe gave in I-06.
+// Site footer (I-06): name, year and the contact links Filipe gave in I-06,
+// with the if/fi moment of I-30.
+import IfFi from './IfFi.astro';
 import { type Lang } from '../lib/lang';
 import { CONTACT } from '../lib/site';
 import { t as dictionary } from '../i18n/ui';
@@ -16,6 +18,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="inner">
     <p>© {year} Filipe Oliveira</p>
+    <IfFi />
     <nav aria-label={t.contact}>
       <ul>
         <li><a href={`mailto:${CONTACT.email}`}>{t.email}</a></li>

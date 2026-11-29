@@ -41,6 +41,11 @@ jobs:
       # A secret cannot be read in a step condition; only whether it exists is.
       # Pull requests from forks do not receive it, and the build passes without it.
       HAS_ASSETS_KEY: ${{ secrets.ASSETS_DEPLOY_KEY != '' }}
+      HAS_RELEASE_TOKEN: ${{ secrets.ASSETS_RELEASE_TOKEN != '' }}
+      # With both secrets, scripts/prepare-assets.mjs fails the build on a
+      # missing hero poster or video instead of falling back (I-30), so an
+      # expired token cannot silently publish the hero without its video.
+      REQUIRE_HERO_ASSETS: ${{ secrets.ASSETS_DEPLOY_KEY != '' && secrets.ASSETS_RELEASE_TOKEN != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -70,6 +75,15 @@ jobs:
           ssh-key: ${{ secrets.ASSETS_DEPLOY_KEY }}
           path: .assets
           persist-credentials: false
+      # Hero videos (I-30, D-025): they are in the private Release hero-flow-v4,
+      # which the deploy key cannot read. A fine-grained token with only
+      # "Contents: read" on the assets repository downloads them; it is set on
+      # this step alone. A failed download fails the build.
+      - name: Fetch the hero videos
+        if: env.HAS_ASSETS_KEY == 'true' && env.HAS_RELEASE_TOKEN == 'true'
+        run: gh release download hero-flow-v4 -R FilipeOliveira94/filipeoliveira-hub-assets -D .assets/brand/hero/flow/4 -p '*.webm' -p '*.mp4' --clobber
+        env:
+          GH_TOKEN: ${{ secrets.ASSETS_RELEASE_TOKEN }}
       - name: Install dependencies
         run: npm ci
       - name: Lint
