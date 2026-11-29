@@ -1,6 +1,8 @@
 ---
-// PT home page; its EN pair is en/index.astro (D-003).
+// PT home page; its EN pair is en/index.astro (D-003). The title is D-022's,
+// kept in src/i18n/ui.ts so the JSON-LD (I-17) uses the same text.
 import Home from '../components/Home.astro';
+import { t } from '../i18n/ui';
 ---
 
-<Home title="Engenheiro de Dados & Software" />
+<Home title={t('pt-BR').jobTitle} />

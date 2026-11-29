@@ -1,10 +1,15 @@
 ---
 // The <head> contents every page shares (I-05): meta, favicons and the global
-// styles with the brand tokens. noindex stays until the release (I-18).
-// The hreflang alternates (I-07) are absolute URLs on Astro's site, which is
-// SITE_URL in the published build (astro.config.mjs).
+// styles with the brand tokens. noindex stays until the release (I-18), and
+// for good on the NOINDEX_PATHS of src/lib/seo.mjs.
+// The canonical, hreflang (I-07) and Open Graph URLs are absolute on Astro's
+// site, which is SITE_URL in the published build (astro.config.mjs). Search
+// metadata (I-17): canonical, Open Graph, the Twitter card and the JSON-LD.
 import { withBase } from '../lib/paths';
-import { alternates } from '../lib/lang';
+import { alternates, HOME, langOf } from '../lib/lang';
+import { t } from '../i18n/ui';
+import { CONTACT } from '../lib/site';
+import { OG_IMAGE, SITE_NAME, jsonLd, ogLocale, robotsContent, scriptJson } from '../lib/seo.mjs';
 import '../styles/global.css';
 
 interface Props {
@@ -15,14 +20,41 @@ interface Props {
 
 const { title, description, sitePath } = Astro.props;
 const href = (path: string) => new URL(withBase(path), Astro.site).href;
+const lang = langOf(sitePath);
+const ui = t(lang);
+const canonical = href(sitePath);
+const robots = robotsContent(sitePath);
+const image = href(OG_IMAGE.path);
+const structured = jsonLd({
+  lang,
+  homeUrl: href(HOME[lang]),
+  defaultHomeUrl: href(HOME['pt-BR']),
+  jobTitle: ui.jobTitle,
+  sameAs: [CONTACT.linkedin, CONTACT.github],
+});
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex, nofollow" />
+{robots && <meta name="robots" content={robots} />}
 <meta name="description" content={description} />
 <title>{title}</title>
+<link rel="canonical" href={canonical} />
 {alternates(sitePath).map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={href(alt.path)} />)}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={ogLocale(lang)} />
+<meta property="og:locale:alternate" content={ogLocale(lang === 'en' ? 'pt-BR' : 'en')} />
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content={String(OG_IMAGE.width)} />
+<meta property="og:image:height" content={String(OG_IMAGE.height)} />
+<meta property="og:image:alt" content={ui.logoAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<script is:inline type="application/ld+json" set:html={scriptJson(structured)} />
 <!-- Rounded dark box icons (Filipe's choice over the transparent favicon.svg).
      favicon.ico stays in public/ for clients that request it without a link. -->
 <link rel="icon" href={withBase('/icon-192-rounded.png')} type="image/png" sizes="192x192" />

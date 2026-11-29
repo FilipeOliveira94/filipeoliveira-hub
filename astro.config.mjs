@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import seoFiles from './src/integrations/seo-files.mjs';
 
 // The site URL and base path come only from the environment (AGENTS.md §7).
 // The published build gets SITE_URL from actions/configure-pages. Any other
@@ -17,5 +18,6 @@ export default defineConfig({
   base,
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [mdx()],
+  // seoFiles writes sitemap.xml and robots.txt once the pages exist (I-17).
+  integrations: [mdx(), seoFiles()],
 });
