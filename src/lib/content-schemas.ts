@@ -63,6 +63,8 @@ export const projectSchema = <I extends z.ZodType>(image: I) =>
       legacyLinks: z.array(link).default([]),
       image: image.optional(),
       inProgress: z.boolean().default(false),
+      // Position inside its group on the projects page (I-15); then the title.
+      order: z.number().int().min(1).default(100),
       private: z.boolean().default(false),
       draft: z.boolean().default(false),
     })

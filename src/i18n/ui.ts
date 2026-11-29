@@ -1,7 +1,8 @@
 // Interface strings, one dictionary per language (I-07, D-003). The EN
 // dictionary is typed against the PT one, so a key missing in either
 // language fails `astro check`; ui.test.mjs checks the same at runtime.
-// Page content (case studies, projects, the /brand/ sample) is not here.
+// Page content (case studies, project entries, the /brand/ sample) is not here;
+// the projects page intro comes from the old gallery (I-15).
 import type { Lang } from '../lib/lang';
 
 const pt = {
@@ -32,6 +33,18 @@ const pt = {
   education: 'Formação',
   languages: 'Idiomas',
   featuredCase: 'Estudo de caso em destaque',
+  projects: 'Projetos',
+  projectsIntro: 'Projetos da minha trajetória em tecnologia, a maioria de dados. Todos os dados são fictícios, por segurança.',
+  projectsSite: 'Este site também é um projeto:',
+  projectsSiteLink: 'código no GitHub',
+  projectsCurrent: 'Atuais',
+  projectsEarlier: 'Anteriores',
+  inProgress: 'Em andamento',
+  privateRepo: 'Repositório privado',
+  linkRepo: 'Código',
+  linkReport: 'Relatório',
+  linkLive: 'Ver online',
+  linkCase: 'Estudo de caso',
 } as const;
 
 export type UiKey = keyof typeof pt;
@@ -64,6 +77,18 @@ const en: Record<UiKey, string> = {
   education: 'Education',
   languages: 'Languages',
   featuredCase: 'Featured case study',
+  projects: 'Projects',
+  projectsIntro: 'Projects from my career in tech, mostly about data. All data is fictitious, for security reasons.',
+  projectsSite: 'This site is a project too:',
+  projectsSiteLink: 'code on GitHub',
+  projectsCurrent: 'Current',
+  projectsEarlier: 'Earlier',
+  inProgress: 'In progress',
+  privateRepo: 'Private repository',
+  linkRepo: 'Code',
+  linkReport: 'Report',
+  linkLive: 'View live',
+  linkCase: 'Case study',
 };
 
 export const ui: Record<Lang, Record<UiKey, string>> = { 'pt-BR': pt, en };

@@ -1,3 +1,323 @@
-# projects collection (I-08); schema in src/lib/content-schemas.ts.
-# I-15 fills it. Every entry needs a unique id.
-[]
+# projects collection (I-15, D-029); schema in src/lib/content-schemas.ts.
+# A description comes only from the old gallery (filipe-portfolio, projetos.html,
+# English only) or from the repository description on GitHub; the other
+# language is a translation that Filipe reviews before the release (I-18).
+# Images come from each project's repository, report or published page and live
+# in src/assets/projects/ (D-027); a project without one shows the brand mark.
+# Left out on purpose (I-15): opendatasus_flu_analysis and filipe-portfolio; this
+# site is linked from the page intro, as in the old gallery; aconta-site has no
+# description or published page.
+
+# --- Current ("Atuais") ---
+
+- id: open-data-platform
+  title: open-data-platform
+  group: current
+  order: 1
+  kind: personal
+  inProgress: true
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  description:
+    pt: >-
+      Construir e operar uma plataforma de dados moderna sem amarração a nuvem: o stack roda
+      localmente com Docker Compose, e o mesmo desenho é mapeado para a AWS com Terraform. Cobre
+      ingestão real, batch e streaming, CDC, camadas de lakehouse, além de qualidade, linhagem,
+      observabilidade e FinOps.
+    en: >-
+      Build and operate a modern data platform without cloud lock-in: run the stack locally on
+      Docker Compose, then map the same design to AWS with Terraform. Covers real ingestion, batch
+      and streaming, CDC, lakehouse layers, plus quality, lineage, observability, and FinOps.
+  descriptionSource: github
+  # TODO(I-14): add the case study link once its page exists.
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/open-data-platform' }
+    - { kind: report, url: 'https://filipeoliveira94.github.io/open-data-platform/' }
+  image: ../assets/projects/open-data-platform.webp
+
+- id: aconta
+  title: A Conta
+  group: current
+  order: 2
+  kind: personal
+  inProgress: true
+  # The repository is private: no link (I-15). Description from its GitHub description.
+  private: true
+  tag: { pt: Produto, en: Product }
+  description:
+    pt: App de gestão financeira pessoal e familiar.
+    en: A personal and family finance app.
+  descriptionSource: github
+
+- id: pedsletter
+  title: PedsLetter
+  group: current
+  order: 3
+  kind: personal
+  inProgress: true
+  tag: { pt: Produto com IA, en: AI product }
+  description:
+    pt: Resumos de literatura pediátrica gerados por IA e calculadoras clínicas (conteúdo não revisado).
+    en: AI-generated summaries of pediatric literature and clinical calculators (content not reviewed).
+  descriptionSource: github
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/pedsletter' }
+
+- id: plantao
+  title: Plantão
+  group: current
+  order: 4
+  kind: personal
+  inProgress: true
+  tag: { pt: Jogo, en: Game }
+  description:
+    pt: >-
+      Jogo de navegador para médicos, ambientado em unidades de saúde brasileiras (texto do jogo em
+      pt-BR). Código disponível apenas para leitura.
+    en: >-
+      Browser game for physicians set in Brazilian care units (game text in pt-BR). Source-available,
+      view-only.
+  descriptionSource: github
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/plantao' }
+    - { kind: live, url: 'https://filipeoliveira94.github.io/plantao/' }
+  image: ../assets/projects/plantao.webp
+
+- id: agent-config
+  title: agent-config
+  group: current
+  order: 5
+  kind: personal
+  inProgress: true
+  tag: { pt: Agentes de IA, en: AI agents }
+  description:
+    pt: Skills pessoais para agentes de programação.
+    en: Personal skills for coding agents.
+  descriptionSource: github
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/agent-config' }
+
+# A client project, reserved until I-20 publishes its sheet.
+- id: dra-victoria-laufer
+  title: Dra. Victória Laufer
+  group: current
+  order: 6
+  kind: client
+  draft: true
+  tag: { pt: Site, en: Website }
+  description:
+    pt: >-
+      Site de portfólio da Dra. Victória Laufer: uma única página estática em Astro com CSS próprio,
+      sem JavaScript no cliente. O conteúdo segue a Resolução CFM 2.336/2023.
+    en: >-
+      Portfolio site for Dra. Victória Laufer: a single static page built with Astro and its own CSS,
+      with no client-side JavaScript. Content follows CFM Resolution 2.336/2023.
+  descriptionSource: github
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/dra-victoria-laufer' }
+    - { kind: live, url: 'https://dravictorialaufer.com.br/' }
+
+# --- Earlier ("Anteriores") ---
+
+- id: airflow-covid-vaccines-etl
+  title: airflow-covid-vaccines-etl
+  group: earlier
+  order: 1
+  kind: personal
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  description:
+    pt: >-
+      Job de ETL no Apache Airflow que extrai dados de vacinação contra a Covid no Brasil e os carrega
+      em três bancos de dados diferentes.
+    en: >-
+      Apache Airflow ETL job to extract Covid vaccine data in Brazil and load it into three different
+      databases.
+  descriptionSource: github
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/airflow-covid-vaccines-etl' }
+
+- id: nps-nlp-script
+  title: NPS Commentaries NLP Analysis
+  group: earlier
+  order: 2
+  kind: personal
+  tag: { pt: NLP, en: NLP }
+  description:
+    pt: >-
+      Um script que obtém as palavras, bigramas e trigramas (combinações de 2 e 3 palavras)
+      principais nos comentários de uma pesquisa de NPS e gera uma nuvem de palavras para cada caso,
+      depois de aplicar NLP (processamento de linguagem natural) para padronizar os dados e não
+      terminar com milhares de categorias.
+    en: >-
+      A script to obtain the main words, bigrams and trigrams (2 and 3-word combinations,
+      respectively) in the commentaries of an NPS survey, generating a wordcloud for each case, after
+      applying NLP (natural language processing) to standardize the data so we don't end with
+      thousands of categories.
+  descriptionSource: old-gallery
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/nps-nlp-script' }
+    - { kind: report, url: 'https://filipeoliveira94.github.io/nps-nlp-script/' }
+  image: ../assets/projects/nps-nlp-script.webp
+
+- id: kaggle-talking-data-ad-fraud
+  title: TalkingData Ad Fraud Detection
+  group: earlier
+  order: 3
+  kind: personal
+  tag: { pt: Machine learning, en: Machine learning }
+  description:
+    pt: >-
+      Uma competição do Kaggle sobre um problema comum de ciência de dados: detecção de fraude. O caso
+      da TalkingData era fraude em cliques de anúncios, que gera dados enganosos e prejudica os
+      esforços de marketing. Vários modelos de classificação de ML foram usados e comparados, além de
+      uma análise exploratória inicial.
+    en: >-
+      A Kaggle competition to a common solution of data science: fraud detection. TalkingData's case
+      was fraud in ad clicks, generating misleading data that would damper marketing efforts. Various
+      classification ML models were employed and compared, aside from initial exploratory analysis.
+  descriptionSource: old-gallery
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/kaggle-talking-data-ad-fraud' }
+    - { kind: report, url: 'https://filipeoliveira94.github.io/kaggle-talking-data-ad-fraud/' }
+  legacyLinks:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/-Kaggle-TalkingData_AdFraud' }
+  image: ../assets/projects/kaggle-talking-data-ad-fraud.webp
+
+- id: kaggle-grupo-bimbo-inventory-demand
+  title: Grupo Bimbo Inventory Demand
+  group: earlier
+  order: 4
+  kind: personal
+  tag: { pt: Machine learning, en: Machine learning }
+  description:
+    pt: >-
+      Para ter estoque suficiente em mais de 1 milhão de lojas, o Grupo Bimbo precisava de um modelo
+      que previsse a demanda de estoque a partir de dados de vendas, que a empresa disponibilizou no
+      Kaggle. Usei alguns modelos de regressão de ML e comparei as métricas resultantes para achar
+      modelos mais simples e precisos.
+    en: >-
+      Grupo Bimbo's problem to have enough supply for its over 1 million stores needed a model that
+      could predict inventory demand based on sales data, which they provided on Kaggle. I employed
+      some regression ML models and compared their resulting metrics to find simpler and accurate
+      models.
+  descriptionSource: old-gallery
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/kaggle-grupo-bimbo-inventory-demand' }
+    - { kind: report, url: 'https://filipeoliveira94.github.io/kaggle-grupo-bimbo-inventory-demand/' }
+  legacyLinks:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/-Kaggle-GrupoBimbo_InventoryDemand' }
+  image: ../assets/projects/kaggle-grupo-bimbo-inventory-demand.webp
+
+- id: kaggle-santander-customer-satisfaction
+  title: Santander Customer Satisfaction
+  group: earlier
+  order: 5
+  kind: personal
+  tag: { pt: Machine learning, en: Machine learning }
+  description:
+    pt: >-
+      Numa competição do Kaggle, o Santander disponibilizou dados anonimizados de satisfação de
+      clientes com centenas de variáveis, o que tornou a modelagem um desafio divertido para achar o
+      melhor modelo para outro problema comum de ciência de dados: identificar o cliente insatisfeito
+      antes que ele vá embora.
+    en: >-
+      On a Kaggle competition, Santander displayed anonymized customer satisfaction data with hundreds
+      of features, making this a pretty fun challenge on modelling to find the best model to solve
+      another common solution of data science: being able to identify unsatisfied customer before
+      they leave.
+  descriptionSource: old-gallery
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/kaggle-santander-customer-satisfaction' }
+    - { kind: report, url: 'https://filipeoliveira94.github.io/kaggle-santander-customer-satisfaction/' }
+  legacyLinks:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/-Kaggle-SantanderCustomerSatisfaction' }
+  image: ../assets/projects/kaggle-santander-customer-satisfaction.webp
+
+- id: telecom-company-churn
+  title: Telecom Company Churn Rate
+  group: earlier
+  order: 6
+  kind: personal
+  tag: { pt: Machine learning, en: Machine learning }
+  description:
+    pt: >-
+      Um projeto de machine learning para prever o churn de clientes de uma operadora de telecom
+      fictícia, para evitar que clientes que não reclamam abandonem a relação comercial. Foram usados
+      um pipeline de pré-processamento e um modelo de regressão logística, com uma boa dose de
+      análise exploratória também.
+    en: >-
+      A machine learning project to predict customer churn on a fictional telecommunications company,
+      in order to prevent non-vocal customers to abandon commercial relations. A pipeline with
+      pre-processing and a logistic regression model were employed, with a good dose of exploratory
+      analysis too.
+  descriptionSource: old-gallery
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/telecom-company-churn' }
+    - { kind: report, url: 'https://filipeoliveira94.github.io/telecom-company-churn/' }
+  legacyLinks:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/Telecom-Company-Churn' }
+  image: ../assets/projects/telecom-company-churn.webp
+
+- id: refund-analysis
+  title: Refund Analysis
+  group: earlier
+  order: 7
+  kind: personal
+  tag: { pt: Análise de dados, en: Data analysis }
+  description:
+    pt: >-
+      Uma análise exploratória para obter insights sobre um problema central na maioria dos
+      negócios: reembolsos. Mostra insights em várias camadas do negócio, categorizando cada caso por
+      dia da compra, motivo do reembolso e métricas de desempenho, entre outras métricas-chave do
+      caso.
+    en: >-
+      An exploratory analysis to obtain insights on a key problem in most business: refunds. Shows
+      insights on various layers of the business, categorizing each case based on day of purchase,
+      refund reason, performance metrics, among other key metrics of the business case.
+  descriptionSource: old-gallery
+  links:
+    - { kind: live, url: 'https://docs.google.com/spreadsheets/d/1i7tr9xkHzeHTB4Yt2vyvZOYCSvo1KN_Q8MS-jyIOQS4/edit?usp=sharing' }
+  image: ../assets/projects/refund-analysis.webp
+
+# The two dashboards answer HTTP 200 but every chart fails with a data source
+# credentials error (checked 2026-11-29), so their links stay out until the
+# source is reconnected (I-15):
+#   course-sales-dashboard: https://datastudio.google.com/reporting/51fe97ee-a3c2-478b-afbb-b99cae64fc12
+#   it-management-dashboard: https://datastudio.google.com/reporting/cb8594cb-3bd5-4f8e-bb0c-986dd90e64a3
+# Their images are the old gallery screenshots, upscaled.
+- id: course-sales-dashboard
+  title: Course Sales Dashboard
+  group: earlier
+  order: 8
+  kind: personal
+  tag: { pt: Dashboard, en: Dashboard }
+  description:
+    pt: >-
+      Um dashboard no Google Data Studio para acompanhar os dados de vendas de uma empresa fictícia de
+      cursos, com insights em tempo real sobre todo o funil de vendas e visões com filtros cruzados
+      por tipo de produto, vendedor, canal de marketing e etapa do funil.
+    en: >-
+      A Google Data Studio dashboard to monitor the sales data of a fictional courses company,
+      providing real-time insights on the complete sales funnel, allowing cross-filtered views on
+      product type, vendor data, marketing channel and funnel phase stage.
+  descriptionSource: old-gallery
+  image: ../assets/projects/course-sales-dashboard.webp
+
+- id: it-management-dashboard
+  title: IT Management Dashboard
+  group: earlier
+  order: 9
+  kind: personal
+  tag: { pt: Dashboard, en: Dashboard }
+  description:
+    pt: >-
+      Muitas equipes de tecnologia sofrem com a organização de tarefas e a sobrecarga de demandas. Este
+      dashboard no Google Data Studio dá uma visão completa do desempenho da equipe e facilita
+      identificar gargalos em cada semana de trabalho, com comparações que mostram a evolução da
+      equipe.
+    en: >-
+      Many tech teams struggle with tasks organization and buffer overloads. This Google Data Studio
+      dashboard provides a solution for complete team-wide view of their performance and easy
+      identification of bottlenecks on each work week, along with comparisons to show the team's
+      evolution.
+  descriptionSource: old-gallery
+  image: ../assets/projects/it-management-dashboard.webp

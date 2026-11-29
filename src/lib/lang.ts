@@ -1,5 +1,5 @@
 // Languages and the PT/EN path mirror (D-003): PT at the root, EN under /en/
-// with the same path. Interface strings live in src/i18n/ui.ts (I-07).
+// with the same path, except the first segments translated in SLUGS. Interface strings live in src/i18n/ui.ts (I-07).
 
 export type Lang = 'pt-BR' | 'en';
 
@@ -10,11 +10,21 @@ export function langOf(sitePath: string): Lang {
   return EN_PREFIX.test(sitePath) ? 'en' : 'pt-BR';
 }
 
-/** The site path of the same page in the other language: /x ↔ /en/x. */
+/** First path segments that differ between PT and EN: [pt, en] (I-15). */
+export const SLUGS: [pt: string, en: string][] = [['projetos', 'projects']];
+
+/** Replaces the first segment of a path by its pair in SLUGS, if it has one. */
+function translateSlug(path: string, from: 0 | 1): string {
+  const [, first = '', rest = ''] = path.match(/^\/([^/]*)(.*)$/) ?? [];
+  const pair = SLUGS.find((s) => s[from] === first);
+  return pair ? `/${pair[1 - from]}${rest}` : path;
+}
+
+/** The site path of the same page in the other language: /x ↔ /en/x, /projetos/ ↔ /en/projects/. */
 export function alternatePath(sitePath: string): string {
   const path = sitePath.startsWith('/') ? sitePath : `/${sitePath}`;
-  if (EN_PREFIX.test(path)) return path.replace(EN_PREFIX, '') || '/';
-  return path === '/' ? '/en/' : `/en${path}`;
+  if (EN_PREFIX.test(path)) return translateSlug(path.replace(EN_PREFIX, '') || '/', 1);
+  return path === '/' ? '/en/' : `/en${translateSlug(path, 0)}`;
 }
 
 /** The site path of a page in the given language. */
@@ -46,8 +56,13 @@ export function sitePathOf(pathname: string, base: string): string {
 
 export const HOME: Record<Lang, string> = { 'pt-BR': '/', en: '/en/' };
 
+export const PROJECTS: Record<Lang, string> = { 'pt-BR': '/projetos/', en: '/en/projects/' };
+
 /**
- * Header links, only to pages that exist (Filipe, I-06). Cases and Projects
- * join when I-13 and I-15 add their pages.
+ * Header links, only to pages that exist (Filipe, I-06). Cases join when I-13
+ * adds its pages.
  */
-export const NAV: { key: 'home'; path: Record<Lang, string> }[] = [{ key: 'home', path: HOME }];
+export const NAV: { key: 'home' | 'projects'; path: Record<Lang, string> }[] = [
+  { key: 'home', path: HOME },
+  { key: 'projects', path: PROJECTS },
+];
