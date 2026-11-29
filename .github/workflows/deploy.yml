@@ -7,10 +7,11 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
-  # Daily rebuild so the header Fi grid shows the last six weeks of public
-  # GitHub activity (I-31): 09:00 UTC is 06:00 in São Paulo. Manual runs too.
+  # Weekly rebuild so the header Fi grid shows the last six weeks of public
+  # GitHub activity (I-31): Mondays at 09:00 UTC, 06:00 in São Paulo (Filipe's
+  # choice). Every merge to main rebuilds it too. Manual runs as well.
   schedule:
-    - cron: "0 9 * * *"
+    - cron: "0 9 * * 1"
   workflow_dispatch:
 
 # Default for every job; each job below states only what it needs.
