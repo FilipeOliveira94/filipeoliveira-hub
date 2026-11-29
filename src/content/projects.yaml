@@ -104,27 +104,34 @@
   image: ../assets/projects/agent-config.webp
 
 # A client project, published at Filipe's request (I-15, 2026-11-29); I-20 had
-# reserved it as a draft.
+# reserved it as a draft. Finished, only maintained (Filipe). The description is
+# Filipe's LinkedIn project text; the PT is its translation (I-18 review).
 - id: dra-victoria-laufer
   title: Dra. Victória Laufer
   group: current
   order: 6
   kind: client
-  inProgress: true
+  maintained: true
   tag: { pt: Site, en: Website }
   description:
     pt: >-
-      Site de portfólio da Dra. Victória Laufer: uma única página estática em Astro com CSS próprio,
-      sem JavaScript no cliente. O conteúdo segue a Resolução CFM 2.336/2023.
+      Redesign do site de uma médica, migrado de Jekyll para Astro: saída estática, zero JavaScript no
+      cliente e CSS escrito à mão com todos os tokens em um só arquivo. O texto usa só 12 pares de
+      cores aprovados, todos com contraste de 4,5:1 ou mais, verificados por um script. Deploy com
+      GitHub Actions no GitHub Pages, com textos adaptados às regras de publicidade médica. Lighthouse
+      mobile 100 em Performance e Acessibilidade.
     en: >-
-      Portfolio site for Dra. Victória Laufer: a single static page built with Astro and its own CSS,
-      with no client-side JavaScript. Content follows CFM Resolution 2.336/2023.
-  descriptionSource: github
+      Redesign of a doctor's website, moved from Jekyll to Astro: static output, zero client-side
+      JavaScript, and hand-written CSS with all tokens in one file. Text uses only 12 approved color
+      pairs, all at 4.5:1 contrast or higher, checked by a script. Deployed with GitHub Actions to
+      GitHub Pages, with copy adapted to medical advertising rules. Lighthouse mobile 100 for
+      Performance and Accessibility.
+  descriptionSource: linkedin
   links:
     - { kind: repo, url: 'https://github.com/FilipeOliveira94/dra-victoria-laufer' }
     - { kind: live, url: 'https://dravictorialaufer.com.br/' }
-  # The live site's header, cropped left of the portrait: no photo enters this
-  # repository (D-021).
+  # A screenshot of the live site's hero that Filipe supplied (I-15, 2026-11-29):
+  # a project image under D-027.
   image: ../assets/projects/dra-victoria-laufer.webp
 
 # --- Consulting ("Projetos de consultoria") ---

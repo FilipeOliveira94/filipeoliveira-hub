@@ -80,11 +80,14 @@ export const projectSchema = <I extends z.ZodType>(image: I) =>
       // A description only with a source (D-013, kept by D-029); `cv` for the
       // consulting projects (Filipe, I-15).
       description: bilingual.optional(),
-      descriptionSource: z.enum(['old-gallery', 'github', 'cv']).optional(),
+      descriptionSource: z.enum(['old-gallery', 'github', 'cv', 'linkedin']).optional(),
       links: z.array(link).default([]),
       legacyLinks: z.array(link).default([]),
       image: image.optional(),
       inProgress: z.boolean().default(false),
+      // Finished and only maintained: a current project with a "Concluído, em
+      // manutenção / Completed, maintained" badge instead of "in progress" (Filipe, I-15).
+      maintained: z.boolean().default(false),
       // No longer maintained: an "Arquivado / Archived" badge, last in its group (Filipe, I-15).
       archived: z.boolean().default(false),
       // Position inside its group on the projects page (I-15); then the title.
@@ -110,6 +113,10 @@ export const projectSchema = <I extends z.ZodType>(image: I) =>
       path: ['end'],
     })
     .refine((p) => !p.start || !p.end || p.end >= p.start, { message: 'end is before start', path: ['end'] })
+    .refine((p) => [p.inProgress, p.maintained, p.archived].filter(Boolean).length <= 1, {
+      message: 'inProgress, maintained and archived exclude each other',
+      path: ['maintained'],
+    })
     .refine((p) => !(p.archived && p.inProgress), {
       message: 'an archived project is not in progress',
       path: ['archived'],

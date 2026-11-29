@@ -184,7 +184,7 @@ I-15 results (2026-11-29):
 | ID | Title | Expected/Seen Risk | Expected/Seen Size | Depends on | Status | Acceptance |
 | --- | --- | --- | --- | --- | --- | --- |
 | I-19 | Detailed professional experience page | Hi/- | Lg/- | I-18, I-32 and Filipe's answers | Not started | The deeper version of the short case studies of I-32. The issue starts with questions to Filipe about each experience (scope, decisions, results, what is confidential) and only then writes. All content comes from the answers recorded in the issue |
-| I-20 | Professional and client project sheets | Hi/- | Md/- | I-19 | Not started | A sheet is published only with text Filipe approved. `dra-victoria-laufer` already has a card on the projects page (I-15, at Filipe's request), with its GitHub description; its sheet can go deeper |
+| I-20 | Professional and client project sheets | Hi/- | Md/- | I-19 | Not started | A sheet is published only with text Filipe approved. `dra-victoria-laufer` already has a card on the projects page (I-15, at Filipe's request), with his LinkedIn text; its sheet can go deeper |
 | I-21 | Case studies of A Conta and PedsLetter | Hi/- | Lg/- | I-12, I-13 and Filipe's inputs | Not started | Full case studies; in the MVP both are cards on the projects page (I-15). They depend on links and material from Filipe. Same criteria as I-14 |
 | I-22 | Blog with RSS | Lo/- | Md/- | I-18 | Not started | List, post, tags and feed, published once there are two or three posts. Valid feed, and drafts absent in production |
 

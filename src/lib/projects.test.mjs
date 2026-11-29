@@ -69,8 +69,9 @@ test('the archived projects are the ones Filipe named', () => {
   assert.deepEqual(entries.filter((p) => p.archived).map((p) => p.id).sort(), ARCHIVED);
 });
 
-test('current projects are in progress; earlier ones are not', () => {
-  for (const id of CURRENT) assert.equal(byId[id].inProgress, true, id);
+test('current projects are in progress, or finished and maintained; the others are not', () => {
+  for (const id of CURRENT) assert.ok(byId[id].inProgress || byId[id].maintained, id);
+  assert.deepEqual(entries.filter((p) => p.maintained).map((p) => p.id), ['dra-victoria-laufer']);
   for (const id of [...CONSULTING, ...EARLIER]) assert.notEqual(byId[id].inProgress, true, id);
 });
 

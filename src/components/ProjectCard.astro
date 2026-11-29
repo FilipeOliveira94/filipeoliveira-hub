@@ -49,9 +49,10 @@ const meta = [p.start && p.end !== undefined ? projectPeriod(p.start, p.end, lan
     <h3>{title}</h3>
     {meta && <p class="meta">{meta}</p>}
     {
-      (p.inProgress || p.private || p.archived) && (
+      (p.inProgress || p.maintained || p.private || p.archived) && (
         <p class="badges">
           {p.inProgress && <span class="badge progress">{t.inProgress}</span>}
+          {p.maintained && <span class="badge maintained">{t.maintained}</span>}
           {p.private && <span class="badge">{t.privateRepo}</span>}
           {p.archived && <span class="badge">{t.archived}</span>}
         </p>
