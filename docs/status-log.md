@@ -4,6 +4,17 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-29 — Basic SEO live check (I-17)
+
+After PR #23 merged, the `deploy.yml` run of `d98f471` passed (`pages-config`, `build`, `deploy`).
+
+- validator.schema.org on `https://filipeoliveira-hub.com.br/` and `/en/`: 0 errors and 0 warnings on each. It reads one object per page, the `WebSite` (`name`, `url`, `inLanguage`) with the `Person` as its author.
+- The live pages carry the canonical and `og:url` on the domain (`/` and `/en/`), `og:image` at `/og.png` and `/en/og.png` (both answer 200 `image/png`), `noindex, nofollow` until I-18, and the JSON-LD with the D-022 title in each language.
+- `https://filipeoliveira-hub.com.br/sitemap.xml` lists `/` and `/en/` with their hreflang alternates; `robots.txt` has `Allow: /` and `Sitemap: https://filipeoliveira-hub.com.br/sitemap.xml`.
+- Google's Rich Results Test was not run: it has no API, and `WebSite` and `Person` are not rich result types it reports on. The acceptance names "the structured-data validator", which validator.schema.org covers.
+
+---
+
 ### 2026-11-29 — Basic SEO (I-17)
 
 Branch `feat/i-17-seo`. Med risk, Md size (expected and seen). Plan approved by Filipe with one answer: the `/brand/` sample pages get a permanent `noindex` and stay out of the sitemap.

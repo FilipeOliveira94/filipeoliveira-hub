@@ -5,7 +5,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | Project | Current |
 | --- | --- |
 | Repository | [FilipeOliveira94/filipeoliveira-hub](https://github.com/FilipeOliveira94/filipeoliveira-hub) |
-| Last updated | 2026-11-29 (America/Sao_Paulo). I-17 delivered: canonical, Open Graph, JSON-LD, sitemap and robots.txt, and the EN logo lockup |
+| Last updated | 2026-11-29 (America/Sao_Paulo). I-17 verified live: the structured-data validator reports no errors on `/` and `/en/` |
 | Current phase | Phase 1 — Identity and home |
 | Phase status | In progress |
 
@@ -28,8 +28,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 1. **I-31 scheduled run** — Monday 2026-11-30, 09:00 UTC: check that the first scheduled run of `deploy.yml` fetched the activity ("Fetch the GitHub activity" step) and deployed. The push runs already fetch it (799 commits and 217 PRs on 2026-11-29).
 2. **Phase 1 exit** — checked live on 2026-11-29: the PT and EN home pages serve the hero, the four photos, the counter and the experience in light and dark. The one gap, the `/en/` header logo reading "Engenheiro de Dados & Software", is fixed in the I-17 PR with the EN lockup of assets PR #10; check it live after that merge, then close the phase.
 3. **Phase 2** — I-12 (diagram component), I-13 (case study template, `docs/case-template.md`) and I-17 (SEO) delivered. Next: I-15 (projects page), which does not depend on Filipe's answers; I-14 can start its questions to Filipe. The header "Cases" link and a cases index come with the first published case (I-14).
-4. **I-17 after merge** — run the structured-data validator (validator.schema.org and Google's Rich Results Test) on the live `/` and `/en/`, and record the result in `docs/status-log.md`.
-5. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered at any time.
+4. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered at any time.
 
 ---
 
