@@ -4,6 +4,18 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-29 — Home page (I-11)
+
+Branch `feat/i-11-home`. Hi risk, Md size. Plan approved by Filipe with three answers: the counter goes beside the photo, skills and the case study highlight stay hidden while their collections are empty, and the photo has its background removed.
+
+- `src/components/Home.astro` replaces `PlaceholderPage.astro` on the PT and EN home pages. The hero adds the D-011 location above the name and the e-mail, LinkedIn and GitHub links (from `src/lib/site.ts`) below the title, as in the assets repository's `brand/hero/flow/4/preview.html`. The hero fills the viewport and `SiteHeader` overlays it on the home page only, with a band of the page color behind the links.
+- The next section has the photo on a brand panel, the years counter (`YearsCounter`, D-009) and the experience list (I-10). `SkillsSummary.astro` and `CaseHighlight.astro` read the `skills` and `cases` collections and render nothing while they are empty (I-16, I-14); the highlight gets its link when I-13 adds the case route.
+- Photo: the background was removed locally with rembg 2.0.67 and the BiRefNet portrait model, from `photos/portrait.jpg` of the assets repository, into `photos/portrait-cutout.png` there (not yet committed; Filipe commits it). `scripts/prepare-assets.mjs` takes the cutout, or else the original, trims the transparent margin and resizes it to 960 px wide with `sharp` (now a pinned direct dependency, 0.35.5, the version Astro already installed) into the gitignored `src/assets/generated/portrait.png`. Astro's `<Picture>` makes AVIF and WebP. Without a source the page shows a neutral panel.
+- `deploy.yml`: with the deploy key, `REQUIRE_PHOTO=true` fails the build without a portrait, and the new "Check the home pages" step (`scripts/check-home.mjs`, `make home`) requires the AVIF and WebP portrait in the page and in `dist/`. Without the key, the step still checks the location, the contact links, the years against `yearsSince`, and that there is no phone number and no job-seeking sentence.
+- Checks: `ASSETS_DIR=<assets checkout> make verify` passes (128 unit tests, the home check, axe light and dark, links in both base path modes, Lighthouse 100 in every category on 4 pages, home LCP 0.9 s, CLS 0.001). Without assets the home check passes and `--require-photo` fails as expected; `REQUIRE_PHOTO=true` without assets exits 1. Browser proof: 7 statements passed, 1 untested (the CI photo check).
+
+---
+
 ### 2026-11-29 — Fi grid with real activity (I-31)
 
 Branch `feat/i-31-fi-grid`. Risk raised from Med to Hi in the plan because of the `deploy.yml` schedule; Md size. Plan approved by Filipe with the grid in the header logo.

@@ -5,7 +5,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | Project | Current |
 | --- | --- |
 | Repository | [FilipeOliveira94/filipeoliveira-hub](https://github.com/FilipeOliveira94/filipeoliveira-hub) |
-| Last updated | 2026-11-29 (America/Sao_Paulo). I-31 delivered: the header Fi grid with public GitHub activity |
+| Last updated | 2026-11-29 (America/Sao_Paulo). I-11 delivered: the PT/EN home page with the photo, counter, location and contacts |
 | Current phase | Phase 1 — Identity and home |
 | Phase status | In progress |
 
@@ -26,9 +26,10 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 ## Next work
 
 1. **Filipe: `ASSETS_RELEASE_TOKEN`** — create the read-only fine-grained token and store the secret (ADR-0001 addendum), so CI builds the hero with its video.
-2. **I-31 after merge** — check that the first scheduled run of `deploy.yml` fetched the activity ("Fetch the GitHub activity" step) and deployed.
-3. **I-11** — the home page, on top of the hero.
-4. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered while phase 1 is built.
+2. **Filipe: the portrait cutout** — commit `photos/portrait-cutout.png` to the assets repository (made locally in I-11); until then CI builds the home page with `photos/portrait.jpg`, background included.
+3. **I-31 after merge** — check that the first scheduled run of `deploy.yml` fetched the activity ("Fetch the GitHub activity" step) and deployed.
+4. **Phase 1 exit** — after the I-11 merge, check the live PT/EN home page in light and dark, then close the phase.
+5. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered while phase 1 is built.
 
 ---
 
@@ -44,7 +45,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | I-10 | Experience summary | Delivered | `docs/status-log.md` 2026-11-28 (experience summary) |
 | I-30 | Hero: video and if/fi moment | Delivered | `docs/status-log.md` 2026-11-28 (hero video) |
 | I-31 | Fi grid with real activity | Delivered | `docs/status-log.md` 2026-11-29 (Fi grid) |
-| I-11 | Home page | Not started | — |
+| I-11 | Home page | Delivered | `docs/status-log.md` 2026-11-29 (home page) |
 
 Acceptance text of each issue: `ROADMAP.md` → Phase 1. Phase 0 evidence: `docs/status-log.md` (2026-11-25 and 2026-11-26).
 
@@ -61,8 +62,8 @@ Acceptance text of each issue: `ROADMAP.md` → Phase 1. Phase 0 evidence: `docs
 | --- | --- |
 | Date | 2026-11-29 |
 | Environment | WSL2, Node 22.23.4, Playwright Chromium |
-| Checks | `ASSETS_DIR=<assets checkout> make verify` passes: ESLint, `astro check` (0 errors), 116 unit tests, docs-lint, the image check, links in both base path modes, PT/EN pairs, axe in light and dark on 4 pages, and the Lighthouse assertions (100 in every category on the 4 pages; home LCP 1.2 s, CLS 0) |
-| Result | I-31 browser proof: 6 statements passed (live grid and the fixed-frame fallback in PT and EN, light and dark, 1440 and 390 px; the accessible name with the counts; no console errors, failed or third-party requests); 1 untested (the scheduled run, only on `main`). Evidence in `~/evidence/filipeoliveira-hub/I-31/` |
+| Checks | `ASSETS_DIR=<assets checkout> make verify` passes: ESLint, `astro check` (0 errors), 128 unit tests, docs-lint, the image check, links in both base path modes, PT/EN pairs, the new home check, axe in light and dark on 4 pages, and the Lighthouse assertions (100 in every category on the 4 pages; home LCP 0.9 s, CLS 0.001) |
+| Result | I-11 browser proof: 7 statements passed (first fold, header overlay, photo and counter, placeholder without assets, in PT and EN, light and dark, 1440 and 390 px; no console errors, failed or third-party requests); 1 untested (the CI photo check, which needs the deploy key on GitHub). Evidence in `~/evidence/filipeoliveira-hub/I-11/` |
 
 --- | --- |
 | Date | 2026-11-26 |
