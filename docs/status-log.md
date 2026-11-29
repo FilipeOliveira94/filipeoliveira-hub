@@ -4,6 +4,16 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-29 — Agent docs aligned with agent-config #15 to #21
+
+Branch `docs/agent-config-sync`, docs only, not a roadmap issue. Lo risk, Sm size.
+
+- `AGENTS.md`: the roadmap changes only at a phase's start and end (§4.1 and the §10 checklist); one git worktree per issue thread (§4 and §5); the "Agent workflow" block gains a Shared resources line (the `make dev` port).
+- `ROADMAP.md` (header only) and `docs/agent-workflow.md` follow the same rule; the plan prompt adds the `issue-cycle` step 1 checklist.
+- Checks: `make docs-lint` passes. `change-ledger lesson --list --project filipeoliveira-hub` shows no open lessons.
+
+---
+
 ### 2026-11-29 — Home page (I-11)
 
 Branch `feat/i-11-home`. Hi risk, Md size. Plan approved by Filipe with three answers: the counter goes beside the photo, skills and the case study highlight stay hidden while their collections are empty, and the photo has its background removed. In review he replaced the cutout with a 2x2 grid of four photos.

@@ -27,6 +27,8 @@ Return:
 8. Which items of the "Issue closing checklist" (AGENTS.md §10) this issue touches.
 9. For a content issue: the source of each piece of information (CV, old portfolio or Filipe's answer) and the questions that need an answer before writing.
 10. The Size and Risk, and whether planning raises either.
+11. The `issue-cycle` step 1 checklist items that apply (delivered vs verified, untrusted inputs, failure paths, secrets, access and exposure, expected lines).
+12. Whether this is the phase's first or last open issue, and so whether the PR edits `ROADMAP.md` (AGENTS.md §4.1).
 
 Keep the scope to this issue. Do not implement future phases and do not change the stack silently. If the issue turns out bigger or riskier, raise the rating and say why. Above Sm + Lo: present the plan and wait for my approval before editing. Sm + Lo: go straight on to implement and close.
 ```
@@ -37,7 +39,7 @@ Keep the scope to this issue. Do not implement future phases and do not change t
 Follow AGENTS.md.
 
 Implement only the plan we just agreed on.
-- Create the issue branch from an up-to-date main. Do not work on main.
+- Work in this thread's own git worktree, on the issue branch from an up-to-date main. Do not work on main or in the main checkout.
 - Keep the diff focused. Explain any deviation before making it.
 - Add or update the tests for the changed behavior.
 - Do not implement tasks from future phases.
@@ -60,7 +62,7 @@ Review the current diff against the agreed plan and the acceptance criterion. Do
 - Check that there is no content without a source, no CV PDF and no phone number.
 - Run the checks and report the actual output.
 - Point out acceptance criteria that are not met or not verified.
-- Apply the "Issue closing checklist" (AGENTS.md §10).
+- Apply the "Issue closing checklist" (AGENTS.md §10). Touch `ROADMAP.md` only if this is the phase's first or last open issue; otherwise the seen rating goes to `change-ledger finish`.
 - Commit with Conventional Commits, on the issue branch.
 - Push only the issue branch, open the PR and read the CI. Never push to main (AGENTS.md §5).
 

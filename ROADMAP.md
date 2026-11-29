@@ -8,7 +8,7 @@ The phases and issues I-01 to I-28 come from the PO's final plan (`filipeoliveir
 | --- | --- |
 | Last updated | 2026-11-29 |
 
-**Expected/Seen Risk and Size:** each cell is `expected/seen`. Risk is `Lo`, `Med` or `Hi`; Size is `Sm`, `Md` or `Lg` (scale in `~/.agents/claude/workflow.md`, repo `FilipeOliveira94/agent-config`; Hi risk here is listed in `AGENTS.md` §3). An open issue has only the expected half (`Med/-`, `Md/-`); the seen half is filled when it closes. These columns replace the old Size column (P/M/G in days).
+**Expected/Seen Risk and Size:** each cell is `expected/seen`. Risk is `Lo`, `Med` or `Hi`; Size is `Sm`, `Md` or `Lg` (scale in `~/.agents/claude/workflow.md`, repo `FilipeOliveira94/agent-config`; Hi risk here is listed in `AGENTS.md` §3). An open issue has only the expected half (`Med/-`, `Md/-`). The roadmap changes only at a phase's start and end: the first issue of a phase writes the expected halves, the change ledger holds each issue's seen rating meanwhile, and the phase's last open issue fills the seen halves with `change-ledger roadmap --write` and sets the Status of the phase's issues (`AGENTS.md` §4.1). These columns replace the old Size column (P/M/G in days).
 
 **Status:** `not started` · `in progress` · `delivered` · `verified` · `blocked` · `withdrawn`
 
