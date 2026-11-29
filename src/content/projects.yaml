@@ -1,0 +1,3 @@
+# projects collection (I-08); schema in src/lib/content-schemas.ts.
+# I-15 fills it. Every entry needs a unique id.
+[]

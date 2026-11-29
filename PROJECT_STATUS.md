@@ -5,7 +5,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | Project | Current |
 | --- | --- |
 | Repository | [FilipeOliveira94/filipeoliveira-hub](https://github.com/FilipeOliveira94/filipeoliveira-hub) |
-| Last updated | 2026-11-28 (America/Sao_Paulo). I-07 delivered: interface dictionary and reciprocal `hreflang`; I-06 verified |
+| Last updated | 2026-11-28 (America/Sao_Paulo). I-08 delivered: content collections with Zod schemas |
 | Current phase | Phase 1 — Identity and home |
 | Phase status | In progress |
 
@@ -25,8 +25,8 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 
 ## Next work
 
-1. **I-08, I-09** — collections and the years counter; they depend only on I-01.
-2. **I-10** — the experience summary, once I-08 is in (I-07 is delivered).
+1. **I-09** — the years counter; it depends only on I-01.
+2. **I-10** — the experience summary fills `src/content/experience.yaml` (I-07 and I-08 are delivered).
 3. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered while phase 1 is built.
 
 ---
@@ -38,7 +38,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | I-05 | Brand tokens and component sample | Verified | `docs/status-log.md` 2026-11-26; Filipe approved the sample at `/brand/`; PR #11 merged |
 | I-06 | Base layout | Verified | `docs/status-log.md` 2026-11-26 (base layout); PR #12 merged |
 | I-07 | PT/EN routing | Delivered | `docs/status-log.md` 2026-11-28 (PT/EN routing) |
-| I-08 | Collections and schemas | Not started | — |
+| I-08 | Collections and schemas | Delivered | `docs/status-log.md` 2026-11-28 (collections and schemas) |
 | I-09 | Dynamic years counter in data | Not started | — |
 | I-10 | Experience summary | Not started | — |
 | I-30 | Hero: video and if/fi moment | Not started | — |
@@ -60,8 +60,8 @@ Acceptance text of each issue: `ROADMAP.md` → Phase 1. Phase 0 evidence: `docs
 | --- | --- |
 | Date | 2026-11-28 |
 | Environment | WSL2, Node 22.23.4, Playwright Chromium |
-| Checks | `make verify` passes: ESLint, `astro check` (0 errors), 72 unit tests, docs-lint, the image check, links in both base path modes, PT/EN pairs with `hreflang`, axe in light and dark on 4 pages, and the Lighthouse assertions |
-| Result | Every page lists pt-BR, en and x-default alternates pointing to its pair; the switcher goes from `/` to `/en/` and from `/en/brand/` to `/brand/` (browser proof in the I-07 entry of `docs/status-log.md`) |
+| Checks | `make verify` passes: ESLint, `astro check` (0 errors), 83 unit tests, docs-lint, the image check, links in both base path modes, PT/EN pairs with `hreflang`, axe in light and dark on 4 pages, and the Lighthouse assertions |
+| Result | `astro build` fails on a case study with a bad `variant`, a case without its EN pair, a metric without `source`, a project `tag` without `en`, an entry without `id` and invalid YAML; a valid case pair and a project with an `image` build (temporary fixtures, removed) |
 
 --- | --- |
 | Date | 2026-11-26 |
@@ -92,7 +92,7 @@ Full index: [`DECISIONS.md`](DECISIONS.md). Only the ones that block the current
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 0 | Astro structure, deploy, domain and PR checks | Verified |
-| 1 | Brand, layout in both themes, i18n, collections, counter, experience, hero, home page | Not started |
+| 1 | Brand, layout in both themes, i18n, collections, counter, experience, hero, home page | In progress |
 | 2 | Diagrams, case studies, projects page, skills, SEO and MVP release | Not started |
 | 3 | Future content: detailed experience, client sheets, new case studies, blog | Not started |
 | 4 | Analytics, Search Console | Not started |
