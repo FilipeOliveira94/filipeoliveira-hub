@@ -4,6 +4,21 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-29 — Basic SEO (I-17)
+
+Branch `feat/i-17-seo`. Med risk, Md size (expected and seen). Plan approved by Filipe with one answer: the `/brand/` sample pages get a permanent `noindex` and stay out of the sitemap.
+
+- `src/components/BaseHead.astro` writes on every page a canonical link, the Open Graph tags (type, site name, title, description, url, locale and its alternate, image with type, size and alt), `twitter:card` and a JSON-LD `@graph` with the `WebSite` and the `Person` (name, the D-022 title in the page's language, the LinkedIn and GitHub links; the person's `@id` is on the PT home page). Every URL is absolute on `SITE_URL` and `BASE_PATH`. The rules live in `src/lib/seo.mjs`: `RELEASED = false` keeps every page `noindex` until I-18, and `NOINDEX_PATHS` keeps `/brand/` and `/en/brand/` out for good.
+- `src/lib/og-image.ts` renders a 1200×630 Open Graph image per language at build time with `sharp`, the logo lockup on the dark theme background: `og.png` from `fi-logo-dark.svg` and `en/og.png` from `fi-logo-dark-en.svg`. No binary is committed and no photo is used.
+- In review Filipe asked for the EN image to carry the EN tagline. The assets repository's generator (`tools/brand/build.mjs`) now also writes `fi-logo-{light,dark}-en.svg` with "Data & Software Engineer" (assets PR #10); the two SVGs are copied into `src/assets/brand/logo/`. The `/en/` header uses `fi-logo-light-en.svg`, which closes the phase 1 exit gap where it read "Engenheiro de Dados & Software"; `check-seo` fails when an EN page points to the PT image.
+- `src/integrations/seo-files.mjs` writes `sitemap.xml` (every HTML page of the build except `404.html` and `NOINDEX_PATHS`, with hreflang alternates) and `robots.txt` (`Allow: /` and the absolute sitemap URL) after the build. No new dependency.
+- `scripts/check-seo.mjs` (`npm run seo`, `make seo`) fails on a missing or foreign canonical, an `og:url` that differs from it, a missing Open Graph tag or Twitter card, an `og:image` not in the build, JSON-LD that does not parse or lacks `@context`/`@type`, a brand page without `noindex`, a sitemap that does not list exactly the indexable pages, or a `robots.txt` without the sitemap line. CI runs it on the root, project-path and published builds; the published one carries the domain from `configure-pages`.
+- Checks: `npm run lint`, `astro check` (0 errors), `npm test` (155 pass), `npm run build`, `links`, `pairs`, `home`, `seo`, `make axe` (4 pages, light and dark) and Lighthouse (100 in every category on the 4 pages, `canonical` audit included) pass at the root; `build`, `links` and `seo` pass with `BASE_PATH=/filipeoliveira-hub` and with `SITE_URL=https://filipeoliveira-hub.com.br`, where the sitemap and canonical carry the domain. Running `seo` against the domain build with the default `SITE_URL` fails on the sitemap and `robots.txt` lines, as it should.
+- Browser check on the built `/en/brand/` header in light and dark: the lockup reads "Data & Software Engineer" at the header's 40 px height.
+- Pending: the structured-data validator needs the live URL; it runs after the merge and deploy. Per-page images are I-26.
+
+---
+
 ### 2026-11-29 — Case study template (I-13)
 
 Branch `feat/i-13-case-template`. Lo risk, Md size (expected and seen; about 530 lines of code, tests and config).

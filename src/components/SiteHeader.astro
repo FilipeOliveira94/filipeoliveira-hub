@@ -6,7 +6,8 @@ import { withBase } from '../lib/paths';
 import { HOME, NAV, type Lang } from '../lib/lang';
 import { t as dictionary } from '../i18n/ui';
 import { readActivity } from '../lib/activity.mjs';
-import logoSource from '../assets/brand/logo/fi-logo-light.svg?raw';
+import logoPt from '../assets/brand/logo/fi-logo-light.svg?raw';
+import logoEn from '../assets/brand/logo/fi-logo-light-en.svg?raw';
 import { activityLabel, hasActivity, logoLevels, logoMarkup, logoParts } from '../lib/fi-logo.mjs';
 
 interface Props {
@@ -23,7 +24,10 @@ const trim = (p: string) => p.replace(/\/+$/, '') || '/';
 // The Fi grid with Filipe's public GitHub activity of the last six weeks
 // (I-31), read at build time; without it, the fixed logo frame.
 const activity = readActivity();
-const { viewBox, wordmark } = logoParts(logoSource);
+// The wordmark's tagline follows the page language (D-022).
+const { viewBox, wordmark } = logoParts(lang === 'en' ? logoEn : logoPt);
+const [, , vbWidth, vbHeight] = viewBox.split(/\s+/).map(Number);
+const logoWidth = Math.round((40 * vbWidth) / vbHeight);
 const logo = logoMarkup(logoLevels(activity), wordmark);
 const activityText = hasActivity(activity) ? activityLabel(t.activity, activity) : undefined;
 const logoLabel = activityText ? `${t.logoLink}. ${activityText}` : t.logoLink;
@@ -32,7 +36,7 @@ const logoLabel = activityText ? `${t.logoLink}. ${activityText}` : t.logoLink;
 <header class:list={['site-header', { overlay }]}>
   <div class="inner">
     <a class="logo" href={withBase(HOME[lang])} aria-label={logoLabel} title={activityText} data-activity={activityText ? 'live' : 'frame'}>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} width="153" height="40" aria-hidden="true" focusable="false" set:html={logo} />
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} width={logoWidth} height="40" aria-hidden="true" focusable="false" set:html={logo} />
     </a>
     <nav aria-label={t.nav}>
       <ul>

@@ -22,6 +22,15 @@ test('the wordmark keeps its paths and uses the theme tokens', () => {
   assert.match(wordmark, /var\(--fi-muted\)/);
 });
 
+test('the EN lockup has the same grid and themed wordmark, with the EN tagline (I-17)', () => {
+  const en = readFileSync(new URL('../assets/brand/logo/fi-logo-light-en.svg', import.meta.url), 'utf8');
+  assert.equal(en.match(/<g>(.*?)<\/g>/)[1], logo.match(/<g>(.*?)<\/g>/)[1]);
+  assert.match(en, /aria-label="Filipe Oliveira, Data &amp; Software Engineer"/);
+  const { viewBox, wordmark } = logoParts(en);
+  assert.match(viewBox, /^0 0 [\d.]+ 80\.8$/);
+  assert.doesNotMatch(wordmark, /fill="#/);
+});
+
 test('without activity the logo is the fixed frame', () => {
   assert.deepEqual(logoLevels(null), LOGO_FRAME);
   assert.deepEqual(logoLevels({ today: '2026-11-28', daily: {}, commits: 0, prs: 0 }), LOGO_FRAME);

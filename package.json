@@ -19,6 +19,7 @@
     "photos": "node scripts/check-no-photos.mjs --range origin/main..HEAD",
     "pairs": "node scripts/check-pairs.mjs",
     "home": "node scripts/check-home.mjs",
+    "seo": "node scripts/check-seo.mjs",
     "axe": "node scripts/check-axe.mjs",
     "lighthouse": "lhci autorun"
   },
