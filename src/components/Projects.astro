@@ -1,0 +1,63 @@
+---
+// Projects page (I-15, D-029), shared by the PT and EN pairs: current projects
+// ("Atuais", in progress), the CV's consulting projects, then earlier ones
+// ("Anteriores"), archived last. Drafts are never rendered. The intro and the
+// fictitious-data notice come from the old gallery, the consulting note from
+// the CV.
+import { getCollection } from 'astro:content';
+import { caseSlug, casesIn } from '../lib/cases';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from './ProjectCard.astro';
+import { langOf, sitePathOf } from '../lib/lang';
+import { t as dictionary } from '../i18n/ui';
+
+const lang = langOf(sitePathOf(Astro.url.pathname, import.meta.env.BASE_URL));
+const t = dictionary(lang);
+// The loader does not keep the YAML order: `order` sets it, then the title.
+const caseSlugs = (await casesIn(lang)).map(caseSlug);
+const published = (await getCollection('projects', (p) => !p.data.draft))
+  .map((p) => p.data)
+  .sort((a, b) => Number(a.archived) - Number(b.archived) || a.order - b.order || a.id.localeCompare(b.id));
+const groups = [
+  { id: 'current', heading: t.projectsCurrent, note: undefined },
+  { id: 'consulting', heading: t.projectsConsulting, note: t.projectsConsultingNote },
+  { id: 'earlier', heading: t.projectsEarlier, note: t.projectsFictitious },
+].map((g) => ({ ...g, items: published.filter((p) => p.group === g.id) }));
+---
+
+<BaseLayout title={`${t.projects} — Filipe Oliveira`} description={t.projectsIntro}>
+  <h1>{t.projects}</h1>
+  <p class="intro">
+    {t.projectsIntro}{' '}
+    {t.projectsSite} <a href="https://github.com/FilipeOliveira94/filipeoliveira-hub">{t.projectsSiteLink}</a>.
+  </p>
+  {
+    groups.map((g) => (
+      <section aria-labelledby={`group-${g.id}`} data-group={g.id}>
+        <h2 id={`group-${g.id}`}>{g.heading}</h2>
+        {g.note && <p class="note">{g.note}</p>}
+        <div class="grid">
+          {g.items.map((p) => (
+            <ProjectCard project={p} lang={lang} caseSlugs={caseSlugs} />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .intro,
+  .note {
+    max-width: var(--measure);
+    color: var(--color-text-muted);
+  }
+  section {
+    margin-top: var(--space-7);
+  }
+  .grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  }
+</style>

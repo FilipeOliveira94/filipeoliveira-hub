@@ -1,9 +1,9 @@
 // Fails when a page or a content item lacks its PT/EN pair (I-04, D-003).
 // Usage: node scripts/check-pairs.mjs [distDir] [contentDir]
 // Pages: PT lives at the root of dist/ and EN under dist/en/ with the same
-// path, so every HTML page needs its mirror. 404.html is exempt: GitHub Pages
-// serves a single root 404 for every path. If I-07 translates the slugs, this
-// mapping changes with it.
+// path, or with the translated first segment of SLUGS (src/lib/lang.ts, I-15),
+// so every HTML page needs its mirror. 404.html is exempt: GitHub Pages
+// serves a single root 404 for every path.
 // hreflang (I-07): every page with a pair lists pt-BR and x-default pointing
 // to the PT page and en pointing to the EN page. Both pages of a pair are
 // checked, so the links are reciprocal. An href may be absolute (published
@@ -16,6 +16,7 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { htmlPages, normalizeBase, resolveFile, walk } from './lib/dist.mjs';
+import { alternatePath } from '../src/lib/lang.ts';
 
 const EXEMPT_PAGES = new Set(['404.html']);
 const LANGS = { pt: 'en', en: 'pt' };
@@ -62,7 +63,7 @@ export async function checkPairs(distDir, contentDir, basePath = '/') {
   const pages = new Set((await htmlPages(distDir)).filter((p) => !EXEMPT_PAGES.has(p)));
   for (const page of pages) {
     const isEn = page.startsWith('en/');
-    const pair = isEn ? page.slice(3) : `en/${page}`;
+    const pair = alternatePath(`/${page}`).slice(1);
     if (!pages.has(pair)) {
       errors.push(`page ${page} has no ${isEn ? 'PT' : 'EN'} pair (${pair})`);
       continue;

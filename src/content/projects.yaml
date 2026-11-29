@@ -1,3 +1,534 @@
-# projects collection (I-08); schema in src/lib/content-schemas.ts.
-# I-15 fills it. Every entry needs a unique id.
-[]
+# projects collection (I-15, D-029); schema in src/lib/content-schemas.ts.
+# A description comes only from the old gallery (filipe-portfolio, projetos.html,
+# English only) or from the repository description on GitHub; the other
+# language is a translation that Filipe reviews before the release (I-18).
+# Images come from each project's repository, report or published page and live
+# in src/assets/projects/ (D-027), or are illustrations Filipe generated from the
+# I-15 prompts; a project without one shows the brand mark.
+# Left out on purpose (I-15): opendatasus_flu_analysis and filipe-portfolio; this
+# site is linked from the page intro, as in the old gallery; aconta-site has no
+# description or published page.
+
+# --- Current ("Atuais") ---
+
+- id: open-data-platform
+  title: open-data-platform
+  group: current
+  order: 1
+  kind: personal
+  inProgress: true
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  description:
+    pt: >-
+      Construir e operar uma plataforma de dados moderna sem amarração a nuvem: o stack roda
+      localmente com Docker Compose, e o mesmo desenho é mapeado para a AWS com Terraform. Cobre
+      ingestão real, batch e streaming, CDC, camadas de lakehouse, além de qualidade, linhagem,
+      observabilidade e FinOps.
+    en: >-
+      Build and operate a modern data platform without cloud lock-in: run the stack locally on
+      Docker Compose, then map the same design to AWS with Terraform. Covers real ingestion, batch
+      and streaming, CDC, lakehouse layers, plus quality, lineage, observability, and FinOps.
+  descriptionSource: github
+  # TODO(I-14): add the case study link once its page exists.
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/open-data-platform' }
+    - { kind: report, url: 'https://filipeoliveira94.github.io/open-data-platform/' }
+  image: ../assets/projects/open-data-platform.webp
+
+- id: aconta
+  title: A Conta
+  group: current
+  order: 2
+  kind: personal
+  inProgress: true
+  # The repository is private: no link (I-15). Description from its GitHub description.
+  private: true
+  tag: { pt: Produto, en: Product }
+  description:
+    pt: App de gestão financeira pessoal e familiar.
+    en: A personal and family finance app.
+  descriptionSource: github
+  # Editorial illustration Filipe generated from the I-15 prompt (ChatGPT, 2026-11-29).
+  image: ../assets/projects/aconta.webp
+
+- id: pedsletter
+  title: PedsLetter
+  group: current
+  order: 3
+  kind: personal
+  inProgress: true
+  tag: { pt: Produto com IA, en: AI product }
+  description:
+    pt: Resumos de literatura pediátrica gerados por IA e calculadoras clínicas (conteúdo não revisado).
+    en: AI-generated summaries of pediatric literature and clinical calculators (content not reviewed).
+  descriptionSource: github
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/pedsletter' }
+  # Editorial illustration Filipe generated from the I-15 prompt (ChatGPT, 2026-11-29).
+  image: ../assets/projects/pedsletter.webp
+
+- id: plantao
+  title: Plantão
+  group: current
+  order: 4
+  kind: personal
+  inProgress: true
+  tag: { pt: Jogo, en: Game }
+  description:
+    pt: >-
+      Jogo de navegador para médicos, ambientado em unidades de saúde brasileiras (texto do jogo em
+      pt-BR). Código disponível apenas para leitura.
+    en: >-
+      Browser game for physicians set in Brazilian care units (game text in pt-BR). Source-available,
+      view-only.
+  descriptionSource: github
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/plantao' }
+    - { kind: live, url: 'https://filipeoliveira94.github.io/plantao/' }
+  image: ../assets/projects/plantao.webp
+
+- id: agent-config
+  title: agent-config
+  group: current
+  order: 5
+  kind: personal
+  inProgress: true
+  tag: { pt: Agentes de IA, en: AI agents }
+  description:
+    pt: Skills pessoais para agentes de programação.
+    en: Personal skills for coding agents.
+  descriptionSource: github
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/agent-config' }
+  # Editorial illustration Filipe generated from the I-15 prompt (ChatGPT, 2026-11-29).
+  image: ../assets/projects/agent-config.webp
+
+# A client project, published at Filipe's request (I-15, 2026-11-29); I-20 had
+# reserved it as a draft. Finished, only maintained (Filipe). The description is
+# Filipe's LinkedIn project text; the PT is its translation (I-18 review).
+- id: dra-victoria-laufer
+  title: Dra. Victória Laufer
+  group: current
+  order: 6
+  kind: client
+  maintained: true
+  tag: { pt: Site, en: Website }
+  description:
+    pt: >-
+      Redesign do site de uma médica, migrado de Jekyll para Astro: saída estática, zero JavaScript no
+      cliente e CSS escrito à mão com todos os tokens em um só arquivo. O texto usa só 12 pares de
+      cores aprovados, todos com contraste de 4,5:1 ou mais, verificados por um script. Deploy com
+      GitHub Actions no GitHub Pages, com textos adaptados às regras de publicidade médica. Lighthouse
+      mobile 100 em Performance e Acessibilidade.
+    en: >-
+      Redesign of a doctor's website, moved from Jekyll to Astro: static output, zero client-side
+      JavaScript, and hand-written CSS with all tokens in one file. Text uses only 12 approved color
+      pairs, all at 4.5:1 contrast or higher, checked by a script. Deployed with GitHub Actions to
+      GitHub Pages, with copy adapted to medical advertising rules. Lighthouse mobile 100 for
+      Performance and Accessibility.
+  descriptionSource: linkedin
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/dra-victoria-laufer' }
+    - { kind: live, url: 'https://dravictorialaufer.com.br/' }
+  # A screenshot of the live site's hero that Filipe supplied (I-15, 2026-11-29):
+  # a project image under D-027.
+  image: ../assets/projects/dra-victoria-laufer.webp
+
+# --- Consulting ("Projetos de consultoria") ---
+# Filipe's CV (PT and EN versions, I-10 thread, 2026-11-28): "Projetos de
+# consultoria" / "Consulting Projects", and the Tech Lead role. Clients stay
+# anonymized by industry, as in the CV; no link (Filipe, I-15). Every number
+# and description is the CV's. The EN titles, the months and the order come
+# from Filipe's LinkedIn projects (screenshots in the I-15 thread, 2026-11-29);
+# the PT titles are their translation (I-18 review). A published case study
+# whose file is named after a project id is linked from its card.
+
+- id: b2b-marketing-platform
+  title: { pt: 'Plataforma de dados de marketing B2B', en: 'B2B marketing data platform' }
+  group: consulting
+  order: 9
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  start: 2023-02
+  end: 2024-04
+  role: { pt: tech lead, en: Tech Lead }
+  description:
+    pt: >-
+      Tech lead do projeto de uma plataforma de marketing B2B em GCP, referência técnica para um time
+      de 5 pessoas. Relatório Power BI monolítico migrado para BigQuery + Power BI a 20% do custo, e
+      API migrada de Java para Python no GKE (-R$ 2 mil/mês). Ingestão de 7 fontes via Cloud Functions
+      e GKE e padronização de 20+ bases em camadas curadas para self-service. Infraestrutura no GCP com
+      Terraform, com deploy em VMs, funções serverless, Kubernetes e Apache Airflow.
+    en: >-
+      Tech lead for a B2B marketing platform project on GCP, technical reference for a five-person
+      team. Moved a monolithic Power BI report to BigQuery + Power BI at 20% of the cost, and migrated
+      an API from Java to Python on GKE (-BRL 2k/month). Ingested 7 sources via Cloud Functions and GKE
+      and standardized 20+ data sources into curated layers for self-service. Built GCP infrastructure
+      with Terraform, deploying workloads on VMs, serverless functions, Kubernetes, and Apache Airflow.
+  descriptionSource: cv
+
+- id: fiber-optic-isp
+  title: { pt: 'Migração para Databricks — provedor de fibra óptica', en: 'Databricks migration — fiber-optic ISP' }
+  group: consulting
+  order: 7
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  start: 2024-05
+  end: 2025-01
+  description:
+    pt: >-
+      Processamento diário de 26h para 6h (-77%) migrando 50+ DAGs para Databricks: SQL Server (10+
+      bancos) em batch e SQS em streaming (5 mi eventos/dia), PySpark na bronze, dbt na silver/gold,
+      job clusters otimizados, Unity Catalog e Databricks SQL com 200+ tabelas para 3 times.
+    en: >-
+      Cut the daily batch from 26h to 6h (-77%) by migrating 50+ DAGs to Databricks: SQL Server (10+
+      databases) in batch and SQS streaming (5M events/day), PySpark for bronze, dbt for silver/gold,
+      right-sized job clusters, Unity Catalog and Databricks SQL serving 200+ tables to 3 teams.
+  descriptionSource: cv
+
+- id: procurement-price-intelligence
+  title: { pt: 'Padronização de bots de preços', en: 'Pricing bot standardization' }
+  group: consulting
+  order: 8
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  start: 2024-03
+  end: 2024-10
+  description:
+    pt: >-
+      200+ bots de RPA padronizados em bibliotecas Python próprias para 150+ fontes, orquestrados por
+      Airflow em VM; tempo para criar um bot caiu de 3 dias úteis para 6h. Dados em S3 com reverse ETL
+      para vários times.
+    en: >-
+      Standardized 200+ RPA bots on in-house Python libraries covering 150+ sources, orchestrated by
+      Airflow on a VM; cut time to ship a new bot from 3 business days to 6h. Data in S3 with reverse
+      ETL to several teams.
+  descriptionSource: cv
+
+- id: email-marketing-platform
+  title: { pt: 'Lakehouse de perfilamento de clientes — e-mail marketing', en: 'Customer-profiling lakehouse — email marketing' }
+  group: consulting
+  order: 5
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  start: 2024-10
+  end: 2025-06
+  role: { pt: engenheiro líder, en: Lead Engineer }
+  description:
+    pt: >-
+      Lakehouse de perfilamento de clientes: 5.000+ tabelas MySQL e MongoDB via DMS e streaming Kafka
+      Connect (1 mi eventos/dia), PySpark no EMR em camadas medalhão com tratamento de skew severo
+      (~70% dos dados) e Athena com 100 mi registros na tabela principal.
+    en: >-
+      Customer-profiling lakehouse: 5,000+ MySQL and MongoDB tables via DMS plus Kafka Connect
+      streaming (1M events/day), PySpark on EMR in medallion layers handling severe skew (~70% of
+      data), and Athena with 100M records in the main table.
+  descriptionSource: cv
+
+- id: construction-company
+  title: { pt: 'Lakehouse de métricas operacionais — construtora', en: 'Operational-metrics lakehouse — construction' }
+  group: consulting
+  order: 2
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  start: 2025-06
+  end: 2026-05
+  description:
+    pt: >-
+      Lakehouse de métricas operacionais na AWS: 7 fontes via Airbyte e EMR, PySpark em camadas
+      medalhão orquestrado por Step Functions e 100+ tabelas no Athena para vários times.
+    en: >-
+      Operational-metrics lakehouse on AWS: 7 sources via Airbyte and EMR, PySpark medallion layers
+      orchestrated by Step Functions, and 100+ Athena tables serving several teams.
+  descriptionSource: cv
+
+- id: tv-broadcaster
+  title: { pt: 'Lakehouse on-premises open source — emissora de TV', en: 'Open-source on-prem lakehouse — TV broadcaster' }
+  group: consulting
+  order: 4
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  start: 2025-09
+  end: 2025-11
+  role: { pt: engenheiro líder, en: Lead Engineer }
+  description:
+    pt: >-
+      Lakehouse on-premises 100% open source: NiFi (4 fontes), MinIO + Iceberg, Spark e dbt em camadas
+      medalhão, Trino e Metabase, orquestrado por Airflow.
+    en: >-
+      Fully open-source on-prem lakehouse: NiFi (4 sources), MinIO + Iceberg, Spark and dbt medallion
+      layers, Trino and Metabase, orchestrated by Airflow.
+  descriptionSource: cv
+
+- id: media-agency
+  title: { pt: 'Lakehouse gerencial — agência de mídia', en: 'Management lakehouse — media agency' }
+  group: consulting
+  order: 3
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  start: 2025-09
+  end: 2026-02
+  description:
+    pt: >-
+      Lakehouse na AWS com 4 fontes via Lambda, PySpark no EMR com SCD tipo 2 para análise de receita e
+      Athena + Power BI para 2 times.
+    en: >-
+      AWS lakehouse with 4 sources via Lambda, PySpark on EMR with SCD Type 2 for revenue analysis, and
+      Athena + Power BI serving 2 teams.
+  descriptionSource: cv
+
+- id: financial-notary-services
+  title: { pt: 'Pipelines de processos cartorais — serviços financeiros', en: 'Notary-workflow pipelines — financial services' }
+  group: consulting
+  order: 6
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  start: 2025-04
+  end: 2025-06
+  description:
+    pt: >-
+      Pipelines em Azure (Data Factory, Blob Storage, Synapse com PySpark) para novos processos
+      cartorais, servindo Power BI.
+    en: >-
+      Azure pipelines (Data Factory, Blob Storage, Synapse with PySpark) for new notary workflows,
+      serving Power BI.
+  descriptionSource: cv
+
+- id: brand-analytics
+  title: { pt: 'Coleta automatizada — análise de marca', en: 'Automated collection — brand analytics' }
+  group: consulting
+  order: 10
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  start: 2024-01
+  end: 2024-03
+  description:
+    pt: >-
+      Coleta de 5 fontes via Cloud Functions para GCS e BigQuery, com Google Sheets + Apps Script para o
+      time de análise.
+    en: >-
+      Collection from 5 sources via Cloud Functions into GCS and BigQuery, with Google Sheets + Apps
+      Script serving the analytics team.
+  descriptionSource: cv
+
+- id: freight-carrier
+  title: { pt: 'Arquitetura com data contracts — transportadora', en: 'Data-contracts architecture — freight carrier' }
+  group: consulting
+  order: 1
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  start: 2026-05
+  end: 2026-05
+  description:
+    pt: Arquitetura inicial de lakehouse on-premises com data contracts, Airflow, Airbyte, Spark e dbt.
+    en: Initial on-prem lakehouse architecture with data contracts, Airflow, Airbyte, Spark and dbt.
+  descriptionSource: cv
+
+# --- Earlier ("Anteriores") ---
+
+- id: airflow-covid-vaccines-etl
+  title: airflow-covid-vaccines-etl
+  group: earlier
+  order: 1
+  # Archived by Filipe (I-15): the badge and the last position in the group.
+  archived: true
+  kind: personal
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  description:
+    pt: >-
+      Job de ETL no Apache Airflow que extrai dados de vacinação contra a Covid no Brasil e os carrega
+      em três bancos de dados diferentes.
+    en: >-
+      Apache Airflow ETL job to extract Covid vaccine data in Brazil and load it into three different
+      databases.
+  descriptionSource: github
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/airflow-covid-vaccines-etl' }
+
+- id: nps-nlp-script
+  title: NPS Commentaries NLP Analysis
+  group: earlier
+  order: 2
+  kind: personal
+  tag: { pt: NLP, en: NLP }
+  description:
+    pt: >-
+      Um script que obtém as palavras, bigramas e trigramas (combinações de 2 e 3 palavras)
+      principais nos comentários de uma pesquisa de NPS e gera uma nuvem de palavras para cada caso,
+      depois de aplicar NLP (processamento de linguagem natural) para padronizar os dados e não
+      terminar com milhares de categorias.
+    en: >-
+      A script to obtain the main words, bigrams and trigrams (2 and 3-word combinations,
+      respectively) in the commentaries of an NPS survey, generating a wordcloud for each case, after
+      applying NLP (natural language processing) to standardize the data so we don't end with
+      thousands of categories.
+  descriptionSource: old-gallery
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/nps-nlp-script' }
+    - { kind: report, url: 'https://filipeoliveira94.github.io/nps-nlp-script/' }
+  image: ../assets/projects/nps-nlp-script.webp
+
+- id: kaggle-talking-data-ad-fraud
+  title: TalkingData Ad Fraud Detection
+  group: earlier
+  order: 3
+  kind: personal
+  tag: { pt: Machine learning, en: Machine learning }
+  description:
+    pt: >-
+      Uma competição do Kaggle sobre um problema comum de ciência de dados: detecção de fraude. O caso
+      da TalkingData era fraude em cliques de anúncios, que gera dados enganosos e prejudica os
+      esforços de marketing. Vários modelos de classificação de ML foram usados e comparados, além de
+      uma análise exploratória inicial.
+    en: >-
+      A Kaggle competition to a common solution of data science: fraud detection. TalkingData's case
+      was fraud in ad clicks, generating misleading data that would damper marketing efforts. Various
+      classification ML models were employed and compared, aside from initial exploratory analysis.
+  descriptionSource: old-gallery
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/kaggle-talking-data-ad-fraud' }
+    - { kind: report, url: 'https://filipeoliveira94.github.io/kaggle-talking-data-ad-fraud/' }
+  legacyLinks:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/-Kaggle-TalkingData_AdFraud' }
+  image: ../assets/projects/kaggle-talking-data-ad-fraud.webp
+
+- id: kaggle-grupo-bimbo-inventory-demand
+  title: Grupo Bimbo Inventory Demand
+  group: earlier
+  order: 4
+  kind: personal
+  tag: { pt: Machine learning, en: Machine learning }
+  description:
+    pt: >-
+      Para ter estoque suficiente em mais de 1 milhão de lojas, o Grupo Bimbo precisava de um modelo
+      que previsse a demanda de estoque a partir de dados de vendas, que a empresa disponibilizou no
+      Kaggle. Usei alguns modelos de regressão de ML e comparei as métricas resultantes para achar
+      modelos mais simples e precisos.
+    en: >-
+      Grupo Bimbo's problem to have enough supply for its over 1 million stores needed a model that
+      could predict inventory demand based on sales data, which they provided on Kaggle. I employed
+      some regression ML models and compared their resulting metrics to find simpler and accurate
+      models.
+  descriptionSource: old-gallery
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/kaggle-grupo-bimbo-inventory-demand' }
+    - { kind: report, url: 'https://filipeoliveira94.github.io/kaggle-grupo-bimbo-inventory-demand/' }
+  legacyLinks:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/-Kaggle-GrupoBimbo_InventoryDemand' }
+  image: ../assets/projects/kaggle-grupo-bimbo-inventory-demand.webp
+
+- id: kaggle-santander-customer-satisfaction
+  title: Santander Customer Satisfaction
+  group: earlier
+  order: 5
+  kind: personal
+  tag: { pt: Machine learning, en: Machine learning }
+  description:
+    pt: >-
+      Numa competição do Kaggle, o Santander disponibilizou dados anonimizados de satisfação de
+      clientes com centenas de variáveis, o que tornou a modelagem um desafio divertido para achar o
+      melhor modelo para outro problema comum de ciência de dados: identificar o cliente insatisfeito
+      antes que ele vá embora.
+    en: >-
+      On a Kaggle competition, Santander displayed anonymized customer satisfaction data with hundreds
+      of features, making this a pretty fun challenge on modelling to find the best model to solve
+      another common solution of data science: being able to identify unsatisfied customer before
+      they leave.
+  descriptionSource: old-gallery
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/kaggle-santander-customer-satisfaction' }
+    - { kind: report, url: 'https://filipeoliveira94.github.io/kaggle-santander-customer-satisfaction/' }
+  legacyLinks:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/-Kaggle-SantanderCustomerSatisfaction' }
+  image: ../assets/projects/kaggle-santander-customer-satisfaction.webp
+
+- id: telecom-company-churn
+  title: Telecom Company Churn Rate
+  group: earlier
+  order: 6
+  kind: personal
+  tag: { pt: Machine learning, en: Machine learning }
+  description:
+    pt: >-
+      Um projeto de machine learning para prever o churn de clientes de uma operadora de telecom
+      fictícia, para evitar que clientes que não reclamam abandonem a relação comercial. Foram usados
+      um pipeline de pré-processamento e um modelo de regressão logística, com uma boa dose de
+      análise exploratória também.
+    en: >-
+      A machine learning project to predict customer churn on a fictional telecommunications company,
+      in order to prevent non-vocal customers to abandon commercial relations. A pipeline with
+      pre-processing and a logistic regression model were employed, with a good dose of exploratory
+      analysis too.
+  descriptionSource: old-gallery
+  links:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/telecom-company-churn' }
+    - { kind: report, url: 'https://filipeoliveira94.github.io/telecom-company-churn/' }
+  legacyLinks:
+    - { kind: repo, url: 'https://github.com/FilipeOliveira94/Telecom-Company-Churn' }
+  image: ../assets/projects/telecom-company-churn.webp
+
+- id: refund-analysis
+  title: Refund Analysis
+  group: earlier
+  order: 7
+  kind: personal
+  tag: { pt: Análise de dados, en: Data analysis }
+  description:
+    pt: >-
+      Uma análise exploratória para obter insights sobre um problema central na maioria dos
+      negócios: reembolsos. Mostra insights em várias camadas do negócio, categorizando cada caso por
+      dia da compra, motivo do reembolso e métricas de desempenho, entre outras métricas-chave do
+      caso.
+    en: >-
+      An exploratory analysis to obtain insights on a key problem in most business: refunds. Shows
+      insights on various layers of the business, categorizing each case based on day of purchase,
+      refund reason, performance metrics, among other key metrics of the business case.
+  descriptionSource: old-gallery
+  links:
+    - { kind: live, url: 'https://docs.google.com/spreadsheets/d/1i7tr9xkHzeHTB4Yt2vyvZOYCSvo1KN_Q8MS-jyIOQS4/edit?usp=sharing' }
+  image: ../assets/projects/refund-analysis.webp
+
+# The two dashboards answer HTTP 200 but every chart fails with a data source
+# credentials error (checked 2026-11-29), so their links stay out until the
+# source is reconnected (I-15):
+#   course-sales-dashboard: https://datastudio.google.com/reporting/51fe97ee-a3c2-478b-afbb-b99cae64fc12
+#   it-management-dashboard: https://datastudio.google.com/reporting/cb8594cb-3bd5-4f8e-bb0c-986dd90e64a3
+# Their images are redrawn from the old gallery screenshots by an image model
+# (Filipe, ChatGPT, 2026-11-29); the data shown is fictitious, as in the original.
+- id: course-sales-dashboard
+  title: Course Sales Dashboard
+  group: earlier
+  order: 8
+  kind: personal
+  tag: { pt: Dashboard, en: Dashboard }
+  description:
+    pt: >-
+      Um dashboard no Google Data Studio para acompanhar os dados de vendas de uma empresa fictícia de
+      cursos, com insights em tempo real sobre todo o funil de vendas e visões com filtros cruzados
+      por tipo de produto, vendedor, canal de marketing e etapa do funil.
+    en: >-
+      A Google Data Studio dashboard to monitor the sales data of a fictional courses company,
+      providing real-time insights on the complete sales funnel, allowing cross-filtered views on
+      product type, vendor data, marketing channel and funnel phase stage.
+  descriptionSource: old-gallery
+  image: ../assets/projects/course-sales-dashboard.webp
+
+- id: it-management-dashboard
+  title: IT Management Dashboard
+  group: earlier
+  order: 9
+  kind: personal
+  tag: { pt: Dashboard, en: Dashboard }
+  description:
+    pt: >-
+      Muitas equipes de tecnologia sofrem com a organização de tarefas e a sobrecarga de demandas. Este
+      dashboard no Google Data Studio dá uma visão completa do desempenho da equipe e facilita
+      identificar gargalos em cada semana de trabalho, com comparações que mostram a evolução da
+      equipe.
+    en: >-
+      Many tech teams struggle with tasks organization and buffer overloads. This Google Data Studio
+      dashboard provides a solution for complete team-wide view of their performance and easy
+      identification of bottlenecks on each work week, along with comparisons to show the team's
+      evolution.
+  descriptionSource: old-gallery
+  image: ../assets/projects/it-management-dashboard.webp

@@ -67,17 +67,31 @@ export const projectSchema = <I extends z.ZodType>(image: I) =>
   z
     .strictObject({
       id: slug,
-      title: text,
-      group: z.enum(['current', 'earlier']),
+      // A repo name stays one string; an anonymized client is named per language.
+      title: z.union([text, bilingual]),
+      // `consulting`: the CV's consulting projects, clients anonymized (I-15).
+      group: z.enum(['current', 'consulting', 'earlier']),
       kind: z.enum(['personal', 'client']),
       tag: bilingual,
-      // A description only with a source (D-013, kept by D-029).
+      // Period and role of a consulting project (CV and LinkedIn); `end: null` is ongoing.
+      start: month.optional(),
+      end: month.nullable().optional(),
+      role: bilingual.optional(),
+      // A description only with a source (D-013, kept by D-029); `cv` for the
+      // consulting projects (Filipe, I-15).
       description: bilingual.optional(),
-      descriptionSource: z.enum(['old-gallery', 'github']).optional(),
+      descriptionSource: z.enum(['old-gallery', 'github', 'cv', 'linkedin']).optional(),
       links: z.array(link).default([]),
       legacyLinks: z.array(link).default([]),
       image: image.optional(),
       inProgress: z.boolean().default(false),
+      // Finished and only maintained: a current project with a "Concluído, em
+      // manutenção / Completed, maintained" badge instead of "in progress" (Filipe, I-15).
+      maintained: z.boolean().default(false),
+      // No longer maintained: an "Arquivado / Archived" badge, last in its group (Filipe, I-15).
+      archived: z.boolean().default(false),
+      // Position inside its group on the projects page (I-15); then the title.
+      order: z.number().int().min(1).default(100),
       private: z.boolean().default(false),
       draft: z.boolean().default(false),
     })
@@ -88,6 +102,24 @@ export const projectSchema = <I extends z.ZodType>(image: I) =>
     .refine((p) => !p.private || !p.links.some((l) => l.kind === 'repo'), {
       message: 'a private project does not publish its repo link',
       path: ['links'],
+    })
+    // A consulting card may link only to its case study on this site (I-32).
+    .refine((p) => p.group !== 'consulting' || (p.kind === 'client' && p.links.every((l) => l.kind === 'case')), {
+      message: 'a consulting project is a client project whose only links are case studies',
+      path: ['links'],
+    })
+    .refine((p) => (p.start === undefined) === (p.end === undefined), {
+      message: 'start and end go together',
+      path: ['end'],
+    })
+    .refine((p) => !p.start || !p.end || p.end >= p.start, { message: 'end is before start', path: ['end'] })
+    .refine((p) => [p.inProgress, p.maintained, p.archived].filter(Boolean).length <= 1, {
+      message: 'inProgress, maintained and archived exclude each other',
+      path: ['maintained'],
+    })
+    .refine((p) => !(p.archived && p.inProgress), {
+      message: 'an archived project is not in progress',
+      path: ['archived'],
     });
 
 /** An entry of experience.yaml (I-10). `end: null` is the current job. */

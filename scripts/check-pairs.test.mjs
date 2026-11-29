@@ -30,8 +30,8 @@ test('pages and content items with both languages pass', async () => {
   const root = await tree([
     ['dist/index.html', head('/', '/en/')],
     ['dist/en/index.html', head('/', '/en/')],
-    ['dist/projetos/index.html', head('https://example.com/projetos/', 'https://example.com/en/projetos/')],
-    ['dist/en/projetos/index.html', head('/projetos', '/en/projetos/')],
+    ['dist/projetos/index.html', head('https://example.com/projetos/', 'https://example.com/en/projects/')],
+    ['dist/en/projects/index.html', head('/projetos', '/en/projects/')],
     'dist/404.html',
     'dist/_astro/a.css',
     'src/content/cases/pt/open-data-platform.mdx',
@@ -53,7 +53,7 @@ test('a page without its pair fails in both directions', async () => {
   const errors = await checkPairs(path.join(root, 'dist'), path.join(root, 'src/content'));
   assert.deepEqual(errors, [
     'page en/blog.html has no PT pair (blog.html)',
-    'page projetos/index.html has no EN pair (en/projetos/index.html)',
+    'page projetos/index.html has no EN pair (en/projects/index.html)',
   ]);
   await rm(root, { recursive: true });
 });

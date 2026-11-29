@@ -3,6 +3,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { alternatePath, alternates, langOf, pathIn, sitePathOf } from './lang.ts';
 
+test('alternatePath translates the slugs of SLUGS (I-15)', () => {
+  assert.equal(alternatePath('/projetos/'), '/en/projects/');
+  assert.equal(alternatePath('/en/projects/'), '/projetos/');
+  assert.equal(alternatePath('/projetos/index.html'), '/en/projects/index.html');
+  assert.equal(alternatePath('/en/projects/index.html'), '/projetos/index.html');
+  assert.equal(alternatePath('/projetos-x/'), '/en/projetos-x/');
+  assert.equal(pathIn('en', '/projetos/'), '/en/projects/');
+  assert.equal(pathIn('pt-BR', '/en/projects/'), '/projetos/');
+});
+
 test('alternatePath mirrors PT and EN paths', () => {
   assert.equal(alternatePath('/'), '/en/');
   assert.equal(alternatePath('/en/'), '/');

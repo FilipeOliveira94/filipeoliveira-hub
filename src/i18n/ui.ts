@@ -1,7 +1,9 @@
 // Interface strings, one dictionary per language (I-07, D-003). The EN
 // dictionary is typed against the PT one, so a key missing in either
 // language fails `astro check`; ui.test.mjs checks the same at runtime.
-// Page content (case studies, projects, the /brand/ sample) is not here.
+// Page content (case studies, project entries, the /brand/ sample) is not here;
+// the projects page intro comes from the old gallery and the consulting note
+// from the CV (I-15).
 import type { Lang } from '../lib/lang';
 
 const pt = {
@@ -40,6 +42,20 @@ const pt = {
   linkRepo: 'Repositório',
   linkReport: 'Relatório',
   linkLive: 'Site publicado',
+  projects: 'Projetos',
+  projectsIntro: 'Projetos da minha trajetória em tecnologia, a maioria de dados.',
+  projectsFictitious: 'Todos os dados são fictícios, por segurança.',
+  projectsConsulting: 'Projetos de consultoria',
+  projectsConsultingNote: 'Projetos como Engenheiro de Dados na Stack Tecnologias. Clientes anonimizados por setor; vários ocorreram em paralelo.',
+  archived: 'Arquivado',
+  maintained: 'Concluído, em manutenção',
+  projectsSite: 'Este site também é um projeto:',
+  projectsSiteLink: 'código no GitHub',
+  projectsCurrent: 'Atuais',
+  projectsEarlier: 'Anteriores',
+  inProgress: 'Em andamento',
+  privateRepo: 'Repositório privado',
+  linkCase: 'Estudo de caso',
 } as const;
 
 export type UiKey = keyof typeof pt;
@@ -80,6 +96,20 @@ const en: Record<UiKey, string> = {
   linkRepo: 'Repository',
   linkReport: 'Report',
   linkLive: 'Live site',
+  projects: 'Projects',
+  projectsIntro: 'Projects from my career in tech, mostly about data.',
+  projectsFictitious: 'All data is fictitious, for security reasons.',
+  projectsConsulting: 'Consulting projects',
+  projectsConsultingNote: 'Engagements as Data Engineer at Stack Tecnologias. Clients anonymized by industry; several ran in parallel.',
+  archived: 'Archived',
+  maintained: 'Completed, maintained',
+  projectsSite: 'This site is a project too:',
+  projectsSiteLink: 'code on GitHub',
+  projectsCurrent: 'Current',
+  projectsEarlier: 'Earlier',
+  inProgress: 'In progress',
+  privateRepo: 'Private repository',
+  linkCase: 'Case study',
 };
 
 export const ui: Record<Lang, Record<UiKey, string>> = { 'pt-BR': pt, en };

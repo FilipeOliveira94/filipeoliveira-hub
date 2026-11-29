@@ -1,0 +1,165 @@
+---
+// A project card (I-15, D-029): image or the brand mark, tag, title, the
+// period and role of a consulting project, the in-progress, private and
+// archived badges, the sourced description and the links.
+// legacyLinks stay in the data only.
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import markLight from '../assets/brand/logo/fi-mark-light.svg';
+import markDark from '../assets/brand/logo/fi-mark-dark.svg';
+import { type Lang } from '../lib/lang';
+import { withBase } from '../lib/paths';
+import { projectLinks, projectPeriod } from '../lib/projects';
+import { t as dictionary } from '../i18n/ui';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+  lang: Lang;
+  /** Slugs of the published case studies of the page's language (I-13). */
+  caseSlugs: string[];
+}
+
+const { project: p, lang, caseSlugs } = Astro.props;
+const t = dictionary(lang);
+const key = lang === 'en' ? 'en' : 'pt';
+const label = { repo: t.linkRepo, report: t.linkReport, live: t.linkLive, case: t.linkCase };
+const href = (url: string) => (url.startsWith('/') ? withBase(url) : url);
+const title = typeof p.title === 'string' ? p.title : p.title[key];
+const links = projectLinks(p.id, p.links, caseSlugs, lang);
+const meta = [p.start && p.end !== undefined ? projectPeriod(p.start, p.end, lang) : '', p.role?.[key] ?? '']
+  .filter(Boolean)
+  .join(' · ');
+---
+
+<article class="project" data-project={p.id}>
+  <div class="media">
+    {
+      p.image ? (
+        <Image src={p.image} alt="" widths={[400, 800]} sizes="(min-width: 48rem) 22rem, 100vw" />
+      ) : (
+        <div class="placeholder" data-placeholder>
+          <img class="mark light" src={markLight.src} alt="" width="64" height="64" />
+          <img class="mark dark" src={markDark.src} alt="" width="64" height="64" />
+        </div>
+      )
+    }
+  </div>
+  <div class="body">
+    <p class="tag">{p.tag[key]}</p>
+    <h3>{title}</h3>
+    {meta && <p class="meta">{meta}</p>}
+    {
+      (p.inProgress || p.maintained || p.private || p.archived) && (
+        <p class="badges">
+          {p.inProgress && <span class="badge progress">{t.inProgress}</span>}
+          {p.maintained && <span class="badge maintained">{t.maintained}</span>}
+          {p.private && <span class="badge">{t.privateRepo}</span>}
+          {p.archived && <span class="badge">{t.archived}</span>}
+        </p>
+      )
+    }
+    {p.description && <p class="description">{p.description[key]}</p>}
+    {
+      links.length > 0 && (
+        <ul class="links">
+          {links.map((l) => (
+            <li>
+              <a href={href(l.url)}>
+                {label[l.kind]}
+                <span class="visually-hidden">: {title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+  }
+  .media {
+    aspect-ratio: 16 / 9;
+    background: var(--color-surface);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .media :global(img:not(.mark)) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+  }
+  .placeholder {
+    display: grid;
+    place-items: center;
+    height: 100%;
+  }
+  .mark.dark {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    .mark.light {
+      display: none;
+    }
+    .mark.dark {
+      display: block;
+    }
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    flex: 1;
+  }
+  .body > * {
+    margin: 0;
+  }
+  .tag {
+    align-self: flex-start;
+  }
+  h3 {
+    font-size: var(--text-md);
+    line-height: var(--leading-tight);
+  }
+  .meta {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .badge {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-strong);
+    font-size: var(--text-sm);
+  }
+  .badge.progress {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .description {
+    font-size: var(--text-sm);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: auto;
+    padding: var(--space-2) 0 0;
+    list-style: none;
+  }
+  .links a {
+    font-weight: var(--weight-bold);
+  }
+</style>

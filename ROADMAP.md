@@ -136,7 +136,7 @@ The DNS and the GitHub settings are Filipe's manual steps, in this order. Settin
 | I-13 | Case study template | Lo/- | Md/- | I-07, I-08 | Not started | A page with the eight sections of the template and a summary block. A short variant serves the professional case studies (I-32). A sample case study renders every section in PT and EN |
 | I-14 | open-data-platform case study | Hi/- | Lg/- | I-12, I-13 | Not started | Reading the repo, questions to Filipe, writing in PT and EN, and at least four diagrams or images (architecture, data flow and two more from the repo). Every technical claim points to a file or document in the repo or to Filipe's answer; every number has a source; gaps are recorded in the issue, not filled |
 | I-32 | Short professional case studies | Hi/- | Md/- | I-12, I-13 and Filipe's answers | Not started | The issue starts with questions to Filipe: which two or three engagements, the context, his role, the decisions, the results and what is confidential. Each case has the context, the role, one architecture diagram redrawn without confidential detail, and the results. Each number says how it was measured and comes from the CV or from Filipe's answer recorded in the issue. Each case links to something public when there is one (the role on LinkedIn, a credential, a public product). All content comes from the answers recorded in the issue; Filipe approves each case before it is published, and until then its diagram drafts stay in the private assets repository (D-027). The deeper version is I-19 (D-028) |
-| I-15 | Projects page | Med/- | Md/- | I-07, I-08 | Not started | `projects.yaml` and a page with two groups (D-029): current ("Atuais") and earlier ("Anteriores"). The projects in the table below appear with the links given; a current project shows that it is in progress; a link to a private repository is not published. Each card has an image that comes from the project's repository, report or published page; a project with no image is listed in the issue and shows the brand placeholder. The four whose old link diverges keep the old one in `legacyLinks`; each URL was tested and the broken ones are listed in the issue; `dra-victoria-laufer` exists with `kind: client` and `draft: true` and is not published; `opendatasus_flu_analysis`, `agent-config` and `filipe-portfolio` do not appear |
+| I-15 | Projects page | Med/- | Md/- | I-07, I-08 | Not started | `projects.yaml` and a page with two groups (D-029): current ("Atuais") and earlier ("Anteriores"). The projects in the table below appear with the links given; a current project shows that it is in progress; a link to a private repository is not published. Each card has an image that comes from the project's repository, report or published page; a project with no image is listed in the issue and shows the brand placeholder. The four whose old link diverges keep the old one in `legacyLinks`; each URL was tested and the broken ones are listed in the issue; `dra-victoria-laufer` exists with `kind: client` and `draft: true` and is not published; `opendatasus_flu_analysis` and `filipe-portfolio` do not appear. Filipe's answers at plan approval (2026-11-29): `agent-config` and the other public repos missing from the table join the current group; every repo with a GitHub Pages report links to it; A Conta uses its GitHub description and says the repo is private; the old dashboard screenshots are improved; the EN page is `/en/projects/`. In review (2026-11-29) he added a consulting group with the CV's anonymized client projects (no link; a card may later link its I-32 case study), an "Arquivado / Archived" badge with archived projects last in their group, and generated images for the cards without one; he also had `dra-victoria-laufer` published as a current client project |
 | I-16 | Skills, certifications, education and languages on the home page | Hi/- | Md/- | I-08, I-11 | Not started | Fills `skills.yaml` with the content already decided in the plan. It is not conditional and blocks the release (I-18). The home page shows the skill groups, the four certifications with only the year obtained, education and languages, in PT and EN; nothing invented beyond the CV |
 | I-17 | Basic SEO | Med/- | Md/- | I-07, I-11, I-23 | Not started | Metadata, canonical, `hreflang`, static Open Graph, sitemap, `robots.txt` and JSON-LD. Canonical and sitemap use the domain; the sitemap lists every route and the structured-data validator reports no errors |
 | I-18 | MVP release | Hi/- | Sm/- | I-04, I-11, I-14, I-15, I-16, I-17, I-23, I-31, I-32 | Not started | Final checklist and Filipe's review, including the English texts translated from the CV. Lighthouse accessibility, best practices and SEO ≥ 95 on the home page, a case study and the projects page, with the performance score and the Core Web Vitals recorded; zero axe violations; every internal link valid; Filipe approves the PT and EN texts. The release removes `noindex` and, with it, the `is-crawlable` skip in `lighthouserc.cjs` (I-04) |
@@ -145,7 +145,7 @@ The DNS and the GitHub settings are Filipe's manual steps, in this order. Settin
 
 | Group | Project | Main link |
 | --- | --- | --- |
-| Current | open-data-platform | Case study page and repo |
+| Current | open-data-platform | Repo and its GitHub Pages site; the case study page joins with I-14 |
 | Current | A Conta | No link while the repo is private |
 | Current | PedsLetter | Repo `pedsletter` |
 | Earlier | airflow-covid-vaccines-etl | Repo |
@@ -157,8 +157,21 @@ The DNS and the GitHub settings are Filipe's manual steps, in this order. Settin
 | Earlier | Refund Analysis | Google Sheets (checked live) |
 | Earlier | Course Sales Dashboard | Data Studio (checked live) |
 | Earlier | IT Management Dashboard | Data Studio, the name from the old gallery; in Data Studio it appears as "TI Management" (checked live) |
+| Current | Plantão | Repo `plantao` and its GitHub Pages game (added at plan approval) |
+| Current | agent-config | Repo `agent-config` (added at plan approval) |
 
 "Checked live" is the check recorded in the final plan (HTTP 200, no login). I-15 tests each URL again.
+
+I-15 results (2026-11-29):
+
+- **Broken:** both Data Studio dashboards (Course Sales and IT Management) answer HTTP 200, but every chart shows "Erro nas configurações de credenciais": the data source must be reconnected. Their cards publish no link until then; the URLs stay as comments in `projects.yaml`.
+- **Working:** every other link answers HTTP 200: the repos, the six GitHub Pages sites (open-data-platform, plantao, nps-nlp-script and the three Kaggle and telecom reports), and the Refund Analysis sheet. The four old GitHub URLs redirect to the current repos and stay in `legacyLinks`.
+- **Consulting group:** the ten client projects of the CV (the Tech Lead project and the nine "Projetos de consultoria"), named by industry in PT and EN, with the CV's text and numbers.
+- **Consulting titles and months:** from Filipe's LinkedIn projects; a published case named after a project id is linked from its card.
+- **Archived:** airflow-covid-vaccines-etl only (Filipe).
+- **Generated images:** A Conta, PedsLetter and agent-config use editorial illustrations, and the two dashboards use redraws of the old screenshots, all generated by Filipe from the I-15 prompts. The consulting cards wait for theirs (brand placeholder until then); airflow-covid-vaccines-etl keeps the placeholder.
+- **Images:** repo plots for the Kaggle and telecom projects, a word cloud from the NPS report, the open-data-platform cover, the Plantão screenshot, a new capture of the live Refund Analysis sheet, and the old gallery screenshots of the two dashboards, redrawn by an image model.
+- **Left out:** `filipeoliveira-hub` is linked from the page intro, as in the old gallery; `aconta-site` has no description and no published page; the assets repos are private.
 
 ---
 
@@ -171,7 +184,7 @@ The DNS and the GitHub settings are Filipe's manual steps, in this order. Settin
 | ID | Title | Expected/Seen Risk | Expected/Seen Size | Depends on | Status | Acceptance |
 | --- | --- | --- | --- | --- | --- | --- |
 | I-19 | Detailed professional experience page | Hi/- | Lg/- | I-18, I-32 and Filipe's answers | Not started | The deeper version of the short case studies of I-32. The issue starts with questions to Filipe about each experience (scope, decisions, results, what is confidential) and only then writes. All content comes from the answers recorded in the issue |
-| I-20 | Professional and client project sheets | Hi/- | Md/- | I-19 | Not started | Includes `dra-victoria-laufer`, today reserved with only its public GitHub description. A sheet is published only with text Filipe approved |
+| I-20 | Professional and client project sheets | Hi/- | Md/- | I-19 | Not started | A sheet is published only with text Filipe approved. `dra-victoria-laufer` already has a card on the projects page (I-15, at Filipe's request), with his LinkedIn text; its sheet can go deeper |
 | I-21 | Case studies of A Conta and PedsLetter | Hi/- | Lg/- | I-12, I-13 and Filipe's inputs | Not started | Full case studies; in the MVP both are cards on the projects page (I-15). They depend on links and material from Filipe. Same criteria as I-14 |
 | I-22 | Blog with RSS | Lo/- | Md/- | I-18 | Not started | List, post, tags and feed, published once there are two or three posts. Valid feed, and drafts absent in production |
 
