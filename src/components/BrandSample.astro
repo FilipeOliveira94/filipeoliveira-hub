@@ -11,6 +11,7 @@ import logoLight from '../assets/brand/logo/fi-logo-light.svg?url';
 import logoDark from '../assets/brand/logo/fi-logo-dark.svg?url';
 import markLight from '../assets/brand/logo/fi-mark-light.svg?url';
 import markDark from '../assets/brand/logo/fi-mark-dark.svg?url';
+import Diagram from './Diagram.astro';
 
 interface Props {
   lang: 'pt-BR' | 'en';
@@ -51,6 +52,12 @@ const t = {
     cardBody: 'Superfície para destaques e projetos, com borda e cantos arredondados.',
     tags: ['Tag', 'Python', 'SQL'],
     focus: 'Use Tab para ver o foco visível em cada elemento interativo.',
+    diagram: 'Diagrama',
+    diagramIntro: 'Exemplo do componente de diagrama (I-12): SVG claro e escuro, trocado pelo tema do sistema sem JavaScript.',
+    diagramTitle: 'Build e deploy do site',
+    diagramDescription: 'Fluxo do workflow deploy.yml, das verificações à publicação no GitHub Pages.',
+    diagramSummary:
+      'Cada push, pull request ou execução semanal roda o lint, o astro check e os testes, gera o site com astro build e verifica os links, os pares PT/EN, a acessibilidade com axe e o Lighthouse.\n\nSó as execuções em main publicam no GitHub Pages. Num pull request o fluxo termina nas verificações.',
   },
   en: {
     title: 'Brand and components — Filipe Oliveira',
@@ -84,6 +91,12 @@ const t = {
     cardBody: 'A surface for highlights and projects, with a border and rounded corners.',
     tags: ['Tag', 'Python', 'SQL'],
     focus: 'Press Tab to see the visible focus on each interactive element.',
+    diagram: 'Diagram',
+    diagramIntro: 'Sample of the diagram component (I-12): a light and a dark SVG, switched by the system theme without JavaScript.',
+    diagramTitle: 'Site build and deploy',
+    diagramDescription: 'Flow of the deploy.yml workflow, from the checks to publishing on GitHub Pages.',
+    diagramSummary:
+      'Every push, pull request or weekly run runs lint, astro check and the tests, builds the site with astro build and checks the links, the PT/EN pairs, accessibility with axe and Lighthouse.\n\nOnly runs on main publish to GitHub Pages. On a pull request the flow ends at the checks.',
   },
 }[lang];
 
@@ -217,6 +230,17 @@ const home = lang === 'en' ? '/en/' : '/';
       </div>
       <a href={withBase(home)}>{t.cardLink}</a>
     </article>
+  </section>
+
+  <section aria-labelledby="diagram">
+    <h2 id="diagram">{t.diagram}</h2>
+    <p class="muted">{t.diagramIntro}</p>
+    <Diagram
+      name="deploy-flow"
+      title={t.diagramTitle}
+      description={t.diagramDescription}
+      summary={t.diagramSummary}
+    />
   </section>
 </BaseLayout>
 

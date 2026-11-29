@@ -5,7 +5,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 | Project | Current |
 | --- | --- |
 | Repository | [FilipeOliveira94/filipeoliveira-hub](https://github.com/FilipeOliveira94/filipeoliveira-hub) |
-| Last updated | 2026-11-29 (America/Sao_Paulo). I-11 delivered: the PT/EN home page with the photo, counter, location and contacts |
+| Last updated | 2026-11-29 (America/Sao_Paulo). I-12 delivered: the branded diagram component, the first phase 2 issue |
 | Current phase | Phase 1 — Identity and home |
 | Phase status | In progress |
 
@@ -25,11 +25,10 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 
 ## Next work
 
-1. **Filipe: `ASSETS_RELEASE_TOKEN`** — create the read-only fine-grained token and store the secret (ADR-0001 addendum), so CI builds the hero with its video.
-2. **Filipe: merge assets PR #9 before site PR #20** — it adds the three new grid photos; with the deploy key, the site build fails without them.
-3. **I-31 after merge** — check that the first scheduled run of `deploy.yml` fetched the activity ("Fetch the GitHub activity" step) and deployed.
-4. **Phase 1 exit** — after the I-11 merge, check the live PT/EN home page in light and dark, then close the phase.
-5. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered while phase 1 is built.
+1. **I-31 scheduled run** — Monday 2026-11-30, 09:00 UTC: check that the first scheduled run of `deploy.yml` fetched the activity ("Fetch the GitHub activity" step) and deployed. The push runs already fetch it (799 commits and 217 PRs on 2026-11-29).
+2. **Phase 1 exit** — checked live on 2026-11-29: the PT and EN home pages serve the hero, the four photos, the counter and the experience in light and dark. One gap: on `/en/` the header logo still reads "Engenheiro de Dados & Software", because the subtitle is text inside `fi-logo-light.svg`. Fix it, then close the phase.
+3. **Phase 2** — I-12 delivered (diagram component). Next: I-13 (case study template), I-15 (projects page) or I-17 (SEO), which do not depend on Filipe's answers.
+4. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered at any time.
 
 ---
 
