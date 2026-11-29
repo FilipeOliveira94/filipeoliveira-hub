@@ -4,6 +4,19 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-28 — Collections and schemas (I-08)
+
+Branch `feat/i-08-collections`. Plan approved by Filipe as proposed.
+
+- `src/lib/content-schemas.ts`: strict Zod schemas, so an unknown key fails too. `caseSchema` covers title, summary, `variant` (`full`, or `short` for I-32), date, tags, `metrics[]` with a required `source`, and `draft`. `projectSchema` follows D-029: `group`, `kind`, a `{pt,en}` `tag`, a `description` only together with `descriptionSource`, `links` and `legacyLinks` as https URLs or site paths, `image`, `inProgress`, and `private`, which forbids a repo link. `experienceSchema` has `YYYY-MM` dates, `end: null` for the current job, an end not before the start, and a required `source`. `skillSchema` is one union by `type`: `group`, `certification` (year only), `education` and `language`. Every text a reader sees in the YAML collections is a `{pt,en}` pair with both keys required. `missingPairs()` lists case ids without their pair.
+- `src/content.config.ts`: `cases` loads `src/content/cases/{pt,en}/**` with a loader that fails when `missingPairs` finds an unpaired case. `projects`, `experience` and `skills` load from `src/content/*.yaml`, which are empty lists for I-15, I-10 and I-16. Astro's file loader only logs a YAML parse error or an entry without an `id`, so a wrapper turns its logged errors into a failed build.
+- `content-schemas.test.mjs`: 9 tests covering valid entries and each failure case.
+- Build failures, run with temporary fixtures that were then removed: a bad `variant` (`InvalidContentEntryDataError`), a case without its EN pair ("PT/EN pair missing (D-003)"), a metric without `source`, a project `tag` without `en`, an entry without `id`, and invalid YAML. A valid case pair and a project with an `image` built.
+- Limit: Astro's `image()` resolves the file only when a page uses the entry, so a wrong image path in `projects.yaml` passes until I-15 renders the cards.
+- Checks: `make verify` passes (ESLint, `astro check`, 83 unit tests, docs-lint, image check, links at `/` and `/filipeoliveira-hub`, pairs, axe light and dark on 4 pages, Lighthouse assertions). Seen rating: Med risk, Sm size.
+
+---
+
 ### 2026-11-28 — PT/EN routing (I-07), I-06 verified
 
 Branch `feat/i-07-pt-en-routing`. Plan approved by Filipe as proposed. I-06 had already built the `/x` ↔ `/en/x` mirror, `lang` per page and the switcher; I-07 adds the dictionary and `hreflang`.
