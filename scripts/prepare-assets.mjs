@@ -8,19 +8,18 @@
 // neutral background. With REQUIRE_HERO_ASSETS=true (CI with both secrets) an
 // incomplete set fails the build, so an expired token is not silent.
 //
-// I-11: the portrait, from <assets>/photos/ to src/assets/generated/portrait.png
-// (src/lib/portrait.mjs). The cutout without background is preferred; its
-// transparent margin is trimmed. Without a source it writes nothing and the
-// home page shows a neutral placeholder. With REQUIRE_PHOTO=true (CI with the
-// deploy key) a missing portrait fails the build.
+// I-11: the four photos of the home page grid, from <assets>/photos/ to
+// src/assets/generated/photos/ as squares (src/lib/photos.mjs). Only the
+// complete set is used; without it the grid shows neutral tiles. With
+// REQUIRE_PHOTOS=true (CI with the deploy key) a missing photo fails the build.
 //
 // The assets folder is .assets/ or ASSETS_DIR.
 import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { HERO_PATH, HERO_SOURCE, POSTERS, VIDEOS, heroAvailability } from '../src/lib/hero.mjs';
-import { PORTRAIT_OUT, PORTRAIT_WIDTH, portraitSource } from '../src/lib/portrait.mjs';
+import { PHOTOS, PHOTOS_OUT, PHOTO_SIDE, missingPhotos } from '../src/lib/photos.mjs';
 
 /**
  * Replaces `outDir` with the complete hero sets found in `assetsDir`.
@@ -40,22 +39,27 @@ export function prepareAssets({ assetsDir, outDir, require = false }) {
 }
 
 /**
- * Replaces `outFile` with the portrait found in `assetsDir`, trimmed of any
- * transparent margin and resized to PORTRAIT_WIDTH. Returns the source used,
- * or null when there is none.
+ * Replaces `outDir` with a PHOTO_SIDE square of each photo in PHOTOS, cut at
+ * its `y`. Returns whether the complete set was found.
  */
-export async function preparePortrait({ assetsDir, outFile, require = false }) {
-  const source = portraitSource(assetsDir);
-  if (require && !source) throw new Error(`portrait missing in ${join(assetsDir, 'photos')}`);
-  rmSync(outFile, { force: true });
-  if (!source) return null;
-  mkdirSync(dirname(outFile), { recursive: true });
-  const image = sharp(source).rotate();
-  const { hasAlpha } = await image.metadata();
-  // A cutout: trim the transparent edges (the top-left pixel is transparent).
-  const trimmed = hasAlpha ? sharp(await image.trim({ threshold: 0 }).png().toBuffer()) : image;
-  await trimmed.resize({ width: PORTRAIT_WIDTH }).png({ compressionLevel: 9 }).toFile(outFile);
-  return source;
+export async function preparePhotos({ assetsDir, outDir, require = false }) {
+  const missing = missingPhotos(assetsDir);
+  if (require && missing.length) throw new Error(`photos missing in ${assetsDir}: ${missing.join(', ')}`);
+  rmSync(outDir, { recursive: true, force: true });
+  if (missing.length) return false;
+  mkdirSync(outDir, { recursive: true });
+  for (const photo of PHOTOS) {
+    const image = sharp(join(assetsDir, photo.source)).rotate();
+    const { width, height, orientation } = await image.metadata();
+    const [w, h] = orientation >= 5 ? [height, width] : [width, height];
+    const side = Math.min(w, h);
+    await sharp(await image.toBuffer())
+      .extract({ left: Math.round((w - side) / 2), top: Math.round((h - side) * photo.y), width: side, height: side })
+      .resize(PHOTO_SIDE, PHOTO_SIDE)
+      .jpeg({ quality: 90, mozjpeg: true })
+      .toFile(join(outDir, `${photo.name}.jpg`));
+  }
+  return true;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -68,12 +72,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       require: process.env.REQUIRE_HERO_ASSETS === 'true',
     });
     console.log(`prepare-assets: hero posters ${found.posters ? 'copied' : 'absent'}, videos ${found.videos ? 'copied' : 'absent'}`);
-    const portrait = await preparePortrait({
+    const photos = await preparePhotos({
       assetsDir,
-      outFile: join(root, PORTRAIT_OUT),
-      require: process.env.REQUIRE_PHOTO === 'true',
+      outDir: join(root, PHOTOS_OUT),
+      require: process.env.REQUIRE_PHOTOS === 'true',
     });
-    console.log(`prepare-assets: portrait ${portrait ? `from ${portrait.slice(assetsDir.length + 1)}` : 'absent'}`);
+    console.log(`prepare-assets: home photos ${photos ? 'prepared' : 'absent or incomplete'}`);
   } catch (error) {
     console.error(`prepare-assets: ${error.message}`);
     process.exit(1);

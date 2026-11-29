@@ -4,9 +4,9 @@ import { mkdtempSync, mkdirSync, readdirSync, writeFileSync, existsSync } from '
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { prepareAssets, preparePortrait } from './prepare-assets.mjs';
+import { prepareAssets, preparePhotos } from './prepare-assets.mjs';
 import { HERO_SOURCE, POSTERS, VIDEOS, heroAvailability } from '../src/lib/hero.mjs';
-import { PORTRAIT_WIDTH } from '../src/lib/portrait.mjs';
+import { PHOTOS, PHOTO_SIDE } from '../src/lib/photos.mjs';
 
 function tempDir() {
   return mkdtempSync(join(tmpdir(), 'prepare-assets-'));
@@ -75,54 +75,43 @@ test('with require, an incomplete set fails instead of degrading silently', () =
   );
 });
 
-// I-11: the portrait (D-021). Real images, made with sharp, stand in for the photo.
-
-async function fakePhotos(files) {
+// I-11: the photo grid (D-021). Real images, made with sharp, stand in for the photos.
+async function fakePhotos(sources) {
   const assets = tempDir();
   mkdirSync(join(assets, 'photos'), { recursive: true });
-  for (const [name, image] of Object.entries(files)) await image.toFile(join(assets, 'photos', name));
+  for (const source of sources) {
+    await sharp({ create: { width: 1500, height: 2000, channels: 3, background: '#c8c0b0' } })
+      .jpeg()
+      .toFile(join(assets, source));
+  }
   return assets;
 }
 
-/** 1500×2000 like the original, transparent except a block from y=400 down. */
-const cutout = () =>
-  sharp({ create: { width: 1500, height: 2000, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-    .composite([{ input: { create: { width: 1000, height: 1600, channels: 4, background: '#1f6f5c' } }, left: 250, top: 400 }])
-    .png();
-const photo = () => sharp({ create: { width: 1500, height: 2000, channels: 3, background: '#c8c0b0' } }).jpeg();
-
-test('without a portrait, nothing is written and it passes', async () => {
-  const out = join(tempDir(), 'generated', 'portrait.png');
-  assert.equal(await preparePortrait({ assetsDir: join(tempDir(), 'missing'), outFile: out }), null);
+test('without the photos, nothing is written and it passes', async () => {
+  const out = join(tempDir(), 'photos');
+  assert.equal(await preparePhotos({ assetsDir: join(tempDir(), 'missing'), outDir: out }), false);
   assert.equal(existsSync(out), false);
 });
 
-test('the cutout wins over the photo, and its transparent margin is trimmed', async () => {
-  const assets = await fakePhotos({ 'portrait-cutout.png': cutout(), 'portrait.jpg': photo() });
-  const out = join(tempDir(), 'generated', 'portrait.png');
-  assert.match(await preparePortrait({ assetsDir: assets, outFile: out }), /portrait-cutout\.png$/);
-  const meta = await sharp(out).metadata();
-  assert.equal(meta.hasAlpha, true);
-  assert.equal(meta.width, PORTRAIT_WIDTH);
-  assert.equal(meta.height, Math.round((PORTRAIT_WIDTH * 1600) / 1000));
+test('the four photos become squares, named after the grid entries', async () => {
+  const out = join(tempDir(), 'photos');
+  assert.equal(await preparePhotos({ assetsDir: await fakePhotos(PHOTOS.map((p) => p.source)), outDir: out }), true);
+  assert.deepEqual(readdirSync(out).sort(), PHOTOS.map((p) => `${p.name}.jpg`).sort());
+  for (const name of readdirSync(out)) {
+    const meta = await sharp(join(out, name)).metadata();
+    assert.deepEqual([meta.width, meta.height], [PHOTO_SIDE, PHOTO_SIDE]);
+  }
 });
 
-test('without the cutout, the photo is used as it is, resized', async () => {
-  const assets = await fakePhotos({ 'portrait.jpg': photo() });
-  const out = join(tempDir(), 'generated', 'portrait.png');
-  assert.match(await preparePortrait({ assetsDir: assets, outFile: out }), /portrait\.jpg$/);
-  const meta = await sharp(out).metadata();
-  assert.deepEqual([meta.width, meta.height], [PORTRAIT_WIDTH, 1280]);
-});
-
-test('a stale portrait is removed when the source is gone', async () => {
-  const out = join(tempDir(), 'generated', 'portrait.png');
-  await preparePortrait({ assetsDir: await fakePhotos({ 'portrait.jpg': photo() }), outFile: out });
-  await preparePortrait({ assetsDir: join(tempDir(), 'missing'), outFile: out });
+test('an incomplete set is not used, and a stale copy is removed', async () => {
+  const out = join(tempDir(), 'photos');
+  await preparePhotos({ assetsDir: await fakePhotos(PHOTOS.map((p) => p.source)), outDir: out });
+  assert.equal(await preparePhotos({ assetsDir: await fakePhotos([PHOTOS[0].source]), outDir: out }), false);
   assert.equal(existsSync(out), false);
 });
 
-test('with require, a missing portrait fails the build', async () => {
-  const out = join(tempDir(), 'generated', 'portrait.png');
-  await assert.rejects(preparePortrait({ assetsDir: join(tempDir(), 'missing'), outFile: out, require: true }), /portrait missing/);
+test('with require, a missing photo fails the build and names it', async () => {
+  const out = join(tempDir(), 'photos');
+  const assets = await fakePhotos(PHOTOS.slice(0, 3).map((p) => p.source));
+  await assert.rejects(preparePhotos({ assetsDir: assets, outDir: out, require: true }), /photos missing.*stage\.jpg/);
 });

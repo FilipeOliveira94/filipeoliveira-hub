@@ -3,10 +3,10 @@
 // title of D-022, the location and contacts of D-011, the years counter of
 // D-009 (I-09), the experience from the CV (I-10), and the skills (I-16) and
 // case highlight (I-14) once their content exists. The header overlays the
-// hero; Filipe's photo opens the next section (Filipe, I-11).
+// hero; a 2x2 grid of Filipe's photos opens the next section (Filipe, I-11).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from './Hero.astro';
-import Portrait from './Portrait.astro';
+import PhotoGrid from './PhotoGrid.astro';
 import YearsCounter from './YearsCounter.astro';
 import ExperienceList from './ExperienceList.astro';
 import SkillsSummary from './SkillsSummary.astro';
@@ -28,7 +28,7 @@ const t = dictionary(lang);
   <div class="home">
   <div class="about">
     <div class="side">
-      <Portrait alt={t.photoAlt} />
+      <PhotoGrid lang={lang} />
       <p class="years"><strong><YearsCounter /></strong> {t.yearsExperience}</p>
     </div>
     <ExperienceList />
@@ -49,7 +49,7 @@ const t = dictionary(lang);
     align-items: start;
   }
   .side {
-    width: min(100%, 20rem);
+    width: min(100%, 24rem);
   }
   .years {
     margin: var(--space-4) 0 0;
@@ -61,7 +61,7 @@ const t = dictionary(lang);
   }
   @media (min-width: 48rem) {
     .about {
-      grid-template-columns: 20rem 1fr;
+      grid-template-columns: 24rem 1fr;
       gap: var(--space-8);
     }
   }

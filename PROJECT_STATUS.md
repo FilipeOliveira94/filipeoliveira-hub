@@ -26,7 +26,7 @@ Operational ledger of the **current phase**. The issue backlog and the acceptanc
 ## Next work
 
 1. **Filipe: `ASSETS_RELEASE_TOKEN`** — create the read-only fine-grained token and store the secret (ADR-0001 addendum), so CI builds the hero with its video.
-2. **Filipe: the portrait cutout** — commit `photos/portrait-cutout.png` to the assets repository (made locally in I-11); until then CI builds the home page with `photos/portrait.jpg`, background included.
+2. **Filipe: merge assets PR #9 before site PR #20** — it adds the three new grid photos; with the deploy key, the site build fails without them.
 3. **I-31 after merge** — check that the first scheduled run of `deploy.yml` fetched the activity ("Fetch the GitHub activity" step) and deployed.
 4. **Phase 1 exit** — after the I-11 merge, check the live PT/EN home page in light and dark, then close the phase.
 5. **I-32 questions** — the short professional case studies start with questions to Filipe; they can be answered while phase 1 is built.
@@ -62,8 +62,8 @@ Acceptance text of each issue: `ROADMAP.md` → Phase 1. Phase 0 evidence: `docs
 | --- | --- |
 | Date | 2026-11-29 |
 | Environment | WSL2, Node 22.23.4, Playwright Chromium |
-| Checks | `ASSETS_DIR=<assets checkout> make verify` passes: ESLint, `astro check` (0 errors), 128 unit tests, docs-lint, the image check, links in both base path modes, PT/EN pairs, the new home check, axe in light and dark on 4 pages, and the Lighthouse assertions (100 in every category on the 4 pages; home LCP 0.9 s, CLS 0.001) |
-| Result | I-11 browser proof: 7 statements passed (first fold, header overlay, photo and counter, placeholder without assets, in PT and EN, light and dark, 1440 and 390 px; no console errors, failed or third-party requests); 1 untested (the CI photo check, which needs the deploy key on GitHub). Evidence in `~/evidence/filipeoliveira-hub/I-11/` |
+| Checks | `ASSETS_DIR=<assets checkout> make verify` passes: ESLint, `astro check` (0 errors), 127 unit tests, docs-lint, the image check, links in both base path modes, PT/EN pairs, the new home check, axe in light and dark on 4 pages, and the Lighthouse assertions (100 in every category on the 4 pages) |
+| Result | I-11 browser proof: 7 statements passed (first fold, header overlay, photo grid and counter, neutral tiles without assets, in PT and EN, light and dark, 1440 and 390 px; no console errors, failed or third-party requests); 1 untested (the CI photo check, which needs the deploy key on GitHub). Evidence in `~/evidence/filipeoliveira-hub/I-11/` |
 
 --- | --- |
 | Date | 2026-11-26 |

@@ -1,19 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkHome, visibleText } from './check-home.mjs';
+import { PHOTOS } from '../src/lib/photos.mjs';
 
 const page = ({ lang = 'pt-BR', years = 7, extra = '', photo = true } = {}) => `<!doctype html><html lang="${lang}"><body>
 <p class="eyebrow">${lang === 'en' ? 'São José dos Campos, SP, Brazil' : 'São José dos Campos, SP, Brasil'}</p>
 <a href="mailto:filipe@example.com">E-mail</a><a href="https://www.linkedin.com/in/x/">LinkedIn</a><a href="https://github.com/x">GitHub</a>
 <span data-years-since="2019-09-01">${years}</span>
-${photo ? '<picture><source srcset="/_astro/portrait.abc.avif 320w" type="image/avif"><source srcset="/_astro/portrait.abc.webp 320w" type="image/webp"><img src="/_astro/portrait.abc.png"></picture>' : ''}
+${photo ? PHOTOS.map(({ name }) => `<picture><source srcset="/_astro/${name}.abc.avif 240w" type="image/avif"><source srcset="/_astro/${name}.abc.webp 240w" type="image/webp"><img src="/_astro/${name}.abc.jpg"></picture>`).join('') : ''}
 ${extra}<script>const n = "(12) 99999-9999";</script></body></html>`;
 
-const opts = { years: 7, files: new Set(['_astro/portrait.abc.avif', '_astro/portrait.abc.webp']) };
+const opts = { years: 7, files: new Set(PHOTOS.flatMap(({ name }) => [`_astro/${name}.abc.avif`, `_astro/${name}.abc.webp`])) };
 
 test('a complete home page passes', () => {
-  assert.deepEqual(checkHome(page(), { ...opts, lang: 'pt-BR', requirePhoto: true }), []);
-  assert.deepEqual(checkHome(page({ lang: 'en' }), { ...opts, lang: 'en', requirePhoto: true }), []);
+  assert.deepEqual(checkHome(page(), { ...opts, lang: 'pt-BR', requirePhotos: true }), []);
+  assert.deepEqual(checkHome(page({ lang: 'en' }), { ...opts, lang: 'en', requirePhotos: true }), []);
 });
 
 test('visible text leaves out scripts and tags', () => {
@@ -40,8 +41,9 @@ test('the location and each contact link are required', () => {
   for (const what of ['location', 'e-mail', 'LinkedIn', 'GitHub', 'years']) assert.match(errors, new RegExp(what));
 });
 
-test('with requirePhoto, the AVIF and WebP portrait must be on the page and in dist', () => {
-  assert.match(checkHome(page({ photo: false }), { ...opts, lang: 'pt-BR', requirePhoto: true }).join(), /portrait/);
-  assert.match(checkHome(page(), { ...opts, files: new Set(), lang: 'pt-BR', requirePhoto: true }).join(), /portrait/);
+test('with requirePhotos, each grid photo must be on the page and in dist as AVIF and WebP', () => {
+  assert.match(checkHome(page({ photo: false }), { ...opts, lang: 'pt-BR', requirePhotos: true }).join(), /photo stage AVIF/);
+  const missing = new Set([...opts.files].filter((f) => !f.startsWith('_astro/dunes.')));
+  assert.match(checkHome(page(), { ...opts, files: missing, lang: 'pt-BR', requirePhotos: true }).join(), /dunes\.abc\.avif not in dist/);
   assert.deepEqual(checkHome(page({ photo: false }), { ...opts, lang: 'pt-BR' }), []);
 });
