@@ -5,17 +5,26 @@
 // (D-009); no phone number and no sentence about looking for a job (AGENTS.md
 // §6). With --require-photos (CI with the deploy key) the page must carry the
 // four grid photos as AVIF and WebP, and those files must be in dist/ (D-021).
+// The skills section (I-16) shows its headings and each certification of
+// skills.yaml with its year and no expiry (D-012); no page links a document
+// and dist/ holds none, so no CV file is published (AGENTS.md §6).
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { walk } from './lib/dist.mjs';
 import { CAREER_START, yearsSince } from '../src/lib/years.ts';
+import { parse } from 'yaml';
 import { PHOTOS } from '../src/lib/photos.mjs';
+import { ui } from '../src/i18n/ui.ts';
 
 const LOCATION = { 'pt-BR': 'São José dos Campos, SP, Brasil', en: 'São José dos Campos, SP, Brazil' };
 const PHONE = /(?:\+\d{1,3}[\s.-]?)?\(?\b\d{2}\)?[\s.-]?\d{4,5}[\s.-]?\d{4}\b/;
 const JOB =
   /open to work|looking for (?:a )?(?:new )?(?:job|work|role|opportunit)|available for hire|seeking (?:a )?(?:new )?(?:job|role|position|opportunit)|buscando (?:novas? )?(?:oportunidade|emprego|vaga)|procurando (?:novas? )?(?:oportunidade|emprego|trabalho|vaga)|em busca de (?:novas? )?(?:oportunidade|emprego|vaga)|disponível para (?:contrata|novas oportunidades)/i;
+
+const EXPIRY = /validade|v[aá]lid[oa]? at[eé]|valid (?:through|until)|expir/i;
+const DOCUMENT = /\.(?:pdf|docx?|odt|rtf)$/i;
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** The text a reader sees: no scripts, styles or tags. */
 export function visibleText(html) {
@@ -30,7 +39,7 @@ export function visibleText(html) {
  * Returns one message per failed rule. `files` holds the dist/ paths, with
  * "/" separators, for the photo check.
  */
-export function checkHome(html, { lang, years, requirePhotos = false, files = new Set() }) {
+export function checkHome(html, { lang, years, certifications = [], requirePhotos = false, files = new Set() }) {
   const errors = [];
   const text = visibleText(html);
   if (!text.includes(LOCATION[lang])) errors.push(`location "${LOCATION[lang]}" missing`);
@@ -46,6 +55,22 @@ export function checkHome(html, { lang, years, requirePhotos = false, files = ne
   if (phone || /href="tel:/i.test(html)) errors.push(`phone number on the page: ${phone?.[0] ?? 'tel: link'}`);
   const job = text.match(JOB);
   if (job) errors.push(`sentence about looking for a job: "${job[0]}"`);
+
+  if (!/id="skills-heading"/.test(html)) errors.push('skills section missing');
+  for (const key of ['certifications', 'education', 'languages']) {
+    const heading = ui[lang][key];
+    if (!new RegExp(`<h3[^>]*>\\s*${escape(heading)}\\s*</h3>`).test(html)) errors.push(`heading "${heading}" missing`);
+  }
+  for (const { name, year } of certifications) {
+    if (!new RegExp(`${escape(name)}[^0-9]{0,60}\\b${year}\\b`).test(text)) errors.push(`certification ${name} (${year}) missing`);
+  }
+  const expiry = text.match(EXPIRY);
+  if (expiry) errors.push(`certification expiry on the page: "${expiry[0]}"`);
+
+  for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+    if (DOCUMENT.test(href.replace(/[?#].*$/, ''))) errors.push(`document link: ${href}`);
+  }
+  for (const file of files) if (DOCUMENT.test(file)) errors.push(`document file in dist: ${file}`);
 
   if (requirePhotos) {
     for (const { name } of PHOTOS) {
@@ -65,9 +90,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const requirePhotos = args.includes('--require-photos');
   const files = new Set((await walk(distDir)).map((f) => path.relative(distDir, f).split(path.sep).join('/')));
   const years = yearsSince(CAREER_START);
+  const skills = parse(await readFile(new URL('../src/content/skills.yaml', import.meta.url), 'utf8'));
+  const certifications = skills.filter((s) => s.type === 'certification');
   let failed = false;
   for (const [lang, page] of [['pt-BR', 'index.html'], ['en', 'en/index.html']]) {
-    const errors = checkHome(await readFile(path.join(distDir, page), 'utf8'), { lang, years, requirePhotos, files });
+    const errors = checkHome(await readFile(path.join(distDir, page), 'utf8'), { lang, years, certifications, requirePhotos, files });
     for (const e of errors) console.error(`${page}: ${e}`);
     failed ||= errors.length > 0;
   }

@@ -1,3 +1,111 @@
 # skills collection (I-08); schema in src/lib/content-schemas.ts.
-# I-16 fills it. Every entry needs a unique id.
-[]
+# I-16: Filipe's CV, PT and EN versions (I-10 thread, 2026-11-28), and his
+# answers in the I-16 thread (2026-11-29): the CV's technologies grouped, without
+# Django, PHP/Laravel and R, with Delta Lake added; the four certifications with
+# only the year obtained, no course and no Fabric (D-012); levels capitalized.
+# src/lib/skills.test.mjs pins these values to those sources (D-007).
+- id: core
+  type: group
+  name: { pt: Competências principais, en: Core skills }
+  items:
+    - Data Engineering
+    - Data Pipelines
+    - ETL/ELT
+    - Data Ingestion
+    - Data Transformation
+    - Data Streaming
+    - Data Platforms
+    - Data Lake / Curated Data Layers
+    - Cloud Infrastructure
+    - Data Automation
+    - Data Modeling
+    - Self-Service Analytics
+    - Technical Leadership
+  source: CV
+- id: programming
+  type: group
+  name: { pt: Programação, en: Programming }
+  items: [Python, SQL, APIs]
+  source: CV
+- id: processing
+  type: group
+  name: { pt: Processamento e orquestração, en: Processing and orchestration }
+  items: [Apache Airflow, dbt, Apache Spark, PySpark, Databricks, Unity Catalog, Kafka, Airbyte, NiFi]
+  source: CV
+- id: storage
+  type: group
+  name: { pt: Armazenamento e consulta, en: Storage and query }
+  items: [BigQuery, Athena, Trino, Iceberg, Delta Lake]
+  source: "CV; Delta Lake: Filipe's answer, I-16 thread, 2026-11-29"
+- id: cloud
+  type: group
+  name: { pt: Cloud e infraestrutura, en: Cloud and infrastructure }
+  items:
+    - AWS
+    - GCP
+    - Azure (Data Factory, Synapse)
+    - EMR
+    - RDS
+    - EC2
+    - EBS
+    - EKS
+    - Terraform
+    - Kubernetes
+    - Docker
+    - Linux
+    - VMs
+    - Serverless
+  source: CV
+- id: bi
+  type: group
+  name: { pt: BI e visualização, en: BI and visualization }
+  items: [Power BI, Metabase, Google Data Studio]
+  source: CV
+- id: aws-cloud-practitioner
+  type: certification
+  name: AWS Certified Cloud Practitioner
+  issuer: AWS
+  year: 2023
+  source: CV
+- id: gcp-professional-cloud-architect
+  type: certification
+  name: Professional Cloud Architect
+  issuer: Google Cloud
+  year: 2024
+  source: CV
+- id: gcp-associate-cloud-engineer
+  type: certification
+  name: Associate Cloud Engineer
+  issuer: Google Cloud
+  year: 2023
+  source: CV
+- id: gcp-cloud-digital-leader
+  type: certification
+  name: Cloud Digital Leader
+  issuer: Google Cloud
+  year: 2023
+  source: CV
+- id: dnc-data
+  type: education
+  institution: Escola DNC
+  course: { pt: Formação em Dados, en: Data Specialization }
+  start: 2021
+  end: 2022
+  source: CV
+- id: unesp-production-engineering
+  type: education
+  institution: UNESP
+  course: { pt: Engenharia de Produção Mecânica, en: B.Sc. in Mechanical Production Engineering }
+  start: 2015
+  end: 2021
+  source: CV
+- id: portuguese
+  type: language
+  name: { pt: Português, en: Portuguese }
+  level: { pt: Nativo, en: Native }
+  source: CV
+- id: english
+  type: language
+  name: { pt: Inglês, en: English }
+  level: { pt: Avançado, en: Advanced }
+  source: CV

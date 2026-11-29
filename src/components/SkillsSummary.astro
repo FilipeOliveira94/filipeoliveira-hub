@@ -1,6 +1,8 @@
 ---
-// Skills, certifications, education and languages (I-08 schema). I-16 fills
-// skills.yaml; until then the section is not rendered (Filipe, I-11).
+// Skills, certifications, education and languages (I-16), from skills.yaml:
+// Filipe's CV and his answers, pinned by src/lib/skills.test.mjs. Each group
+// lists its items as tags; certifications show only the year obtained (D-012).
+// scripts/check-home.mjs fails the build when the section is missing.
 import { getCollection } from 'astro:content';
 import { type Lang } from '../lib/lang';
 import { t as dictionary } from '../i18n/ui';
@@ -28,65 +30,118 @@ const languages = all.filter((s) => s.type === 'language');
           {groups.map((g) => (
             <div>
               <dt>{pick(g.name)}</dt>
-              <dd>{g.items.join(' · ')}</dd>
+              <dd>
+                <ul class="tags">
+                  {g.items.map((item) => (
+                    <li class="tag">{item}</li>
+                  ))}
+                </ul>
+              </dd>
             </div>
           ))}
         </dl>
       )}
-      {certifications.length > 0 && (
-        <>
-          <h3>{t.certifications}</h3>
-          <ul>
-            {certifications.map((c) => (
-              <li>
-                {c.name} · {c.issuer} · {c.year}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {education.length > 0 && (
-        <>
-          <h3>{t.education}</h3>
-          <ul>
-            {education.map((e) => (
-              <li>
-                {pick(e.course)} · {e.institution} · {e.start}–{e.end ?? t.present}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {languages.length > 0 && (
-        <>
-          <h3>{t.languages}</h3>
-          <ul>
-            {languages.map((l) => (
-              <li>
-                {pick(l.name)} · {pick(l.level)}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <div class="facts">
+        {certifications.length > 0 && (
+          <div>
+            <h3>{t.certifications}</h3>
+            <ul class="list">
+              {certifications.map((c) => (
+                <li>
+                  <span class="name">{c.name}</span>
+                  <span class="muted">
+                    {c.issuer} · {c.year}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {education.length > 0 && (
+          <div>
+            <h3>{t.education}</h3>
+            <ul class="list">
+              {education.map((e) => (
+                <li>
+                  <span class="name">{pick(e.course)}</span>
+                  <span class="muted">
+                    {e.institution} · {e.start}–{e.end ?? t.present}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {languages.length > 0 && (
+          <div>
+            <h3>{t.languages}</h3>
+            <ul class="list">
+              {languages.map((l) => (
+                <li>
+                  <span class="name">{pick(l.name)}</span>
+                  <span class="muted">{pick(l.level)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </section>
   )
 }
 
 <style>
+  .skills {
+    display: grid;
+    gap: var(--space-6);
+  }
+  h2,
+  h3 {
+    margin: 0;
+  }
+  h3 {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-lg);
+  }
   .groups {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-4);
     margin: 0;
   }
   dt {
+    margin-bottom: var(--space-2);
     font-weight: var(--weight-bold);
   }
   dd {
     margin: 0;
-    color: var(--color-text-muted);
   }
   ul {
-    padding-left: var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .facts {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .list {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .list li {
+    display: grid;
+  }
+  .name {
+    font-weight: var(--weight-bold);
+  }
+  @media (min-width: 48rem) {
+    .facts {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 </style>
