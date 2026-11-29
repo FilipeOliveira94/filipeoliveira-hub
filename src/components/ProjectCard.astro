@@ -1,6 +1,7 @@
 ---
-// A project card (I-15, D-029): image or the brand mark, title, tag, the
-// in-progress and private badges, the sourced description and the links.
+// A project card (I-15, D-029): image or the brand mark, tag, title, the
+// duration and role of a consulting project, the in-progress, private and
+// archived badges, the sourced description and the links.
 // legacyLinks stay in the data only.
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -20,6 +21,7 @@ const t = dictionary(lang);
 const key = lang === 'en' ? 'en' : 'pt';
 const label = { repo: t.linkRepo, report: t.linkReport, live: t.linkLive, case: t.linkCase };
 const href = (url: string) => (url.startsWith('/') ? withBase(url) : url);
+const title = typeof p.title === 'string' ? p.title : p.title[key];
 ---
 
 <article class="project" data-project={p.id}>
@@ -37,12 +39,14 @@ const href = (url: string) => (url.startsWith('/') ? withBase(url) : url);
   </div>
   <div class="body">
     <p class="tag">{p.tag[key]}</p>
-    <h3>{p.title}</h3>
+    <h3>{title}</h3>
+    {p.meta && <p class="meta">{p.meta[key]}</p>}
     {
-      (p.inProgress || p.private) && (
+      (p.inProgress || p.private || p.archived) && (
         <p class="badges">
           {p.inProgress && <span class="badge progress">{t.inProgress}</span>}
           {p.private && <span class="badge">{t.privateRepo}</span>}
+          {p.archived && <span class="badge">{t.archived}</span>}
         </p>
       )
     }
@@ -54,7 +58,7 @@ const href = (url: string) => (url.startsWith('/') ? withBase(url) : url);
             <li>
               <a href={href(l.url)}>
                 {label[l.kind]}
-                <span class="visually-hidden">: {p.title}</span>
+                <span class="visually-hidden">: {title}</span>
               </a>
             </li>
           ))}
@@ -116,6 +120,10 @@ const href = (url: string) => (url.startsWith('/') ? withBase(url) : url);
   h3 {
     font-size: var(--text-md);
     line-height: var(--leading-tight);
+  }
+  .meta {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
   }
   .badges {
     display: flex;

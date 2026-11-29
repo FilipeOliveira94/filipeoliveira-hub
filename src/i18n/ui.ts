@@ -2,7 +2,8 @@
 // dictionary is typed against the PT one, so a key missing in either
 // language fails `astro check`; ui.test.mjs checks the same at runtime.
 // Page content (case studies, project entries, the /brand/ sample) is not here;
-// the projects page intro comes from the old gallery (I-15).
+// the projects page intro comes from the old gallery and the consulting note
+// from the CV (I-15).
 import type { Lang } from '../lib/lang';
 
 const pt = {
@@ -34,7 +35,11 @@ const pt = {
   languages: 'Idiomas',
   featuredCase: 'Estudo de caso em destaque',
   projects: 'Projetos',
-  projectsIntro: 'Projetos da minha trajetória em tecnologia, a maioria de dados. Todos os dados são fictícios, por segurança.',
+  projectsIntro: 'Projetos da minha trajetória em tecnologia, a maioria de dados.',
+  projectsFictitious: 'Todos os dados são fictícios, por segurança.',
+  projectsConsulting: 'Projetos de consultoria',
+  projectsConsultingNote: 'Projetos como Engenheiro de Dados na Stack Tecnologias. Clientes anonimizados por setor; vários ocorreram em paralelo.',
+  archived: 'Arquivado',
   projectsSite: 'Este site também é um projeto:',
   projectsSiteLink: 'código no GitHub',
   projectsCurrent: 'Atuais',
@@ -78,7 +83,11 @@ const en: Record<UiKey, string> = {
   languages: 'Languages',
   featuredCase: 'Featured case study',
   projects: 'Projects',
-  projectsIntro: 'Projects from my career in tech, mostly about data. All data is fictitious, for security reasons.',
+  projectsIntro: 'Projects from my career in tech, mostly about data.',
+  projectsFictitious: 'All data is fictitious, for security reasons.',
+  projectsConsulting: 'Consulting projects',
+  projectsConsultingNote: 'Engagements as Data Engineer at Stack Tecnologias. Clients anonymized by industry; several ran in parallel.',
+  archived: 'Archived',
   projectsSite: 'This site is a project too:',
   projectsSiteLink: 'code on GitHub',
   projectsCurrent: 'Current',

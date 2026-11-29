@@ -7,11 +7,24 @@ import { parse } from 'yaml';
 import { z } from 'astro/zod';
 import { projectSchema } from './content-schemas.ts';
 
+const ARCHIVED = ['airflow-covid-vaccines-etl'];
 const file = new URL('../content/projects.yaml', import.meta.url);
 const entries = parse(readFileSync(file, 'utf8'));
 const byId = Object.fromEntries(entries.map((p) => [p.id, p]));
 
 const CURRENT = ['open-data-platform', 'aconta', 'pedsletter', 'plantao', 'agent-config'];
+const CONSULTING = [
+  'b2b-marketing-platform',
+  'fiber-optic-isp',
+  'procurement-price-intelligence',
+  'email-marketing-platform',
+  'construction-company',
+  'tv-broadcaster',
+  'media-agency',
+  'financial-notary-services',
+  'brand-analytics',
+  'freight-carrier',
+];
 const EARLIER = [
   'airflow-covid-vaccines-etl',
   'nps-nlp-script',
@@ -35,12 +48,28 @@ test('every entry passes the schema and ids are unique', () => {
 test('the published projects are the agreed ones, in their groups', () => {
   const published = entries.filter((p) => !p.draft);
   assert.deepEqual(published.filter((p) => p.group === 'current').map((p) => p.id).sort(), [...CURRENT].sort());
+  assert.deepEqual(published.filter((p) => p.group === 'consulting').map((p) => p.id).sort(), [...CONSULTING].sort());
   assert.deepEqual(published.filter((p) => p.group === 'earlier').map((p) => p.id).sort(), [...EARLIER].sort());
+});
+
+test('consulting projects come from the CV, named in both languages, with no link', () => {
+  for (const id of CONSULTING) {
+    const p = byId[id];
+    assert.equal(p.kind, 'client', id);
+    assert.equal(p.descriptionSource, 'cv', id);
+    assert.equal(typeof p.title, 'object', id);
+    assert.ok(p.meta?.pt && p.meta?.en, id);
+    assert.equal(p.links, undefined, id);
+  }
+});
+
+test('the archived projects are the ones Filipe named', () => {
+  assert.deepEqual(entries.filter((p) => p.archived).map((p) => p.id).sort(), ARCHIVED);
 });
 
 test('current projects are in progress; earlier ones are not', () => {
   for (const id of CURRENT) assert.equal(byId[id].inProgress, true, id);
-  for (const id of EARLIER) assert.notEqual(byId[id].inProgress, true, id);
+  for (const id of [...CONSULTING, ...EARLIER]) assert.notEqual(byId[id].inProgress, true, id);
 });
 
 test('left-out projects do not appear', () => {

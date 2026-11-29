@@ -116,12 +116,188 @@
     - { kind: repo, url: 'https://github.com/FilipeOliveira94/dra-victoria-laufer' }
     - { kind: live, url: 'https://dravictorialaufer.com.br/' }
 
+# --- Consulting ("Projetos de consultoria") ---
+# Filipe's CV (PT and EN versions, I-10 thread, 2026-11-28): "Projetos de
+# consultoria" / "Consulting Projects", and the Tech Lead role. Clients stay
+# anonymized by industry, as in the CV; no link (Filipe, I-15). Every number
+# is the CV's.
+
+- id: b2b-marketing-platform
+  title: { pt: Plataforma de marketing B2B, en: B2B marketing platform }
+  group: consulting
+  order: 1
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  meta: { pt: 1 ano e 3 meses · tech lead, en: '1 year, 3 months · Tech Lead' }
+  description:
+    pt: >-
+      Tech lead do projeto de uma plataforma de marketing B2B em GCP, referência técnica para um time
+      de 5 pessoas. Relatório Power BI monolítico migrado para BigQuery + Power BI a 20% do custo, e
+      API migrada de Java para Python no GKE (-R$ 2 mil/mês). Ingestão de 7 fontes via Cloud Functions
+      e GKE e padronização de 20+ bases em camadas curadas para self-service. Infraestrutura no GCP com
+      Terraform, com deploy em VMs, funções serverless, Kubernetes e Apache Airflow.
+    en: >-
+      Tech lead for a B2B marketing platform project on GCP, technical reference for a five-person
+      team. Moved a monolithic Power BI report to BigQuery + Power BI at 20% of the cost, and migrated
+      an API from Java to Python on GKE (-BRL 2k/month). Ingested 7 sources via Cloud Functions and GKE
+      and standardized 20+ data sources into curated layers for self-service. Built GCP infrastructure
+      with Terraform, deploying workloads on VMs, serverless functions, Kubernetes, and Apache Airflow.
+  descriptionSource: cv
+
+- id: fiber-optic-isp
+  title: { pt: Provedor de fibra óptica, en: Fiber-optic ISP }
+  group: consulting
+  order: 2
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  meta: { pt: 9 meses, en: 9 mo }
+  description:
+    pt: >-
+      Processamento diário de 26h para 6h (-77%) migrando 50+ DAGs para Databricks: SQL Server (10+
+      bancos) em batch e SQS em streaming (5 mi eventos/dia), PySpark na bronze, dbt na silver/gold,
+      job clusters otimizados, Unity Catalog e Databricks SQL com 200+ tabelas para 3 times.
+    en: >-
+      Cut the daily batch from 26h to 6h (-77%) by migrating 50+ DAGs to Databricks: SQL Server (10+
+      databases) in batch and SQS streaming (5M events/day), PySpark for bronze, dbt for silver/gold,
+      right-sized job clusters, Unity Catalog and Databricks SQL serving 200+ tables to 3 teams.
+  descriptionSource: cv
+
+- id: procurement-price-intelligence
+  title: { pt: Inteligência de preços para compras, en: Procurement price intelligence }
+  group: consulting
+  order: 3
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  meta: { pt: 8 meses, en: 8 mo }
+  description:
+    pt: >-
+      200+ bots de RPA padronizados em bibliotecas Python próprias para 150+ fontes, orquestrados por
+      Airflow em VM; tempo para criar um bot caiu de 3 dias úteis para 6h. Dados em S3 com reverse ETL
+      para vários times.
+    en: >-
+      Standardized 200+ RPA bots on in-house Python libraries covering 150+ sources, orchestrated by
+      Airflow on a VM; cut time to ship a new bot from 3 business days to 6h. Data in S3 with reverse
+      ETL to several teams.
+  descriptionSource: cv
+
+- id: email-marketing-platform
+  title: { pt: Plataforma de e-mail marketing, en: Email marketing platform }
+  group: consulting
+  order: 4
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  meta: { pt: 9 meses · engenheiro líder, en: 9 mo · Lead Engineer }
+  description:
+    pt: >-
+      Lakehouse de perfilamento de clientes: 5.000+ tabelas MySQL e MongoDB via DMS e streaming Kafka
+      Connect (1 mi eventos/dia), PySpark no EMR em camadas medalhão com tratamento de skew severo
+      (~70% dos dados) e Athena com 100 mi registros na tabela principal.
+    en: >-
+      Customer-profiling lakehouse: 5,000+ MySQL and MongoDB tables via DMS plus Kafka Connect
+      streaming (1M events/day), PySpark on EMR in medallion layers handling severe skew (~70% of
+      data), and Athena with 100M records in the main table.
+  descriptionSource: cv
+
+- id: construction-company
+  title: { pt: Construtora, en: Construction company }
+  group: consulting
+  order: 5
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  meta: { pt: 12 meses, en: 12 mo }
+  description:
+    pt: >-
+      Lakehouse de métricas operacionais na AWS: 7 fontes via Airbyte e EMR, PySpark em camadas
+      medalhão orquestrado por Step Functions e 100+ tabelas no Athena para vários times.
+    en: >-
+      Operational-metrics lakehouse on AWS: 7 sources via Airbyte and EMR, PySpark medallion layers
+      orchestrated by Step Functions, and 100+ Athena tables serving several teams.
+  descriptionSource: cv
+
+- id: tv-broadcaster
+  title: { pt: Emissora de TV, en: TV broadcaster }
+  group: consulting
+  order: 6
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  meta: { pt: 3 meses · engenheiro líder, en: 3 mo · Lead Engineer }
+  description:
+    pt: >-
+      Lakehouse on-premises 100% open source: NiFi (4 fontes), MinIO + Iceberg, Spark e dbt em camadas
+      medalhão, Trino e Metabase, orquestrado por Airflow.
+    en: >-
+      Fully open-source on-prem lakehouse: NiFi (4 sources), MinIO + Iceberg, Spark and dbt medallion
+      layers, Trino and Metabase, orchestrated by Airflow.
+  descriptionSource: cv
+
+- id: media-agency
+  title: { pt: Agência de mídia, en: Media agency }
+  group: consulting
+  order: 7
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  meta: { pt: 6 meses, en: 6 mo }
+  description:
+    pt: >-
+      Lakehouse na AWS com 4 fontes via Lambda, PySpark no EMR com SCD tipo 2 para análise de receita e
+      Athena + Power BI para 2 times.
+    en: >-
+      AWS lakehouse with 4 sources via Lambda, PySpark on EMR with SCD Type 2 for revenue analysis, and
+      Athena + Power BI serving 2 teams.
+  descriptionSource: cv
+
+- id: financial-notary-services
+  title: { pt: Serviços financeiros e cartorais, en: Financial and notary services }
+  group: consulting
+  order: 8
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  meta: { pt: 3 meses, en: 3 mo }
+  description:
+    pt: >-
+      Pipelines em Azure (Data Factory, Blob Storage, Synapse com PySpark) para novos processos
+      cartorais, servindo Power BI.
+    en: >-
+      Azure pipelines (Data Factory, Blob Storage, Synapse with PySpark) for new notary workflows,
+      serving Power BI.
+  descriptionSource: cv
+
+- id: brand-analytics
+  title: { pt: Análise de marca, en: Brand analytics }
+  group: consulting
+  order: 9
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  meta: { pt: 3 meses, en: 3 mo }
+  description:
+    pt: >-
+      Coleta de 5 fontes via Cloud Functions para GCS e BigQuery, com Google Sheets + Apps Script para o
+      time de análise.
+    en: >-
+      Collection from 5 sources via Cloud Functions into GCS and BigQuery, with Google Sheets + Apps
+      Script serving the analytics team.
+  descriptionSource: cv
+
+- id: freight-carrier
+  title: { pt: Transportadora, en: Freight carrier }
+  group: consulting
+  order: 10
+  kind: client
+  tag: { pt: Engenharia de dados, en: Data engineering }
+  meta: { pt: 1 mês, en: 1 mo }
+  description:
+    pt: Arquitetura inicial de lakehouse on-premises com data contracts, Airflow, Airbyte, Spark e dbt.
+    en: Initial on-prem lakehouse architecture with data contracts, Airflow, Airbyte, Spark and dbt.
+  descriptionSource: cv
+
 # --- Earlier ("Anteriores") ---
 
 - id: airflow-covid-vaccines-etl
   title: airflow-covid-vaccines-etl
   group: earlier
   order: 1
+  # Archived by Filipe (I-15): the badge and the last position in the group.
+  archived: true
   kind: personal
   tag: { pt: Engenharia de dados, en: Data engineering }
   description:

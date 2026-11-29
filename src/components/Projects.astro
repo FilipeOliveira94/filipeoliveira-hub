@@ -1,8 +1,9 @@
 ---
 // Projects page (I-15, D-029), shared by the PT and EN pairs: current projects
-// ("Atuais", in progress) first, then earlier ones ("Anteriores"). Drafts are
-// never rendered. The intro and its fictitious-data notice come from the old
-// gallery.
+// ("Atuais", in progress), the CV's consulting projects, then earlier ones
+// ("Anteriores"), archived last. Drafts are never rendered. The intro and the
+// fictitious-data notice come from the old gallery, the consulting note from
+// the CV.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from './ProjectCard.astro';
@@ -14,11 +15,12 @@ const t = dictionary(lang);
 // The loader does not keep the YAML order: `order` sets it, then the title.
 const published = (await getCollection('projects', (p) => !p.data.draft))
   .map((p) => p.data)
-  .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+  .sort((a, b) => Number(a.archived) - Number(b.archived) || a.order - b.order || a.id.localeCompare(b.id));
 const groups = [
-  { id: 'current', heading: t.projectsCurrent, items: published.filter((p) => p.group === 'current') },
-  { id: 'earlier', heading: t.projectsEarlier, items: published.filter((p) => p.group === 'earlier') },
-];
+  { id: 'current', heading: t.projectsCurrent, note: undefined },
+  { id: 'consulting', heading: t.projectsConsulting, note: t.projectsConsultingNote },
+  { id: 'earlier', heading: t.projectsEarlier, note: t.projectsFictitious },
+].map((g) => ({ ...g, items: published.filter((p) => p.group === g.id) }));
 ---
 
 <BaseLayout title={`${t.projects} — Filipe Oliveira`} description={t.projectsIntro}>
@@ -31,6 +33,7 @@ const groups = [
     groups.map((g) => (
       <section aria-labelledby={`group-${g.id}`} data-group={g.id}>
         <h2 id={`group-${g.id}`}>{g.heading}</h2>
+        {g.note && <p class="note">{g.note}</p>}
         <div class="grid">
           {g.items.map((p) => (
             <ProjectCard project={p} lang={lang} />
@@ -42,7 +45,8 @@ const groups = [
 </BaseLayout>
 
 <style>
-  .intro {
+  .intro,
+  .note {
     max-width: var(--measure);
     color: var(--color-text-muted);
   }
