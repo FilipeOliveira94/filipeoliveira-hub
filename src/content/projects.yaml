@@ -100,17 +100,17 @@
   descriptionSource: github
   links:
     - { kind: repo, url: 'https://github.com/FilipeOliveira94/agent-config' }
-
-# A client project, reserved until I-20 publishes its sheet.
   # Editorial illustration Filipe generated from the I-15 prompt (ChatGPT, 2026-11-29).
   image: ../assets/projects/agent-config.webp
 
+# A client project, published at Filipe's request (I-15, 2026-11-29); I-20 had
+# reserved it as a draft.
 - id: dra-victoria-laufer
   title: Dra. Victória Laufer
   group: current
   order: 6
   kind: client
-  draft: true
+  inProgress: true
   tag: { pt: Site, en: Website }
   description:
     pt: >-
@@ -123,6 +123,9 @@
   links:
     - { kind: repo, url: 'https://github.com/FilipeOliveira94/dra-victoria-laufer' }
     - { kind: live, url: 'https://dravictorialaufer.com.br/' }
+  # The live site's header, cropped left of the portrait: no photo enters this
+  # repository (D-021).
+  image: ../assets/projects/dra-victoria-laufer.webp
 
 # --- Consulting ("Projetos de consultoria") ---
 # Filipe's CV (PT and EN versions, I-10 thread, 2026-11-28): "Projetos de

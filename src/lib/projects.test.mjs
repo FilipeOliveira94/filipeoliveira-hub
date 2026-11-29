@@ -12,7 +12,7 @@ const file = new URL('../content/projects.yaml', import.meta.url);
 const entries = parse(readFileSync(file, 'utf8'));
 const byId = Object.fromEntries(entries.map((p) => [p.id, p]));
 
-const CURRENT = ['open-data-platform', 'aconta', 'pedsletter', 'plantao', 'agent-config'];
+const CURRENT = ['open-data-platform', 'aconta', 'pedsletter', 'plantao', 'agent-config', 'dra-victoria-laufer'];
 const CONSULTING = [
   'b2b-marketing-platform',
   'fiber-optic-isp',
@@ -80,9 +80,9 @@ test('left-out projects do not appear', () => {
   }
 });
 
-test('dra-victoria-laufer is a client draft', () => {
+test('dra-victoria-laufer is a published client project (Filipe, I-15)', () => {
   assert.equal(byId['dra-victoria-laufer'].kind, 'client');
-  assert.equal(byId['dra-victoria-laufer'].draft, true);
+  assert.notEqual(byId['dra-victoria-laufer'].draft, true);
 });
 
 test('A Conta is private and publishes no link', () => {
