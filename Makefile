@@ -7,7 +7,7 @@ BASE_PATH ?= /
 CHROME_PATH ?= $(lastword $(wildcard $(HOME)/.cache/ms-playwright/chromium-*/chrome-linux64/chrome))
 export CHROME_PATH
 
-.PHONY: help install dev build check lint test links photos pairs axe lighthouse domain verify docs-lint clean
+.PHONY: help install dev build activity check lint test links photos pairs axe lighthouse domain verify docs-lint clean
 
 help: ## Lists the available targets
 	@awk 'BEGIN {FS = ":.*##"; printf "Targets:\n"} /^[a-zA-Z_-]+:.*?##/ { printf "  %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -20,6 +20,9 @@ dev: ## Starts the Astro development server
 
 build: ## Builds the static site into dist/ (BASE_PATH=/ by default)
 	BASE_PATH=$(BASE_PATH) $(NPM) run build
+
+activity: ## Fetches the public GitHub activity of the header Fi grid (GITHUB_TOKEN; without it, the fixed frame)
+	$(NPM) run activity
 
 check: ## Runs astro check (types and Astro diagnostics)
 	$(NPM) run check

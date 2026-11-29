@@ -4,6 +4,19 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-29 — Fi grid with real activity (I-31)
+
+Branch `feat/i-31-fi-grid`. Risk raised from Med to Hi in the plan because of the `deploy.yml` schedule; Md size. Plan approved by Filipe with the grid in the header logo.
+
+- `src/assets/brand/fi-grid.mjs` is an unchanged copy of the assets repository's `brand/fi-grid.mjs`; a test compares the two when `ASSETS_DIR` or `.assets/` exists, and another checks that its fixed frame is the grid of the published `fi-logo-light.svg`.
+- `scripts/fetch-activity.mjs` (`make activity`) makes one GitHub GraphQL query, plus extra pages of PRs, for `FilipeOliveira94` over the grid window and writes the gitignored `src/generated/activity.json`. It drops private repositories even when the token sees them. Without a token, or on any API error, it removes the file and exits 0.
+- `src/lib/activity.mjs` maps days onto the grid on the São Paulo calendar: column 5 is the current week, row 0 is Sunday, future days count zero. `src/lib/fi-logo.mjs` turns the counts into tones with `levelsFromCounts()` and builds the logo SVG with `--fi-*` fills.
+- `SiteHeader.astro` inlines the logo SVG (0 KB of JS). With activity, the link's accessible name and tooltip add "Grade Fi: N commits e M PRs em repositórios públicos do GitHub nas últimas 6 semanas" (EN pair in `ui.ts`); without it, the logo is the fixed frame.
+- `deploy.yml`: weekly `schedule`, Mondays at 09:00 UTC (Filipe's choice in review), and `workflow_dispatch`; the deploy runs on any non-PR event on `main`. "Fetch the GitHub activity" passes the job's `GITHUB_TOKEN` to that step only. The image check skips `--range` on scheduled and manual runs, which add no commit.
+- Checks: `ASSETS_DIR=<assets checkout> make verify` passes (116 unit tests, axe light and dark, links in both base path modes, Lighthouse 100 in every category on 4 pages). A local fetch with Filipe's token found 730 public commits and 189 PRs. Browser proof: 6 statements passed, 1 untested (the scheduled run, only on `main`).
+
+---
+
 ### 2026-11-28 — Hero video and the if/fi moment (I-30)
 
 Branch `feat/i-30-hero`. Hi risk, Md size; plan approved by Filipe with two answers: a read-only fine-grained token for the videos, and the if/fi moment in the footer instead of the hero.

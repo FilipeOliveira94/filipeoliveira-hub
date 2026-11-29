@@ -7,6 +7,12 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  # Weekly rebuild so the header Fi grid shows the last six weeks of public
+  # GitHub activity (I-31): Mondays at 09:00 UTC, 06:00 in São Paulo (Filipe's
+  # choice). Every merge to main rebuilds it too. Manual runs as well.
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
 
 # Default for every job; each job below states only what it needs.
 permissions:
@@ -61,10 +67,11 @@ jobs:
       # tracked or added by a commit, even one a later commit deletes (D-021).
       # It needs only git and Node, so it runs before the dependencies.
       - name: Check for image files (D-021, D-027)
-        run: node scripts/check-no-photos.mjs --range "$RANGE"
+        run: node scripts/check-no-photos.mjs ${RANGE:+--range "$RANGE"}
         env:
-          # A pull request checks its own commits; a push, the pushed ones.
-          RANGE: ${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || format('{0}..{1}', github.event.before, github.sha) }}
+          # A pull request checks its own commits; a push, the pushed ones. A
+          # scheduled or manual run adds no commit and checks the tracked files.
+          RANGE: ${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || github.event_name == 'push' && format('{0}..{1}', github.event.before, github.sha) || '' }}
       # Photos and brand originals from the private repository (D-021), with a
       # read-only deploy key scoped to it. The key is not left in .git/config.
       - name: Fetch private assets
@@ -86,6 +93,13 @@ jobs:
           GH_TOKEN: ${{ secrets.ASSETS_RELEASE_TOKEN }}
       - name: Install dependencies
         run: npm ci
+      # Public commits and PRs of the last six weeks for the header Fi grid
+      # (I-31). The job token only reads public data here; it is set on this
+      # step alone. A GitHub failure leaves the fixed logo frame and passes.
+      - name: Fetch the GitHub activity
+        run: npm run activity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Lint
         run: npm run lint
       - name: Type check (astro check)
@@ -146,14 +160,14 @@ jobs:
         env:
           BASE_PATH: ${{ needs.pages-config.outputs.base_path || '/' }}
       - name: Upload Pages artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # Only this job can publish.
     permissions:
