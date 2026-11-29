@@ -20,6 +20,7 @@ const pt = {
   present: 'atual',
   heroPause: 'Pausar animação',
   heroResume: 'Retomar animação',
+  activity: 'Grade Fi: {commits} e {prs} em repositórios públicos do GitHub nas últimas 6 semanas',
 } as const;
 
 export type UiKey = keyof typeof pt;
@@ -40,6 +41,7 @@ const en: Record<UiKey, string> = {
   present: 'present',
   heroPause: 'Pause animation',
   heroResume: 'Resume animation',
+  activity: 'Fi grid: {commits} and {prs} in public GitHub repositories in the last 6 weeks',
 };
 
 export const ui: Record<Lang, Record<UiKey, string>> = { 'pt-BR': pt, en };
