@@ -6,6 +6,7 @@ How a case study is written (I-13). The model comes from the PO plan (v3, §7) a
 
 - One MDX file per language: `src/content/cases/pt/<slug>.mdx` and `src/content/cases/en/<slug>.mdx`. A file without its pair breaks the build (I-08).
 - The pages are `/cases/<slug>/` and `/en/cases/<slug>/` (`src/pages/cases/[slug].astro`, `src/pages/en/cases/[slug].astro`), laid out by `src/components/CaseStudy.astro`.
+- Use the project's `id` from `src/content/projects.yaml` as the slug (`open-data-platform`, `fiber-optic-isp`): once the case is published, its card on the projects page links to it first, with no edit to the YAML (`projectLinks` in `src/lib/projects.ts`, I-15).
 - `draft: true` keeps a case out of the published build. Drafts are built by `astro dev` and by `make case-sample`, which writes `dist-drafts/`.
 
 ## The eight sections

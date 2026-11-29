@@ -3,7 +3,8 @@
 # English only) or from the repository description on GitHub; the other
 # language is a translation that Filipe reviews before the release (I-18).
 # Images come from each project's repository, report or published page and live
-# in src/assets/projects/ (D-027); a project without one shows the brand mark.
+# in src/assets/projects/ (D-027), or are illustrations Filipe generated from the
+# I-15 prompts; a project without one shows the brand mark.
 # Left out on purpose (I-15): opendatasus_flu_analysis and filipe-portfolio; this
 # site is linked from the page intro, as in the old gallery; aconta-site has no
 # description or published page.
@@ -47,6 +48,8 @@
     pt: App de gestão financeira pessoal e familiar.
     en: A personal and family finance app.
   descriptionSource: github
+  # Editorial illustration Filipe generated from the I-15 prompt (ChatGPT, 2026-11-29).
+  image: ../assets/projects/aconta.webp
 
 - id: pedsletter
   title: PedsLetter
@@ -61,6 +64,8 @@
   descriptionSource: github
   links:
     - { kind: repo, url: 'https://github.com/FilipeOliveira94/pedsletter' }
+  # Editorial illustration Filipe generated from the I-15 prompt (ChatGPT, 2026-11-29).
+  image: ../assets/projects/pedsletter.webp
 
 - id: plantao
   title: Plantão
@@ -97,6 +102,9 @@
     - { kind: repo, url: 'https://github.com/FilipeOliveira94/agent-config' }
 
 # A client project, reserved until I-20 publishes its sheet.
+  # Editorial illustration Filipe generated from the I-15 prompt (ChatGPT, 2026-11-29).
+  image: ../assets/projects/agent-config.webp
+
 - id: dra-victoria-laufer
   title: Dra. Victória Laufer
   group: current
@@ -120,15 +128,20 @@
 # Filipe's CV (PT and EN versions, I-10 thread, 2026-11-28): "Projetos de
 # consultoria" / "Consulting Projects", and the Tech Lead role. Clients stay
 # anonymized by industry, as in the CV; no link (Filipe, I-15). Every number
-# is the CV's.
+# and description is the CV's. The EN titles, the months and the order come
+# from Filipe's LinkedIn projects (screenshots in the I-15 thread, 2026-11-29);
+# the PT titles are their translation (I-18 review). A published case study
+# whose file is named after a project id is linked from its card.
 
 - id: b2b-marketing-platform
-  title: { pt: Plataforma de marketing B2B, en: B2B marketing platform }
+  title: { pt: 'Plataforma de dados de marketing B2B', en: 'B2B marketing data platform' }
   group: consulting
-  order: 1
+  order: 9
   kind: client
   tag: { pt: Engenharia de dados, en: Data engineering }
-  meta: { pt: 1 ano e 3 meses · tech lead, en: '1 year, 3 months · Tech Lead' }
+  start: 2023-02
+  end: 2024-04
+  role: { pt: tech lead, en: Tech Lead }
   description:
     pt: >-
       Tech lead do projeto de uma plataforma de marketing B2B em GCP, referência técnica para um time
@@ -145,12 +158,13 @@
   descriptionSource: cv
 
 - id: fiber-optic-isp
-  title: { pt: Provedor de fibra óptica, en: Fiber-optic ISP }
+  title: { pt: 'Migração para Databricks — provedor de fibra óptica', en: 'Databricks migration — fiber-optic ISP' }
   group: consulting
-  order: 2
+  order: 7
   kind: client
   tag: { pt: Engenharia de dados, en: Data engineering }
-  meta: { pt: 9 meses, en: 9 mo }
+  start: 2024-05
+  end: 2025-01
   description:
     pt: >-
       Processamento diário de 26h para 6h (-77%) migrando 50+ DAGs para Databricks: SQL Server (10+
@@ -163,12 +177,13 @@
   descriptionSource: cv
 
 - id: procurement-price-intelligence
-  title: { pt: Inteligência de preços para compras, en: Procurement price intelligence }
+  title: { pt: 'Padronização de bots de preços', en: 'Pricing bot standardization' }
   group: consulting
-  order: 3
+  order: 8
   kind: client
   tag: { pt: Engenharia de dados, en: Data engineering }
-  meta: { pt: 8 meses, en: 8 mo }
+  start: 2024-03
+  end: 2024-10
   description:
     pt: >-
       200+ bots de RPA padronizados em bibliotecas Python próprias para 150+ fontes, orquestrados por
@@ -181,12 +196,14 @@
   descriptionSource: cv
 
 - id: email-marketing-platform
-  title: { pt: Plataforma de e-mail marketing, en: Email marketing platform }
+  title: { pt: 'Lakehouse de perfilamento de clientes — e-mail marketing', en: 'Customer-profiling lakehouse — email marketing' }
   group: consulting
-  order: 4
+  order: 5
   kind: client
   tag: { pt: Engenharia de dados, en: Data engineering }
-  meta: { pt: 9 meses · engenheiro líder, en: 9 mo · Lead Engineer }
+  start: 2024-10
+  end: 2025-06
+  role: { pt: engenheiro líder, en: Lead Engineer }
   description:
     pt: >-
       Lakehouse de perfilamento de clientes: 5.000+ tabelas MySQL e MongoDB via DMS e streaming Kafka
@@ -199,12 +216,13 @@
   descriptionSource: cv
 
 - id: construction-company
-  title: { pt: Construtora, en: Construction company }
+  title: { pt: 'Lakehouse de métricas operacionais — construtora', en: 'Operational-metrics lakehouse — construction' }
   group: consulting
-  order: 5
+  order: 2
   kind: client
   tag: { pt: Engenharia de dados, en: Data engineering }
-  meta: { pt: 12 meses, en: 12 mo }
+  start: 2025-06
+  end: 2026-05
   description:
     pt: >-
       Lakehouse de métricas operacionais na AWS: 7 fontes via Airbyte e EMR, PySpark em camadas
@@ -215,12 +233,14 @@
   descriptionSource: cv
 
 - id: tv-broadcaster
-  title: { pt: Emissora de TV, en: TV broadcaster }
+  title: { pt: 'Lakehouse on-premises open source — emissora de TV', en: 'Open-source on-prem lakehouse — TV broadcaster' }
   group: consulting
-  order: 6
+  order: 4
   kind: client
   tag: { pt: Engenharia de dados, en: Data engineering }
-  meta: { pt: 3 meses · engenheiro líder, en: 3 mo · Lead Engineer }
+  start: 2025-09
+  end: 2025-11
+  role: { pt: engenheiro líder, en: Lead Engineer }
   description:
     pt: >-
       Lakehouse on-premises 100% open source: NiFi (4 fontes), MinIO + Iceberg, Spark e dbt em camadas
@@ -231,12 +251,13 @@
   descriptionSource: cv
 
 - id: media-agency
-  title: { pt: Agência de mídia, en: Media agency }
+  title: { pt: 'Lakehouse gerencial — agência de mídia', en: 'Management lakehouse — media agency' }
   group: consulting
-  order: 7
+  order: 3
   kind: client
   tag: { pt: Engenharia de dados, en: Data engineering }
-  meta: { pt: 6 meses, en: 6 mo }
+  start: 2025-09
+  end: 2026-02
   description:
     pt: >-
       Lakehouse na AWS com 4 fontes via Lambda, PySpark no EMR com SCD tipo 2 para análise de receita e
@@ -247,12 +268,13 @@
   descriptionSource: cv
 
 - id: financial-notary-services
-  title: { pt: Serviços financeiros e cartorais, en: Financial and notary services }
+  title: { pt: 'Pipelines de processos cartorais — serviços financeiros', en: 'Notary-workflow pipelines — financial services' }
   group: consulting
-  order: 8
+  order: 6
   kind: client
   tag: { pt: Engenharia de dados, en: Data engineering }
-  meta: { pt: 3 meses, en: 3 mo }
+  start: 2025-04
+  end: 2025-06
   description:
     pt: >-
       Pipelines em Azure (Data Factory, Blob Storage, Synapse com PySpark) para novos processos
@@ -263,12 +285,13 @@
   descriptionSource: cv
 
 - id: brand-analytics
-  title: { pt: Análise de marca, en: Brand analytics }
+  title: { pt: 'Coleta automatizada — análise de marca', en: 'Automated collection — brand analytics' }
   group: consulting
-  order: 9
+  order: 10
   kind: client
   tag: { pt: Engenharia de dados, en: Data engineering }
-  meta: { pt: 3 meses, en: 3 mo }
+  start: 2024-01
+  end: 2024-03
   description:
     pt: >-
       Coleta de 5 fontes via Cloud Functions para GCS e BigQuery, com Google Sheets + Apps Script para o
@@ -279,12 +302,13 @@
   descriptionSource: cv
 
 - id: freight-carrier
-  title: { pt: Transportadora, en: Freight carrier }
+  title: { pt: 'Arquitetura com data contracts — transportadora', en: 'Data-contracts architecture — freight carrier' }
   group: consulting
-  order: 10
+  order: 1
   kind: client
   tag: { pt: Engenharia de dados, en: Data engineering }
-  meta: { pt: 1 mês, en: 1 mo }
+  start: 2026-05
+  end: 2026-05
   description:
     pt: Arquitetura inicial de lakehouse on-premises com data contracts, Airflow, Airbyte, Spark e dbt.
     en: Initial on-prem lakehouse architecture with data contracts, Airflow, Airbyte, Spark and dbt.
@@ -459,7 +483,8 @@
 # source is reconnected (I-15):
 #   course-sales-dashboard: https://datastudio.google.com/reporting/51fe97ee-a3c2-478b-afbb-b99cae64fc12
 #   it-management-dashboard: https://datastudio.google.com/reporting/cb8594cb-3bd5-4f8e-bb0c-986dd90e64a3
-# Their images are the old gallery screenshots, upscaled.
+# Their images are redrawn from the old gallery screenshots by an image model
+# (Filipe, ChatGPT, 2026-11-29); the data shown is fictitious, as in the original.
 - id: course-sales-dashboard
   title: Course Sales Dashboard
   group: earlier

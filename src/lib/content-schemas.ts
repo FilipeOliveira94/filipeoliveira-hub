@@ -73,8 +73,10 @@ export const projectSchema = <I extends z.ZodType>(image: I) =>
       group: z.enum(['current', 'consulting', 'earlier']),
       kind: z.enum(['personal', 'client']),
       tag: bilingual,
-      // Duration and role of a consulting project, from the CV.
-      meta: bilingual.optional(),
+      // Period and role of a consulting project (CV and LinkedIn); `end: null` is ongoing.
+      start: month.optional(),
+      end: month.nullable().optional(),
+      role: bilingual.optional(),
       // A description only with a source (D-013, kept by D-029); `cv` for the
       // consulting projects (Filipe, I-15).
       description: bilingual.optional(),
@@ -103,6 +105,11 @@ export const projectSchema = <I extends z.ZodType>(image: I) =>
       message: 'a consulting project is a client project whose only links are case studies',
       path: ['links'],
     })
+    .refine((p) => (p.start === undefined) === (p.end === undefined), {
+      message: 'start and end go together',
+      path: ['end'],
+    })
+    .refine((p) => !p.start || !p.end || p.end >= p.start, { message: 'end is before start', path: ['end'] })
     .refine((p) => !(p.archived && p.inProgress), {
       message: 'an archived project is not in progress',
       path: ['archived'],

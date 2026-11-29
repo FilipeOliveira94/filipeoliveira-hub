@@ -58,7 +58,9 @@ test('consulting projects come from the CV, named in both languages, with no lin
     assert.equal(p.kind, 'client', id);
     assert.equal(p.descriptionSource, 'cv', id);
     assert.equal(typeof p.title, 'object', id);
-    assert.ok(p.meta?.pt && p.meta?.en, id);
+    assert.match(p.start, /^\d{4}-\d{2}$/, id);
+    assert.match(p.end, /^\d{4}-\d{2}$/, id);
+    assert.ok(p.title.pt && p.title.en, id);
     assert.equal(p.links, undefined, id);
   }
 });
