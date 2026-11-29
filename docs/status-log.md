@@ -4,6 +4,18 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-29 — Home page (I-11)
+
+Branch `feat/i-11-home`. Hi risk, Md size. Plan approved by Filipe with three answers: the counter goes beside the photo, skills and the case study highlight stay hidden while their collections are empty, and the photo has its background removed. In review he replaced the cutout with a 2x2 grid of four photos.
+
+- `src/components/Home.astro` replaces `PlaceholderPage.astro` on the PT and EN home pages. The hero adds the D-011 location above the name and the e-mail, LinkedIn and GitHub links (from `src/lib/site.ts`) below the title, as in the assets repository's `brand/hero/flow/4/preview.html`. The hero fills the viewport and `SiteHeader` overlays it on the home page only, with a band of the page color behind the links.
+- The next section has `PhotoGrid.astro`, the years counter (`YearsCounter`, D-009) and the experience list (I-10). `SkillsSummary.astro` and `CaseHighlight.astro` read the `skills` and `cases` collections and render nothing while they are empty (I-16, I-14); the highlight gets its link when I-13 adds the case route.
+- Photos: `photos/portrait.jpg` plus `dnc-conference-2022.jpg`, `dunes.jpg` and `stage.jpg`, which Filipe sent in the thread and which assets PR #9 adds. `src/lib/photos.mjs` lists them in grid order with where each square is cut. `scripts/prepare-assets.mjs` crops each into an 800 px square with `sharp` (now a pinned direct dependency, 0.35.5, the version Astro already installed) into the gitignored `src/assets/generated/photos/`; Astro's `<Picture>` makes AVIF and WebP with PT/EN alt text. Without the complete set, the grid shows neutral tiles.
+- `deploy.yml`: with the deploy key, `REQUIRE_PHOTOS=true` fails the build when a photo is missing, and the new "Check the home pages" step (`scripts/check-home.mjs`, `make home`) requires the four photos as AVIF and WebP in the page and in `dist/`. Without the key, the step still checks the location, the contact links, the years against `yearsSince`, and that there is no phone number and no job-seeking sentence.
+- Checks: `ASSETS_DIR=<assets checkout with PR #9> make verify` passes (127 unit tests, the home check, axe light and dark, links in both base path modes, Lighthouse 100 in every category on 4 pages). Without assets the home check passes and `--require-photos` fails as expected; `REQUIRE_PHOTOS=true` without assets exits 1. Browser proof: 7 statements passed, 1 untested (the CI photo check).
+
+---
+
 ### 2026-11-29 — Fi grid with real activity (I-31)
 
 Branch `feat/i-31-fi-grid`. Risk raised from Med to Hi in the plan because of the `deploy.yml` schedule; Md size. Plan approved by Filipe with the grid in the header logo.

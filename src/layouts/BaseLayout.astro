@@ -10,9 +10,11 @@ import { t } from '../i18n/ui';
 interface Props {
   title: string;
   description: string;
+  /** The header overlays the hero (home page, I-11). */
+  overlayHeader?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, overlayHeader = false } = Astro.props;
 const sitePath = sitePathOf(Astro.url.pathname, import.meta.env.BASE_URL);
 const lang = langOf(sitePath);
 ---
@@ -24,7 +26,7 @@ const lang = langOf(sitePath);
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang).skip}</a>
-    <SiteHeader lang={lang} sitePath={sitePath} />
+    <SiteHeader lang={lang} sitePath={sitePath} overlay={overlayHeader} />
     <main id="main" tabindex="-1">
       <slot name="hero" />
       <div class="page">

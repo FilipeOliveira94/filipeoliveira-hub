@@ -7,7 +7,7 @@ BASE_PATH ?= /
 CHROME_PATH ?= $(lastword $(wildcard $(HOME)/.cache/ms-playwright/chromium-*/chrome-linux64/chrome))
 export CHROME_PATH
 
-.PHONY: help install dev build activity check lint test links photos pairs axe lighthouse domain verify docs-lint clean
+.PHONY: help install dev build activity check lint test links photos pairs home axe lighthouse domain verify docs-lint clean
 
 help: ## Lists the available targets
 	@awk 'BEGIN {FS = ":.*##"; printf "Targets:\n"} /^[a-zA-Z_-]+:.*?##/ { printf "  %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -42,6 +42,9 @@ photos: ## Fails on an image file outside the D-027 places, tracked or added sin
 pairs: ## Checks that every page in dist/ and every content item has its PT/EN pair
 	$(NPM) run pairs
 
+home: ## Checks the built home pages: location, contacts, years, no phone or job sentence (I-11)
+	$(NPM) run home
+
 axe: ## Runs axe on every page of dist/ in light and dark (needs Chrome)
 	BASE_PATH=$(BASE_PATH) $(NPM) run axe
 
@@ -54,7 +57,7 @@ domain: ## Checks the live custom domain: HTTPS, certificate and redirects (SITE
 
 verify: lint check test docs-lint photos ## Everything CI runs: builds and checks in both base path modes, axe and Lighthouse
 	BASE_PATH=/ $(NPM) run build && BASE_PATH=/ $(NPM) run links
-	$(NPM) run pairs && BASE_PATH=/ $(NPM) run axe && $(NPM) run lighthouse
+	$(NPM) run pairs && $(NPM) run home && BASE_PATH=/ $(NPM) run axe && $(NPM) run lighthouse
 	BASE_PATH=/filipeoliveira-hub $(NPM) run build && BASE_PATH=/filipeoliveira-hub $(NPM) run links
 
 docs-lint: ## Checks the Markdown tables (no empty header)

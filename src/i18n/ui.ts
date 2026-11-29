@@ -21,6 +21,17 @@ const pt = {
   heroPause: 'Pausar animação',
   heroResume: 'Retomar animação',
   activity: 'Grade Fi: {commits} e {prs} em repositórios públicos do GitHub nas últimas 6 semanas',
+  location: 'São José dos Campos, SP, Brasil',
+  photos: 'Fotos',
+  photoPortrait: 'Filipe Oliveira sorrindo',
+  photoDnc: 'Filipe Oliveira na Conferência DNC, em 2022',
+  photoDunes: 'Filipe Oliveira no alto de uma duna',
+  photoStage: 'Filipe Oliveira com um microfone no palco',
+  skills: 'Competências',
+  certifications: 'Certificações',
+  education: 'Formação',
+  languages: 'Idiomas',
+  featuredCase: 'Estudo de caso em destaque',
 } as const;
 
 export type UiKey = keyof typeof pt;
@@ -42,6 +53,17 @@ const en: Record<UiKey, string> = {
   heroPause: 'Pause animation',
   heroResume: 'Resume animation',
   activity: 'Fi grid: {commits} and {prs} in public GitHub repositories in the last 6 weeks',
+  location: 'São José dos Campos, SP, Brazil',
+  photos: 'Photos',
+  photoPortrait: 'Filipe Oliveira smiling',
+  photoDnc: 'Filipe Oliveira at the DNC Conference, in 2022',
+  photoDunes: 'Filipe Oliveira on top of a sand dune',
+  photoStage: 'Filipe Oliveira with a microphone on stage',
+  skills: 'Skills',
+  certifications: 'Certifications',
+  education: 'Education',
+  languages: 'Languages',
+  featuredCase: 'Featured case study',
 };
 
 export const ui: Record<Lang, Record<UiKey, string>> = { 'pt-BR': pt, en };

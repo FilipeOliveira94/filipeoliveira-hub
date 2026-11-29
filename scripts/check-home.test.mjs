@@ -1,0 +1,49 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { checkHome, visibleText } from './check-home.mjs';
+import { PHOTOS } from '../src/lib/photos.mjs';
+
+const page = ({ lang = 'pt-BR', years = 7, extra = '', photo = true } = {}) => `<!doctype html><html lang="${lang}"><body>
+<p class="eyebrow">${lang === 'en' ? 'São José dos Campos, SP, Brazil' : 'São José dos Campos, SP, Brasil'}</p>
+<a href="mailto:filipe@example.com">E-mail</a><a href="https://www.linkedin.com/in/x/">LinkedIn</a><a href="https://github.com/x">GitHub</a>
+<span data-years-since="2019-09-01">${years}</span>
+${photo ? PHOTOS.map(({ name }) => `<picture><source srcset="/_astro/${name}.abc.avif 240w" type="image/avif"><source srcset="/_astro/${name}.abc.webp 240w" type="image/webp"><img src="/_astro/${name}.abc.jpg"></picture>`).join('') : ''}
+${extra}<script>const n = "(12) 99999-9999";</script></body></html>`;
+
+const opts = { years: 7, files: new Set(PHOTOS.flatMap(({ name }) => [`_astro/${name}.abc.avif`, `_astro/${name}.abc.webp`])) };
+
+test('a complete home page passes', () => {
+  assert.deepEqual(checkHome(page(), { ...opts, lang: 'pt-BR', requirePhotos: true }), []);
+  assert.deepEqual(checkHome(page({ lang: 'en' }), { ...opts, lang: 'en', requirePhotos: true }), []);
+});
+
+test('visible text leaves out scripts and tags', () => {
+  assert.doesNotMatch(visibleText(page()), /99999/);
+});
+
+test('a phone number fails, in text or as a tel: link', () => {
+  assert.match(checkHome(page({ extra: '<p>(12) 99123-4567</p>' }), { ...opts, lang: 'pt-BR' }).join(), /phone/);
+  assert.match(checkHome(page({ extra: '<p>+55 12 99123 4567</p>' }), { ...opts, lang: 'pt-BR' }).join(), /phone/);
+  assert.match(checkHome(page({ extra: '<a href="tel:+5512">x</a>' }), { ...opts, lang: 'pt-BR' }).join(), /phone/);
+});
+
+test('a sentence about looking for a job fails', () => {
+  assert.match(checkHome(page({ extra: '<p>Buscando novas oportunidades</p>' }), { ...opts, lang: 'pt-BR' }).join(), /job/);
+  assert.match(checkHome(page({ lang: 'en', extra: '<p>Open to work</p>' }), { ...opts, lang: 'en' }).join(), /job/);
+});
+
+test('a wrong years number fails', () => {
+  assert.match(checkHome(page({ years: 6 }), { ...opts, lang: 'pt-BR' }).join(), /years/);
+});
+
+test('the location and each contact link are required', () => {
+  const errors = checkHome('<html><body></body></html>', { ...opts, lang: 'en' }).join('\n');
+  for (const what of ['location', 'e-mail', 'LinkedIn', 'GitHub', 'years']) assert.match(errors, new RegExp(what));
+});
+
+test('with requirePhotos, each grid photo must be on the page and in dist as AVIF and WebP', () => {
+  assert.match(checkHome(page({ photo: false }), { ...opts, lang: 'pt-BR', requirePhotos: true }).join(), /photo stage AVIF/);
+  const missing = new Set([...opts.files].filter((f) => !f.startsWith('_astro/dunes.')));
+  assert.match(checkHome(page(), { ...opts, files: missing, lang: 'pt-BR', requirePhotos: true }).join(), /dunes\.abc\.avif not in dist/);
+  assert.deepEqual(checkHome(page({ photo: false }), { ...opts, lang: 'pt-BR' }), []);
+});

@@ -81,6 +81,8 @@
 
   --measure: 68ch;
   --page-max: 72rem;
+  /* Site header: 40px logo plus its vertical padding (SiteHeader, I-06). */
+  --header-height: 4rem;
 }
 
 *,

@@ -52,6 +52,9 @@ jobs:
       # missing hero poster or video instead of falling back (I-30), so an
       # expired token cannot silently publish the hero without its video.
       REQUIRE_HERO_ASSETS: ${{ secrets.ASSETS_DEPLOY_KEY != '' && secrets.ASSETS_RELEASE_TOKEN != '' }}
+      # With the deploy key, a missing grid photo fails the build (I-11) and
+      # the home check requires the four photos in dist/.
+      REQUIRE_PHOTOS: ${{ secrets.ASSETS_DEPLOY_KEY != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -121,6 +124,10 @@ jobs:
       # also stops the deploy of main.
       - name: Check PT/EN pairs
         run: npm run pairs
+      # Location, contacts and years on the home pages, no phone number and no
+      # job-seeking sentence; with the deploy key, the four grid photos (I-11).
+      - name: Check the home pages
+        run: npm run home -- ${{ env.REQUIRE_PHOTOS == 'true' && '--require-photos' || '' }}
       - name: Accessibility (axe, light and dark)
         run: npm run axe
         env:

@@ -1,0 +1,76 @@
+// Checks the built home pages (I-11). Usage:
+//   node scripts/check-home.mjs [distDir] [--require-photos]
+// On dist/index.html and dist/en/index.html: the location and the e-mail,
+// LinkedIn and GitHub links (D-011); the years counter equals yearsSince
+// (D-009); no phone number and no sentence about looking for a job (AGENTS.md
+// §6). With --require-photos (CI with the deploy key) the page must carry the
+// four grid photos as AVIF and WebP, and those files must be in dist/ (D-021).
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { walk } from './lib/dist.mjs';
+import { CAREER_START, yearsSince } from '../src/lib/years.ts';
+import { PHOTOS } from '../src/lib/photos.mjs';
+
+const LOCATION = { 'pt-BR': 'São José dos Campos, SP, Brasil', en: 'São José dos Campos, SP, Brazil' };
+const PHONE = /(?:\+\d{1,3}[\s.-]?)?\(?\b\d{2}\)?[\s.-]?\d{4,5}[\s.-]?\d{4}\b/;
+const JOB =
+  /open to work|looking for (?:a )?(?:new )?(?:job|work|role|opportunit)|available for hire|seeking (?:a )?(?:new )?(?:job|role|position|opportunit)|buscando (?:novas? )?(?:oportunidade|emprego|vaga)|procurando (?:novas? )?(?:oportunidade|emprego|trabalho|vaga)|em busca de (?:novas? )?(?:oportunidade|emprego|vaga)|disponível para (?:contrata|novas oportunidades)/i;
+
+/** The text a reader sees: no scripts, styles or tags. */
+export function visibleText(html) {
+  return html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ');
+}
+
+/**
+ * Returns one message per failed rule. `files` holds the dist/ paths, with
+ * "/" separators, for the photo check.
+ */
+export function checkHome(html, { lang, years, requirePhotos = false, files = new Set() }) {
+  const errors = [];
+  const text = visibleText(html);
+  if (!text.includes(LOCATION[lang])) errors.push(`location "${LOCATION[lang]}" missing`);
+  if (!/href="mailto:[^"]+"/.test(html)) errors.push('e-mail link missing');
+  if (!/href="https:\/\/www\.linkedin\.com\/[^"]+"/.test(html)) errors.push('LinkedIn link missing');
+  if (!/href="https:\/\/github\.com\/[^"]+"/.test(html)) errors.push('GitHub link missing');
+
+  const counter = html.match(/data-years-since="[^"]*"[^>]*>\s*(\d+)\s*</);
+  if (!counter) errors.push('years counter missing');
+  else if (Number(counter[1]) !== years) errors.push(`years counter shows ${counter[1]}, yearsSince gives ${years}`);
+
+  const phone = text.match(PHONE);
+  if (phone || /href="tel:/i.test(html)) errors.push(`phone number on the page: ${phone?.[0] ?? 'tel: link'}`);
+  const job = text.match(JOB);
+  if (job) errors.push(`sentence about looking for a job: "${job[0]}"`);
+
+  if (requirePhotos) {
+    for (const { name } of PHOTOS) {
+      for (const ext of ['avif', 'webp']) {
+        const ref = html.match(new RegExp(`/(_astro/${name}\\.[\\w-]+\\.${ext})\\b`));
+        if (!ref) errors.push(`photo ${name} ${ext.toUpperCase()} not on the page`);
+        else if (!files.has(ref[1])) errors.push(`photo ${ref[1]} not in dist/`);
+      }
+    }
+  }
+  return errors;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const distDir = path.resolve(args.find((a) => !a.startsWith('--')) ?? 'dist');
+  const requirePhotos = args.includes('--require-photos');
+  const files = new Set((await walk(distDir)).map((f) => path.relative(distDir, f).split(path.sep).join('/')));
+  const years = yearsSince(CAREER_START);
+  let failed = false;
+  for (const [lang, page] of [['pt-BR', 'index.html'], ['en', 'en/index.html']]) {
+    const errors = checkHome(await readFile(path.join(distDir, page), 'utf8'), { lang, years, requirePhotos, files });
+    for (const e of errors) console.error(`${page}: ${e}`);
+    failed ||= errors.length > 0;
+  }
+  if (failed) process.exit(1);
+  console.log(`Home check passed (PT and EN${requirePhotos ? ', with the four photos' : ''}).`);
+}

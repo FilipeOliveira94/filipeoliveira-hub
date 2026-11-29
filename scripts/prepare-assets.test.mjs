@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { prepareAssets } from './prepare-assets.mjs';
+import sharp from 'sharp';
+import { prepareAssets, preparePhotos } from './prepare-assets.mjs';
 import { HERO_SOURCE, POSTERS, VIDEOS, heroAvailability } from '../src/lib/hero.mjs';
+import { PHOTOS, PHOTO_SIDE } from '../src/lib/photos.mjs';
 
 function tempDir() {
   return mkdtempSync(join(tmpdir(), 'prepare-assets-'));
@@ -71,4 +73,45 @@ test('with require, an incomplete set fails instead of degrading silently', () =
     prepareAssets({ assetsDir: fakeAssets([...POSTERS, ...VIDEOS]), outDir: out, require: true }),
     { posters: true, videos: true },
   );
+});
+
+// I-11: the photo grid (D-021). Real images, made with sharp, stand in for the photos.
+async function fakePhotos(sources) {
+  const assets = tempDir();
+  mkdirSync(join(assets, 'photos'), { recursive: true });
+  for (const source of sources) {
+    await sharp({ create: { width: 1500, height: 2000, channels: 3, background: '#c8c0b0' } })
+      .jpeg()
+      .toFile(join(assets, source));
+  }
+  return assets;
+}
+
+test('without the photos, nothing is written and it passes', async () => {
+  const out = join(tempDir(), 'photos');
+  assert.equal(await preparePhotos({ assetsDir: join(tempDir(), 'missing'), outDir: out }), false);
+  assert.equal(existsSync(out), false);
+});
+
+test('the four photos become squares, named after the grid entries', async () => {
+  const out = join(tempDir(), 'photos');
+  assert.equal(await preparePhotos({ assetsDir: await fakePhotos(PHOTOS.map((p) => p.source)), outDir: out }), true);
+  assert.deepEqual(readdirSync(out).sort(), PHOTOS.map((p) => `${p.name}.jpg`).sort());
+  for (const name of readdirSync(out)) {
+    const meta = await sharp(join(out, name)).metadata();
+    assert.deepEqual([meta.width, meta.height], [PHOTO_SIDE, PHOTO_SIDE]);
+  }
+});
+
+test('an incomplete set is not used, and a stale copy is removed', async () => {
+  const out = join(tempDir(), 'photos');
+  await preparePhotos({ assetsDir: await fakePhotos(PHOTOS.map((p) => p.source)), outDir: out });
+  assert.equal(await preparePhotos({ assetsDir: await fakePhotos([PHOTOS[0].source]), outDir: out }), false);
+  assert.equal(existsSync(out), false);
+});
+
+test('with require, a missing photo fails the build and names it', async () => {
+  const out = join(tempDir(), 'photos');
+  const assets = await fakePhotos(PHOTOS.slice(0, 3).map((p) => p.source));
+  await assert.rejects(preparePhotos({ assetsDir: assets, outDir: out, require: true }), /photos missing.*stage\.jpg/);
 });
