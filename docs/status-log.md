@@ -4,6 +4,20 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-28 — Experience summary (I-10)
+
+Branch `feat/i-10-experience`. Hi risk, plan approved by Filipe with the company as a name only.
+
+- Source: Filipe's CV in PT and EN, attached in the I-10 thread (the files stay outside the repository). The six entries, periods and roles match it; the EN roles come from the EN CV.
+- `src/content/experience.yaml`: six entries, `start`/`end` as YYYY-MM, `role` as a PT/EN pair, `company` as the name only ("Stack Tecnologias" for both Stack entries, Filipe's answer) and `source: CV`. No location and no description.
+- `src/lib/months.ts`: `formatMonth` writes "mai/2024" in PT and "May 2024" in EN, with fixed month names.
+- `src/components/ExperienceList.astro`: an ordered list, newest first, with role, company and `<time>` periods under an "Experiência" / "Experience" heading (new `experience` and `present` keys in `ui.ts`). The placeholder home pages show it; I-11 places it in the real home page.
+- `experience.test.mjs` pins each entry's dates, PT and EN roles and company to the CV and checks the schema and `source`. It parses the YAML with `yaml` 2.9.1, added as a dev dependency at the version already in the lockfile.
+- Browser, `astro preview` with Chromium at 390 and 1440 px, light and dark: `/` and `/en/` show the six entries, no horizontal scroll, no console errors or failed requests.
+- Checks: `make verify` passes (ESLint, `astro check`, 94 unit tests, docs-lint, image check, links in both base path modes, pairs, axe light and dark on 4 pages, Lighthouse assertions). Seen rating: Hi risk, Sm size.
+
+---
+
 ### 2026-11-28 — Years counter (I-09)
 
 Branch `feat/i-09-years-counter`. Sm + Lo, implemented straight through (D-009).
