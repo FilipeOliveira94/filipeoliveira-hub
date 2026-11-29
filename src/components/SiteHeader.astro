@@ -12,9 +12,11 @@ import { activityLabel, hasActivity, logoLevels, logoMarkup, logoParts } from '.
 interface Props {
   lang: Lang;
   sitePath: string;
+  /** Home page only (I-11): transparent, over the full-height hero. */
+  overlay?: boolean;
 }
 
-const { lang, sitePath } = Astro.props;
+const { lang, sitePath, overlay = false } = Astro.props;
 const t = dictionary(lang);
 const trim = (p: string) => p.replace(/\/+$/, '') || '/';
 
@@ -27,7 +29,7 @@ const activityText = hasActivity(activity) ? activityLabel(t.activity, activity)
 const logoLabel = activityText ? `${t.logoLink}. ${activityText}` : t.logoLink;
 ---
 
-<header class="site-header">
+<header class:list={['site-header', { overlay }]}>
   <div class="inner">
     <a class="logo" href={withBase(HOME[lang])} aria-label={logoLabel} title={activityText} data-activity={activityText ? 'live' : 'frame'}>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} width="153" height="40" aria-hidden="true" focusable="false" set:html={logo} />
@@ -55,6 +57,20 @@ const logoLabel = activityText ? `${t.logoLink}. ${activityText}` : t.logoLink;
 <style>
   .site-header {
     border-bottom: var(--border-width) solid var(--color-surface-strong);
+  }
+  /* Over the hero video: no border, and a band of the page color fading out
+     below the links, so they keep their contrast where the scrim is clear. */
+  .site-header.overlay {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    border-bottom: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 88%, transparent) 70%,
+      transparent 100%
+    );
   }
   .inner {
     display: flex;

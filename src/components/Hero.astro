@@ -5,6 +5,8 @@
 // Save-Data; the video loads after `load`, pauses off screen and has a pause
 // button (WCAG 2.2.2). Theme follows the system setting only (D-023, no switch).
 // Without the assets the hero has a neutral background (see prepare-assets.mjs).
+// I-11: the location (D-011) above the name and the contact links below the
+// role, as in preview.html; the site header overlays the hero (Filipe, I-11).
 //
 // The scrim and the text zone repeat tools/hero-video/4/scrim.mjs of the assets
 // repository, measured there at 64 frames of the loop: worst case (landscape,
@@ -12,6 +14,7 @@
 import { join } from 'node:path';
 import { HERO_PATH, heroAvailability } from '../lib/hero.mjs';
 import { withBase } from '../lib/paths';
+import { CONTACT } from '../lib/site';
 import { type Lang } from '../lib/lang';
 import { t as dictionary } from '../i18n/ui';
 
@@ -88,8 +91,14 @@ const sources = [
     )
   }
   <div class="hero-content">
+    <p class="eyebrow">{t.location}</p>
     <h1 id="hero-name">Filipe Oliveira</h1>
     <p class="role">{title}</p>
+    <ul class="links" aria-label={t.contact}>
+      <li><a href={`mailto:${CONTACT.email}`}>{t.email}</a></li>
+      <li><a href={CONTACT.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href={CONTACT.github} rel="me">GitHub</a></li>
+    </ul>
   </div>
   {
     videos && (
@@ -105,8 +114,8 @@ const sources = [
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    /* The first fold under the site header. */
-    min-height: calc(100svh - 4rem);
+    /* The whole first fold; the home page header overlays it (SiteHeader overlay). */
+    min-height: 100svh;
     display: flex;
     align-items: center;
     background: var(--color-bg);
@@ -140,7 +149,7 @@ const sources = [
   .hero-content {
     margin-left: 6vw;
     width: min(36vw, 34rem);
-    padding: var(--space-7) 0;
+    padding: calc(var(--header-height) + var(--space-5)) 0 var(--space-7);
   }
   .hero:not(.has-media) .hero-content {
     width: auto;
@@ -164,7 +173,7 @@ const sources = [
     }
     /* Text from the top to 62% of the height. */
     .hero-content {
-      margin: 12svh 6vw 0;
+      margin: max(12svh, calc(var(--header-height) + var(--space-5))) 6vw 0;
       width: auto;
       padding: 0;
     }
@@ -179,6 +188,37 @@ const sources = [
   .role {
     margin: 0.6rem 0 0;
     font-size: clamp(1.125rem, 1.7vw, 1.625rem);
+  }
+  .eyebrow {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text-muted);
+    font-size: clamp(0.875rem, 1.1vw, 1rem);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) 0.9rem;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .links li + li::before {
+    content: '';
+    display: inline-block;
+    width: 0.32em;
+    height: 0.32em;
+    margin-right: 0.9rem;
+    border-radius: 22%;
+    background: var(--color-dot);
+    vertical-align: 0.18em;
+  }
+  .links a {
+    display: inline-block;
+    padding: var(--space-2) 0;
+    color: var(--color-text);
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.2em;
   }
   .hero-pause {
     position: absolute;

@@ -1,0 +1,68 @@
+---
+// Home page (I-11), shared by the PT and EN pairs. Claims: the name, the
+// title of D-022, the location and contacts of D-011, the years counter of
+// D-009 (I-09), the experience from the CV (I-10), and the skills (I-16) and
+// case highlight (I-14) once their content exists. The header overlays the
+// hero; Filipe's photo opens the next section (Filipe, I-11).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import Portrait from './Portrait.astro';
+import YearsCounter from './YearsCounter.astro';
+import ExperienceList from './ExperienceList.astro';
+import SkillsSummary from './SkillsSummary.astro';
+import CaseHighlight from './CaseHighlight.astro';
+import { langOf, sitePathOf } from '../lib/lang';
+import { t as dictionary } from '../i18n/ui';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const lang = langOf(sitePathOf(Astro.url.pathname, import.meta.env.BASE_URL));
+const t = dictionary(lang);
+---
+
+<BaseLayout title="Filipe Oliveira" description={`Filipe Oliveira — ${title}`} overlayHeader>
+  <Hero slot="hero" lang={lang} title={title} />
+  <div class="home">
+  <div class="about">
+    <div class="side">
+      <Portrait alt={t.photoAlt} />
+      <p class="years"><strong><YearsCounter /></strong> {t.yearsExperience}</p>
+    </div>
+    <ExperienceList />
+  </div>
+  <SkillsSummary lang={lang} />
+  <CaseHighlight lang={lang} />
+  </div>
+</BaseLayout>
+
+<style>
+  .home {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .about {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+  .side {
+    width: min(100%, 20rem);
+  }
+  .years {
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-md);
+  }
+  .years strong {
+    font-size: var(--text-2xl);
+    color: var(--color-accent);
+  }
+  @media (min-width: 48rem) {
+    .about {
+      grid-template-columns: 20rem 1fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

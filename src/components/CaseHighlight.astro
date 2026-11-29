@@ -1,0 +1,41 @@
+---
+// The case study highlight (I-11): the newest published case in the page's
+// language. No case exists until I-14, so nothing is rendered yet (Filipe,
+// I-11). TODO(I-13): link the title to the case page once its route exists.
+import { getCollection } from 'astro:content';
+import { type Lang } from '../lib/lang';
+import { t as dictionary } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = dictionary(lang);
+const folder = lang === 'en' ? 'en/' : 'pt/';
+const [latest] = (await getCollection('cases', (c) => c.id.startsWith(folder) && !c.data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+{
+  latest && (
+    <section class="case" aria-labelledby="case-heading">
+      <h2 id="case-heading">{t.featuredCase}</h2>
+      <p class="title">{latest.data.title}</p>
+      <p>{latest.data.summary}</p>
+    </section>
+  )
+}
+
+<style>
+  .case {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  .title {
+    font-size: var(--text-md);
+    font-weight: var(--weight-bold);
+  }
+</style>

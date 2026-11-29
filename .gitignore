@@ -11,6 +11,8 @@ C:*
 public/generated/
 # Public GitHub activity for the header Fi grid (I-31, scripts/fetch-activity.mjs).
 src/generated/
+# The prepared portrait (I-11, D-021).
+src/assets/generated/
 .env
 .env.*
 !.env.example

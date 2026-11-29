@@ -21,6 +21,13 @@ const pt = {
   heroPause: 'Pausar animação',
   heroResume: 'Retomar animação',
   activity: 'Grade Fi: {commits} e {prs} em repositórios públicos do GitHub nas últimas 6 semanas',
+  location: 'São José dos Campos, SP, Brasil',
+  photoAlt: 'Foto de Filipe Oliveira',
+  skills: 'Competências',
+  certifications: 'Certificações',
+  education: 'Formação',
+  languages: 'Idiomas',
+  featuredCase: 'Estudo de caso em destaque',
 } as const;
 
 export type UiKey = keyof typeof pt;
@@ -42,6 +49,13 @@ const en: Record<UiKey, string> = {
   heroPause: 'Pause animation',
   heroResume: 'Resume animation',
   activity: 'Fi grid: {commits} and {prs} in public GitHub repositories in the last 6 weeks',
+  location: 'São José dos Campos, SP, Brazil',
+  photoAlt: 'Photo of Filipe Oliveira',
+  skills: 'Skills',
+  certifications: 'Certifications',
+  education: 'Education',
+  languages: 'Languages',
+  featuredCase: 'Featured case study',
 };
 
 export const ui: Record<Lang, Record<UiKey, string>> = { 'pt-BR': pt, en };
