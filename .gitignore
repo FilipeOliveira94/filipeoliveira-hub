@@ -7,6 +7,8 @@ dist/
 C:*
 # Private assets, fetched by CI from filipeoliveira-hub-assets (D-021).
 .assets/
+# Copies of those assets for the build (I-30, scripts/prepare-assets.mjs).
+public/generated/
 .env
 .env.*
 !.env.example

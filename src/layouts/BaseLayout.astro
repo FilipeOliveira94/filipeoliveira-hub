@@ -26,7 +26,10 @@ const lang = langOf(sitePath);
     <a class="skip-link" href="#main">{t(lang).skip}</a>
     <SiteHeader lang={lang} sitePath={sitePath} />
     <main id="main" tabindex="-1">
-      <slot />
+      <slot name="hero" />
+      <div class="page">
+        <slot />
+      </div>
     </main>
     <SiteFooter lang={lang} />
   </body>
@@ -40,6 +43,9 @@ const lang = langOf(sitePath);
   }
   main {
     flex: 1;
+  }
+  /* The hero slot spans the full width; page content stays in the column. */
+  .page {
     width: 100%;
     max-width: var(--page-max);
     margin: 0 auto;

@@ -1,0 +1,282 @@
+---
+// Home page hero (I-30, D-025): version 4 of the flow video as the first-fold
+// background, rebuilt from the assets repository's brand/hero/flow/4/preview.html.
+// The poster (frame 0) is the LCP image and the still for reduced motion and
+// Save-Data; the video loads after `load`, pauses off screen and has a pause
+// button (WCAG 2.2.2). Theme follows the system setting only (D-023, no switch).
+// Without the assets the hero has a neutral background (see prepare-assets.mjs).
+//
+// The scrim and the text zone repeat tools/hero-video/4/scrim.mjs of the assets
+// repository, measured there at 64 frames of the loop: worst case (landscape,
+// dark) ink 9.2:1 and muted 4.7:1. Change them only together with that file.
+import { join } from 'node:path';
+import { HERO_PATH, heroAvailability } from '../lib/hero.mjs';
+import { withBase } from '../lib/paths';
+import { type Lang } from '../lib/lang';
+import { t as dictionary } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+}
+
+const { lang, title } = Astro.props;
+const t = dictionary(lang);
+const { posters, videos } = heroAvailability(join(process.cwd(), 'public', HERO_PATH));
+const src = (name: string) => withBase(`${HERO_PATH}/${name}`);
+const set = (variant: string, sizes: Array<[string, number]>) =>
+  sizes.map(([size, w]) => `${src(`flow-${variant}-${size}.webp`)} ${w}w`).join(', ');
+const landscape: Array<[string, number]> = [['1080', 1920], ['1440', 2560], ['2160', 3840]];
+const portrait: Array<[string, number]> = [['1080', 1080], ['1440', 1440]];
+
+// Largest size first; AV1, then HEVC (Safari without AV1), then H.264. The
+// first source whose media matches and whose codec plays wins. THEME is
+// replaced by the script with light or dark.
+const LANDSCAPE_2160 =
+  '(orientation: landscape) and (min-width: 2561px), (orientation: landscape) and (min-width: 1707px) and (min-resolution: 1.5dppx), (orientation: landscape) and (min-width: 1281px) and (min-resolution: 2dppx)';
+const PORTRAIT_1440 =
+  '(orientation: portrait) and (min-resolution: 2.5dppx), (orientation: portrait) and (min-width: 600px) and (min-resolution: 1.5dppx)';
+const sources = [
+  ['landscape-THEME-2160.av1.webm', 'video/webm; codecs="av01.0.13M.10"', LANDSCAPE_2160],
+  ['landscape-THEME-2160.hevc.mp4', 'video/mp4; codecs="hvc1.2.4.L153.90"', LANDSCAPE_2160],
+  ['landscape-THEME-1440.av1.webm', 'video/webm; codecs="av01.0.12M.10"', '(orientation: landscape)'],
+  ['landscape-THEME-1440.hevc.mp4', 'video/mp4; codecs="hvc1.2.4.L150.90"', '(orientation: landscape)'],
+  ['landscape-THEME-1080.h264.mp4', 'video/mp4; codecs="avc1.64002a"', '(orientation: landscape)'],
+  ['portrait-THEME-1440.av1.webm', 'video/webm; codecs="av01.0.12M.10"', PORTRAIT_1440],
+  ['portrait-THEME-1440.hevc.mp4', 'video/mp4; codecs="hvc1.2.4.L150.90"', PORTRAIT_1440],
+  ['portrait-THEME-1080.av1.webm', 'video/webm; codecs="av01.0.09M.10"', '(orientation: portrait)'],
+  ['portrait-THEME-1080.h264.mp4', 'video/mp4; codecs="avc1.64002a"', '(orientation: portrait)'],
+].map(([file, type, media]) => ({ src: src(`flow-${file}`), type, media }));
+---
+
+<section class:list={['hero', { 'has-media': posters || videos }]} aria-labelledby="hero-name">
+  {
+    (posters || videos) && (
+      <div class="hero-media" aria-hidden="true">
+        {posters && (
+          <picture>
+            <source
+              media="(orientation: portrait) and (prefers-color-scheme: dark)"
+              srcset={set('portrait-dark', portrait)}
+              sizes="100vw"
+              width="1080"
+              height="1920"
+            />
+            <source media="(orientation: portrait)" srcset={set('portrait-light', portrait)} sizes="100vw" width="1080" height="1920" />
+            <source media="(prefers-color-scheme: dark)" srcset={set('landscape-dark', landscape)} sizes="100vw" width="1920" height="1080" />
+            <img
+              srcset={set('landscape-light', landscape)}
+              sizes="100vw"
+              src={src('flow-landscape-light-1080.webp')}
+              width="1920"
+              height="1080"
+              alt=""
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        )}
+        {videos && (
+          <video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1">
+            {sources.map((s) => (
+              <source data-src={s.src} type={s.type} media={s.media} />
+            ))}
+          </video>
+        )}
+        <div class="hero-scrim" />
+      </div>
+    )
+  }
+  <div class="hero-content">
+    <h1 id="hero-name">Filipe Oliveira</h1>
+    <p class="role">{title}</p>
+  </div>
+  {
+    videos && (
+      <button class="hero-pause" type="button" aria-pressed="false" data-pause={t.heroPause} data-resume={t.heroResume} hidden>
+        {t.heroPause}
+      </button>
+    )
+  }
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    /* The first fold under the site header. */
+    min-height: calc(100svh - 4rem);
+    display: flex;
+    align-items: center;
+    background: var(--color-bg);
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hero-media img,
+  .hero-media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 50%;
+  }
+  /* Scrim: same stops as tools/hero-video/4/scrim.mjs (measured for AA with ink and muted). */
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-bg) 92%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 80%, transparent) 40%,
+      transparent 64%
+    );
+  }
+  /* Text in the measured zone: from 6% to 42% of the width. */
+  .hero-content {
+    margin-left: 6vw;
+    width: min(36vw, 34rem);
+    padding: var(--space-7) 0;
+  }
+  .hero:not(.has-media) .hero-content {
+    width: auto;
+    margin-right: 6vw;
+  }
+  @media (orientation: portrait) {
+    .hero {
+      align-items: flex-start;
+    }
+    .hero-media img,
+    .hero-media video {
+      object-position: 50% 50%;
+    }
+    .hero-scrim {
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-bg) 92%, transparent) 0%,
+        color-mix(in srgb, var(--color-bg) 84%, transparent) 62%,
+        transparent 86%
+      );
+    }
+    /* Text from the top to 62% of the height. */
+    .hero-content {
+      margin: 12svh 6vw 0;
+      width: auto;
+      padding: 0;
+    }
+  }
+  h1 {
+    margin: 0;
+    font-weight: var(--weight-bold);
+    font-size: clamp(2.5rem, 5.4vw, 5.25rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .role {
+    margin: 0.6rem 0 0;
+    font-size: clamp(1.125rem, 1.7vw, 1.625rem);
+  }
+  .hero-pause {
+    position: absolute;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-width) solid color-mix(in srgb, var(--color-text-muted) 45%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-bg) 80%, transparent);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-sm);
+    line-height: 1;
+    cursor: pointer;
+  }
+  .hero-pause[hidden] {
+    display: none;
+  }
+  .hero-pause::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65%);
+  }
+  .hero-pause[aria-pressed='true']::before {
+    background: currentColor;
+    clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+  }
+</style>
+
+<script>
+  // The video starts only after `load`, never with reduced motion or Save-Data,
+  // and pauses off screen or in a hidden tab. A theme or orientation change
+  // reloads it at the same point of the loop: only the colors change.
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const video = hero?.querySelector('video');
+  const btn = hero?.querySelector<HTMLButtonElement>('.hero-pause');
+  if (hero && video && btn) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const portrait = matchMedia('(orientation: portrait)');
+    const dark = matchMedia('(prefers-color-scheme: dark)');
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    const saveData = nav.connection?.saveData === true;
+    let ready = false;
+    let userPaused = false;
+    let visible = true;
+    let started = false;
+    let played = false;
+    let current = '';
+    const allowed = () => !reduce.matches && !saveData;
+
+    const sync = () => {
+      // Shown only once the video has played (iOS in low power mode blocks it).
+      btn.hidden = !(allowed() && played);
+      if (!ready || !allowed() || userPaused || !visible || document.hidden) {
+        video.pause();
+        return;
+      }
+      if (!started) {
+        started = true;
+        video.preload = 'auto';
+        video.load();
+      }
+      video.play().catch(() => {});
+    };
+    const reload = () => {
+      if (!started) return;
+      const at = video.currentTime;
+      video.load();
+      video.addEventListener('loadedmetadata', () => (video.currentTime = at), { once: true });
+      sync();
+    };
+    const applyTheme = () => {
+      const theme = dark.matches ? 'dark' : 'light';
+      if (theme === current) return;
+      current = theme;
+      video.querySelectorAll('source').forEach((s) => (s.src = (s.dataset.src ?? '').replace('THEME', theme)));
+      reload();
+    };
+
+    video.addEventListener('playing', () => ((played = true), sync()), { once: true });
+    btn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      btn.setAttribute('aria-pressed', String(userPaused));
+      btn.textContent = (userPaused ? btn.dataset.resume : btn.dataset.pause) ?? '';
+      sync();
+    });
+    reduce.addEventListener('change', sync);
+    portrait.addEventListener('change', reload); // <source media> is read only on load()
+    dark.addEventListener('change', applyTheme);
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([e]) => ((visible = e.isIntersecting), sync())).observe(hero);
+    applyTheme();
+    const start = () => ((ready = true), sync());
+    if (document.readyState === 'complete') start();
+    else addEventListener('load', start, { once: true });
+  }
+</script>
