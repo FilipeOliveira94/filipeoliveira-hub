@@ -1,3 +1,186 @@
 # skills collection (I-08); schema in src/lib/content-schemas.ts.
-# I-16 fills it. Every entry needs a unique id.
-[]
+# I-16: Filipe's CV, PT and EN versions (I-10 thread, 2026-11-28), and his
+# answers in the I-16 thread (2026-11-29/30): the CV's technologies grouped,
+# without Django, PHP/Laravel and R, plus the tools the CV names in its summary,
+# experience and projects, plus the ones Filipe listed; Google Data Studio shown
+# as Looker Studio; the four certifications with only the year obtained, no
+# course and no Fabric certification (D-012); levels capitalized.
+# src/lib/skills.test.mjs pins these values to those sources (D-007).
+- id: core
+  type: group
+  name: { pt: Competências principais, en: Core skills }
+  items:
+    - Data Engineering
+    - Data Pipelines
+    - ETL/ELT
+    - Data Ingestion
+    - Data Transformation
+    - Data Streaming
+    - Data Platforms
+    - Data Lake / Curated Data Layers
+    - Lakehouse / Medallion Architecture
+    - Data Contracts
+    - Reverse ETL
+    - Cloud Infrastructure
+    - Data Automation
+    - RPA
+    - Data Modeling
+    - Self-Service Analytics
+    - MLOps
+    - Technical Leadership
+  source: "CV"
+- id: programming
+  type: group
+  name: { pt: Programação, en: Programming }
+  items:
+    - Python
+    - SQL
+    - Bash
+    - Java
+    - JavaScript
+    - TypeScript
+    - Git
+    - APIs
+  source: "CV; Bash, Java, JavaScript, TypeScript and Git: Filipe's answer, I-16 thread, 2026-11-30"
+- id: processing
+  type: group
+  name: { pt: Processamento e orquestração, en: Processing and orchestration }
+  items:
+    - Apache Airflow
+    - dbt
+    - Dataform
+    - Apache Spark
+    - PySpark
+    - Spark Structured Streaming
+    - Flink
+    - Pandas
+    - Polars
+    - Databricks
+    - Databricks SQL
+    - Unity Catalog
+    - Kafka
+    - Kafka Connect
+    - Debezium
+    - AWS DMS
+    - Airbyte
+    - NiFi
+    - Step Functions
+    - Great Expectations
+  source: "CV; Spark Structured Streaming, Flink, Pandas, Polars, Debezium and Great Expectations: Filipe's answer, I-16 thread, 2026-11-30"
+- id: storage
+  type: group
+  name: { pt: Armazenamento e consulta, en: Storage and query }
+  items:
+    - BigQuery
+    - Athena
+    - Redshift
+    - Trino
+    - DuckDB
+    - Iceberg
+    - Delta Lake
+    - Parquet
+    - S3
+    - GCS
+    - Azure Blob Storage
+    - MinIO
+    - PostgreSQL
+    - MySQL
+    - SQL Server
+    - MongoDB
+    - Redis
+  source: "CV; Delta Lake, Redshift, DuckDB, Parquet, PostgreSQL and Redis: Filipe's answer, I-16 thread, 2026-11-30"
+- id: cloud
+  type: group
+  name: { pt: Cloud e infraestrutura, en: Cloud and infrastructure }
+  items:
+    - AWS
+    - GCP
+    - Azure (Data Factory, Synapse)
+    - Microsoft Fabric
+    - EMR
+    - Glue
+    - Lambda
+    - SQS
+    - RDS
+    - EC2
+    - EBS
+    - EKS
+    - IAM
+    - Cloud Functions
+    - Cloud Run
+    - Pub/Sub
+    - GKE
+    - Terraform
+    - Kubernetes
+    - Helm
+    - Docker
+    - Linux
+    - VMs
+    - Serverless
+    - GitHub Actions
+  source: "CV; Microsoft Fabric, IAM, Cloud Run, Pub/Sub, Helm and GitHub Actions: Filipe's answer, I-16 thread, 2026-11-30"
+- id: bi
+  type: group
+  name: { pt: BI e visualização, en: BI and visualization }
+  items:
+    - Power BI
+    - Looker Studio
+    - Metabase
+    - Grafana
+    - Streamlit
+  source: "CV (Looker Studio is the CV's Google Data Studio); Grafana and Streamlit: Filipe's answer, I-16 thread, 2026-11-30"
+- id: aws-cloud-practitioner
+  type: certification
+  name: AWS Certified Cloud Practitioner
+  issuer: AWS
+  year: 2023
+  source: CV
+- id: gcp-professional-cloud-architect
+  type: certification
+  name: Professional Cloud Architect
+  issuer: Google Cloud
+  year: 2024
+  source: CV
+- id: gcp-associate-cloud-engineer
+  type: certification
+  name: Associate Cloud Engineer
+  issuer: Google Cloud
+  year: 2023
+  source: CV
+- id: gcp-cloud-digital-leader
+  type: certification
+  name: Cloud Digital Leader
+  issuer: Google Cloud
+  year: 2023
+  source: CV
+- id: dnc-data
+  type: education
+  institution: Escola DNC
+  course: { pt: Formação em Dados, en: Data Specialization }
+  start: 2021
+  end: 2022
+  source: CV
+- id: dsa-data-scientist
+  type: education
+  institution: Data Science Academy
+  course: { pt: Data Scientist Training, en: Data Scientist Training }
+  start: 2021
+  end: 2021
+  source: "CV; year: Filipe's answer (ended on 2021-11-22), I-16 thread, 2026-11-30"
+- id: unesp-production-engineering
+  type: education
+  institution: UNESP
+  course: { pt: Engenharia de Produção Mecânica, en: B.Sc. in Mechanical Production Engineering }
+  start: 2015
+  end: 2021
+  source: CV
+- id: portuguese
+  type: language
+  name: { pt: Português, en: Portuguese }
+  level: { pt: Nativo, en: Native }
+  source: CV
+- id: english
+  type: language
+  name: { pt: Inglês, en: English }
+  level: { pt: Avançado, en: Advanced }
+  source: CV
