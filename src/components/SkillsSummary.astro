@@ -31,25 +31,28 @@ const languages = all.filter((s) => s.type === 'language');
     <section class="skills" aria-labelledby="skills-heading">
       <h2 id="skills-heading">{t.skills}</h2>
       {groups.length > 0 && (
-        <dl class="groups">
-          {groups.map((g) => (
-            <div>
-              <dt>{pick(g.name)}</dt>
-              <dd>
-                <ul class="tags">
-                  {g.items.map((item) => (
-                    <li class="tag">{item}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
+        <div class="groups">
+          {groups.map((g, i) => (
+            <details class="block" open data-fold={i > 0 ? '' : undefined}>
+              <summary>
+                <h3 class="group-name">{pick(g.name)}</h3>
+                <span class="count" aria-hidden="true">{g.items.length}</span>
+              </summary>
+              <ul class="tags">
+                {g.items.map((item) => (
+                  <li class="tag">{item}</li>
+                ))}
+              </ul>
+            </details>
           ))}
-        </dl>
+        </div>
       )}
       <div class="facts">
         {certifications.length > 0 && (
-          <div>
-            <h3>{t.certifications}</h3>
+          <details class="block" open data-fold>
+            <summary>
+              <h3>{t.certifications}</h3>
+            </summary>
             <ul class="list">
               {certifications.map((c) => (
                 <li>
@@ -60,11 +63,13 @@ const languages = all.filter((s) => s.type === 'language');
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         )}
         {education.length > 0 && (
-          <div>
-            <h3>{t.education}</h3>
+          <details class="block" open data-fold>
+            <summary>
+              <h3>{t.education}</h3>
+            </summary>
             <ul class="list">
               {education.map((e) => (
                 <li>
@@ -75,11 +80,13 @@ const languages = all.filter((s) => s.type === 'language');
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         )}
         {languages.length > 0 && (
-          <div>
-            <h3>{t.languages}</h3>
+          <details class="block" open data-fold>
+            <summary>
+              <h3>{t.languages}</h3>
+            </summary>
             <ul class="list">
               {languages.map((l) => (
                 <li>
@@ -88,12 +95,29 @@ const languages = all.filter((s) => s.type === 'language');
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         )}
       </div>
     </section>
   )
 }
+
+<script is:inline>
+  // Narrow screens (Filipe, 2026-11-30): every block after the core skills
+  // starts folded; wide screens show them all. The HTML ships them open, so without JS nothing is hidden;
+  // this runs while the page parses, before the section is painted.
+  (() => {
+    const narrow = matchMedia('(max-width: 47.99rem)');
+    const blocks = document.querySelectorAll('.skills details');
+    const fold = () => {
+      for (const d of blocks) if (d.hasAttribute('data-fold') || !narrow.matches) d.open = !narrow.matches;
+    };
+    // On wide screens a block never stays closed (Enter on its summary).
+    for (const d of blocks) d.addEventListener('toggle', () => !narrow.matches && !d.open && (d.open = true));
+    fold();
+    narrow.addEventListener('change', fold);
+  })();
+</script>
 
 <style>
   .skills {
@@ -105,20 +129,67 @@ const languages = all.filter((s) => s.type === 'language');
     margin: 0;
   }
   h3 {
-    margin-bottom: var(--space-3);
     font-size: var(--text-lg);
+  }
+  h3.group-name {
+    font-size: var(--text-base);
   }
   .groups {
     display: grid;
     gap: var(--space-4);
-    margin: 0;
   }
-  dt {
-    margin-bottom: var(--space-2);
-    font-weight: var(--weight-bold);
+  /* A block folds on narrow screens only (see the script); on wide screens
+     the summary is a plain heading. */
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    list-style: none;
   }
-  dd {
-    margin: 0;
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .count {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  @media (min-width: 48rem) {
+    summary {
+      pointer-events: none;
+    }
+    .count {
+      display: none;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .block {
+      border-bottom: var(--border-width) solid var(--color-surface-strong);
+    }
+    summary {
+      min-height: 2.75rem;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+    summary::after {
+      content: '';
+      width: 0.5em;
+      height: 0.5em;
+      margin-left: auto;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+    }
+    .block[open] summary::after {
+      transform: rotate(-135deg);
+    }
+    .block[open] > :last-child {
+      margin-bottom: var(--space-4);
+    }
+    .groups,
+    .facts {
+      gap: 0;
+    }
   }
   ul {
     list-style: none;

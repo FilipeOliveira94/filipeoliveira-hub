@@ -4,6 +4,18 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-30 — Home and projects layout fixes on mobile and wide screens
+
+Branch `fix/home-mobile-layout`. Lo risk, Sm size (expected and seen). Four issues Filipe found on the live pages:
+
+- Skills too long on mobile: below 48rem each skill group, and the certifications, education and languages blocks, is a `<details>`; only the core skills start open, and each group shows its item count. The HTML ships every block open, so without JS nothing is hidden; an inline script folds them on narrow screens. On wide screens the blocks stay open. The skills section on a 390 px screen went from about 2,100 px to about 870 px.
+- Projects too long on mobile: below 48rem each group is one row of cards that scrolls sideways with scroll snap and the next card peeking in. `/projetos/` on a 390 px screen went from about 13,600 px to about 2,760 px, with no sideways page scroll.
+- Language switcher over the location on mobile: with "Projetos" in the navigation the header wrapped to two rows (122 px) over the hero text. Below 30rem the logo shows the Fi grid alone (the wordmark is cropped with `preserveAspectRatio="xMinYMid slice"`), so the header keeps one row (68 px).
+- Header not aligned with the hero on wide screens: the home page header now spans the width with 6vw side padding, the hero text's margin; at 1920 px the logo and the hero text both start at 115 px.
+- Checks: `make check` (0 errors), `lint`, `test`, `docs-lint`, `build`, `links`, `pairs`, `home`, `seo` and `axe` pass. Browser check at 390 px and 1920 px (light): header height, positions and page heights measured as above. Lighthouse was not run locally; CI runs it.
+
+---
+
 ### 2026-11-30 — Skills, certifications, education and languages (I-16)
 
 Branch `feat/i-16-skills`. Hi risk, Md size (expected and seen). Plan approved by Filipe: the CV's technologies in groups, without Django, PHP/Laravel and R; he added Delta Lake, every tool the CV names in its summary, experience and projects, and 24 tools from a list (Bash, Java, JavaScript, TypeScript, Git, Spark Structured Streaming, Flink, Pandas, Polars, DuckDB, Great Expectations, Debezium, PostgreSQL, Redshift, Parquet, Redis, GitHub Actions, Pub/Sub, Cloud Run, Helm, IAM, Microsoft Fabric, Grafana, Streamlit); Google Data Studio shows as Looker Studio; Data Scientist Training ended in 2021; language levels capitalized.
