@@ -36,7 +36,7 @@ const logoLabel = activityText ? `${t.logoLink}. ${activityText}` : t.logoLink;
 <header class:list={['site-header', { overlay }]}>
   <div class="inner">
     <a class="logo" href={withBase(HOME[lang])} aria-label={logoLabel} title={activityText} data-activity={activityText ? 'live' : 'frame'}>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} width={logoWidth} height="40" aria-hidden="true" focusable="false" set:html={logo} />
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} preserveAspectRatio="xMinYMid slice" width={logoWidth} height="40" aria-hidden="true" focusable="false" set:html={logo} />
     </a>
     <nav aria-label={t.nav}>
       <ul>
@@ -76,6 +76,12 @@ const logoLabel = activityText ? `${t.logoLink}. ${activityText}` : t.logoLink;
       transparent 100%
     );
   }
+  /* The home page header lines up with the hero text, at 6vw from each edge,
+     instead of the centered page column (Filipe, 2026-11-30). */
+  .site-header.overlay .inner {
+    max-width: none;
+    padding-inline: max(var(--space-4), 6vw);
+  }
   .inner {
     display: flex;
     flex-wrap: wrap;
@@ -93,6 +99,14 @@ const logoLabel = activityText ? `${t.logoLink}. ${activityText}` : t.logoLink;
     display: block;
     height: 40px;
     width: auto;
+  }
+  /* Narrow screens: the Fi grid alone, so the logo, the navigation and the
+     language switcher fit one row and the header keeps --header-height
+     (Filipe, 2026-11-30). "slice" crops the wordmark off the right. */
+  @media (max-width: 29.99rem) {
+    .logo svg {
+      width: 40px;
+    }
   }
   nav ul {
     display: flex;

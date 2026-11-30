@@ -6,7 +6,7 @@ The phases and issues I-01 to I-28 come from the PO's final plan (`filipeoliveir
 
 | Roadmap | Current |
 | --- | --- |
-| Last updated | 2026-11-29 |
+| Last updated | 2026-11-30 |
 
 **Expected/Seen Risk and Size:** each cell is `expected/seen`. Risk is `Lo`, `Med` or `Hi`; Size is `Sm`, `Md` or `Lg` (scale in `~/.agents/claude/workflow.md`, repo `FilipeOliveira94/agent-config`; Hi risk here is listed in `AGENTS.md` §3). An open issue has only the expected half (`Med/-`, `Md/-`). The roadmap changes only at a phase's start and end: the first issue of a phase writes the expected halves, the change ledger holds each issue's seen rating meanwhile, and the phase's last open issue fills the seen halves with `change-ledger roadmap --write` and sets the Status of the phase's issues (`AGENTS.md` §4.1). These columns replace the old Size column (P/M/G in days).
 
@@ -240,6 +240,7 @@ I-15 results (2026-11-29):
 
 | Date | Change |
 | --- | --- |
+| 2026-11-30 | Layout fixes Filipe found after I-11, I-15 and I-16, rated Lo/Sm: on mobile the skill groups fold except the core skills, each projects group scrolls sideways, and the logo shows the Fi grid alone so the header keeps one row and no longer covers the hero location; on wide screens the home header lines up with the hero text |
 | 2026-11-29 | I-11 delivered, seen Hi/Md (about 550 lines of code and tests): the PT and EN home pages put the location and the e-mail, LinkedIn and GitHub links in the hero, with the header over it; a 2x2 grid of four photos opens the next section beside the years counter and the experience. Acceptance adjusted with Filipe: the photos are no longer in the mobile first fold, and one photo became a grid of four. `scripts/check-home.mjs` checks the built pages, and with the deploy key CI requires the four photos |
 | 2026-11-29 | I-31 delivered, risk raised Med to Hi in the plan for the `deploy.yml` schedule; seen Hi/Md (about 430 lines of code and tests): the header logo's grid shows Filipe's public GitHub commits and PRs of the last six weeks through `levelsFromCounts()` (Filipe's choice of placement). `scripts/fetch-activity.mjs` reads them at build time with the job's `GITHUB_TOKEN`, and `deploy.yml` rebuilds weekly, Mondays at 06:00 São Paulo (Filipe's choice). No activity, no token or an API failure gives the fixed logo frame; the link's accessible name carries the counts |
 | 2026-11-28 | I-30 delivered, seen Hi/Md (about 600 lines, a workflow step and a new secret): `Hero.astro` puts the v4 flow video over its poster on the PT and EN home pages; `scripts/prepare-assets.mjs` copies the posters and videos into the gitignored `public/generated/hero/`, and CI downloads the videos from the private Release `hero-flow-v4` with the read-only `ASSETS_RELEASE_TOKEN` (ADR-0001 addendum). Without the assets the hero has a neutral background. The if/fi moment moved to the footer (Filipe's answer) and swaps once per entry into view |

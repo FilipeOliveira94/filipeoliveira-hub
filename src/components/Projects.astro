@@ -60,4 +60,27 @@ const groups = [
     gap: var(--space-5);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
   }
+  /* Narrow screens (Filipe, 2026-11-30): each group is one row that scrolls
+     sideways, with the next card peeking in, instead of 25 stacked cards.
+     Tabbing to a card's links scrolls it into view. `position: relative`
+     keeps the cards' visually-hidden link text inside the scroller, so the
+     page itself never scrolls sideways. */
+  @media (max-width: 47.99rem) {
+    .grid {
+      position: relative;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(85%, 20rem);
+      gap: var(--space-4);
+      margin-inline: calc(-1 * var(--space-4));
+      padding: 0 var(--space-4) var(--space-3);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--space-4);
+    }
+    .grid > :global(*) {
+      scroll-snap-align: start;
+    }
+  }
 </style>
