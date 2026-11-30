@@ -6,7 +6,7 @@
 // §6). With --require-photos (CI with the deploy key) the page must carry the
 // four grid photos as AVIF and WebP, and those files must be in dist/ (D-021).
 // The skills section (I-16) shows its headings and each certification of
-// skills.yaml with its year and no expiry (D-012); no page links a document
+// skills.yaml with its year, in the file's order, and no expiry (D-012); no page links a document
 // and dist/ holds none, so no CV file is published (AGENTS.md §6).
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -61,8 +61,12 @@ export function checkHome(html, { lang, years, certifications = [], requirePhoto
     const heading = ui[lang][key];
     if (!new RegExp(`<h3[^>]*>\\s*${escape(heading)}\\s*</h3>`).test(html)) errors.push(`heading "${heading}" missing`);
   }
+  let last = -1;
   for (const { name, year } of certifications) {
-    if (!new RegExp(`${escape(name)}[^0-9]{0,60}\\b${year}\\b`).test(text)) errors.push(`certification ${name} (${year}) missing`);
+    const at = text.search(new RegExp(`${escape(name)}[^0-9]{0,60}\\b${year}\\b`));
+    if (at < 0) errors.push(`certification ${name} (${year}) missing`);
+    else if (at < last) errors.push(`certification ${name} out of the CV order`);
+    else last = at;
   }
   const expiry = text.match(EXPIRY);
   if (expiry) errors.push(`certification expiry on the page: "${expiry[0]}"`);

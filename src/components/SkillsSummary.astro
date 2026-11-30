@@ -3,7 +3,11 @@
 // Filipe's CV and his answers, pinned by src/lib/skills.test.mjs. Each group
 // lists its items as tags; certifications show only the year obtained (D-012).
 // scripts/check-home.mjs fails the build when the section is missing.
+// getCollection returns entries sorted by id; the page keeps skills.yaml's
+// order (the CV's), so the file is read once more for its ids.
 import { getCollection } from 'astro:content';
+import { parse } from 'yaml';
+import skillsYaml from '../content/skills.yaml?raw';
 import { type Lang } from '../lib/lang';
 import { t as dictionary } from '../i18n/ui';
 
@@ -14,7 +18,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = dictionary(lang);
 const pick = (text: { pt: string; en: string }) => (lang === 'en' ? text.en : text.pt);
-const all = (await getCollection('skills')).map((e) => e.data);
+const order: string[] = parse(skillsYaml).map((e: { id: string }) => e.id);
+const all = (await getCollection('skills')).map((e) => e.data).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 const groups = all.filter((s) => s.type === 'group');
 const certifications = all.filter((s) => s.type === 'certification');
 const education = all.filter((s) => s.type === 'education');

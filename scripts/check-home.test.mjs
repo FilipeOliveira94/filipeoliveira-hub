@@ -64,6 +64,8 @@ test('the skills section, its headings and each certification with its year are 
   for (const heading of ['Certifications', 'Education', 'Languages']) assert.match(en, new RegExp(`heading "${heading}"`));
   const wrongYear = page().replace('Professional Cloud Architect · Google Cloud · 2024', 'Professional Cloud Architect · Google Cloud · 2023');
   assert.match(checkHome(wrongYear, { ...opts, lang: 'pt-BR' }).join(), /Professional Cloud Architect \(2024\)/);
+  const reversed = { ...opts, certifications: [...CERTS].reverse() };
+  assert.match(checkHome(page(), { ...reversed, lang: 'pt-BR' }).join(), /AWS Certified Cloud Practitioner out of the CV order/);
 });
 
 test('a certification expiry fails (D-012)', () => {

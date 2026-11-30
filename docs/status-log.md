@@ -4,6 +4,18 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-11-30 — Skills, certifications, education and languages (I-16)
+
+Branch `feat/i-16-skills`. Hi risk, Md size (expected and seen). Plan approved by Filipe: the CV's technologies in groups, without Django, PHP/Laravel and R; he added Delta Lake, every tool the CV names in its summary, experience and projects, and 24 tools from a list (Bash, Java, JavaScript, TypeScript, Git, Spark Structured Streaming, Flink, Pandas, Polars, DuckDB, Great Expectations, Debezium, PostgreSQL, Redshift, Parquet, Redis, GitHub Actions, Pub/Sub, Cloud Run, Helm, IAM, Microsoft Fabric, Grafana, Streamlit); Google Data Studio shows as Looker Studio; Data Scientist Training ended in 2021; language levels capitalized.
+
+- `src/content/skills.yaml`: six skill groups, the four CV certifications with only the year obtained (D-012), three education entries and two languages, PT and EN. Each group's `source` names the items that come from Filipe's answer.
+- `src/lib/skills.test.mjs` pins the file to its sources: every skill is in the CV or Filipe's answers, the removed ones stay off, no Hadoop/Spark or Django course and no Fabric certification, and the certifications, education and languages match the CV.
+- `SkillsSummary.astro`: items as tags; certifications, education and languages in three columns from 48rem. It keeps the file's order (`getCollection` sorts by id).
+- `scripts/check-home.mjs` now requires the skills section, its three headings and each certification with its year in the file's order, and fails on an expiry, a link to a document (`.pdf`, `.doc(x)`, `.odt`, `.rtf`) or such a file in `dist/` (no CV file, AGENTS.md §6).
+- Checks: `make check` (0 errors) and `make verify` pass (192 tests, image, links in both base path modes, pairs, home, SEO, axe on 6 pages in light and dark, Lighthouse assertions). Browser check (PT and EN, 1440 and 390 px, light and dark): 9 statements passed, evidence in `~/evidence/filipeoliveira-hub/I-16/`.
+
+---
+
 ### 2026-11-29 — Projects page (I-15)
 
 Branch `feat/i-15-projects`. Med risk, Md size (expected and seen). Plan approved by Filipe, who added `agent-config` and any other missing public repo, report links for every repo with a GitHub Pages report, the private label for A Conta, improved dashboard screenshots and the `/en/projects/` route.
