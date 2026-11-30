@@ -25,10 +25,22 @@ const CV_TECHNOLOGIES = [
   'Terraform', 'Kubernetes', 'Docker', 'Linux', 'VMs', 'Serverless', 'RDS', 'EC2', 'EBS', 'EKS', 'APIs', 'R',
   'Django', 'PHP/Laravel', 'Power BI', 'Metabase', 'Google Data Studio',
 ];
-// Filipe's answers in the I-16 thread (2026-11-29).
-const FILIPE_ADDED = ['Delta Lake'];
-const FILIPE_REMOVED = ['Django', 'PHP/Laravel', 'R'];
-const ALLOWED = new Set([...CV_CORE_SKILLS, ...CV_TECHNOLOGIES, ...FILIPE_ADDED]);
+// Named in the CV's summary, experience or consulting projects, outside its two
+// lists; Filipe asked for all of them (I-16 thread, 2026-11-30).
+const CV_TEXT = [
+  'Lakehouse / Medallion Architecture', 'Data Contracts', 'Reverse ETL', 'RPA', 'MLOps', 'Dataform', 'Step Functions',
+  'Kafka Connect', 'AWS DMS', 'Databricks SQL', 'S3', 'GCS', 'Azure Blob Storage', 'MinIO', 'MySQL', 'MongoDB',
+  'SQL Server', 'Lambda', 'Glue', 'SQS', 'Cloud Functions', 'GKE',
+];
+// Filipe's answers in the I-16 thread (2026-11-29 and 30). Looker Studio is the
+// CV's Google Data Studio under its current name.
+const FILIPE_ADDED = [
+  'Delta Lake', 'Looker Studio', 'Bash', 'Java', 'JavaScript', 'TypeScript', 'Git', 'Spark Structured Streaming',
+  'Flink', 'Pandas', 'Polars', 'DuckDB', 'Great Expectations', 'Debezium', 'PostgreSQL', 'Redshift', 'Parquet',
+  'Redis', 'GitHub Actions', 'Pub/Sub', 'Cloud Run', 'Helm', 'IAM', 'Microsoft Fabric', 'Grafana', 'Streamlit',
+];
+const FILIPE_REMOVED = ['Django', 'PHP/Laravel', 'R', 'Google Data Studio'];
+const ALLOWED = new Set([...CV_CORE_SKILLS, ...CV_TECHNOLOGIES, ...CV_TEXT, ...FILIPE_ADDED]);
 
 test('every entry passes the schema, cites a source and ids are unique', () => {
   for (const e of entries) {
@@ -44,7 +56,7 @@ test('every skill comes from the CV or Filipe, once, and the removed ones stay o
   for (const item of items) assert.ok(ALLOWED.has(item), `"${item}" is not in the CV or Filipe's answers`);
   for (const item of FILIPE_REMOVED) assert.ok(!items.includes(item), `"${item}" was removed by Filipe`);
   assert.equal(new Set(items).size, items.length, 'a skill is listed twice');
-  for (const item of FILIPE_ADDED) assert.ok(items.includes(item), `"${item}" is missing`);
+  for (const item of [...CV_TEXT, ...FILIPE_ADDED]) assert.ok(items.includes(item), `"${item}" is missing`);
 });
 
 test('the skill groups, in PT and EN', () => {
@@ -59,8 +71,13 @@ test('the skill groups, in PT and EN', () => {
       ['BI e visualização', 'BI and visualization'],
     ],
   );
-  const storage = ofType('group').find((g) => g.name.en === 'Storage and query');
-  assert.match(storage.source, /Filipe/, 'Delta Lake cites Filipe\'s answer');
+  // A group holding an item from Filipe's answers cites them, naming the item.
+  for (const g of ofType('group')) {
+    for (const item of g.items.filter((i) => FILIPE_ADDED.includes(i))) {
+      assert.match(g.source, /Filipe's answer/, `${g.id} cites Filipe's answer`);
+      assert.ok(g.source.includes(item), `${g.id} source names ${item}`);
+    }
+  }
 });
 
 test('the four CV certifications, with only the year obtained (D-012)', () => {
@@ -76,8 +93,8 @@ test('the four CV certifications, with only the year obtained (D-012)', () => {
 });
 
 test('no course from the certifications list and no Fabric certification (D-012)', () => {
-  const all = JSON.stringify(entries);
-  for (const banned of ['Hadoop', 'Django Formation', 'Django Training', 'Alura', 'Fabric']) {
+  const all = JSON.stringify(entries.filter((e) => e.type !== 'group'));
+  for (const banned of ['Hadoop', 'Django', 'Alura', 'Fabric']) {
     assert.ok(!all.includes(banned), `"${banned}" must stay off the site`);
   }
 });
@@ -87,6 +104,7 @@ test('education from the CV, in PT and EN', () => {
     ofType('education').map((e) => [e.course.pt, e.course.en, e.institution, e.start, e.end]),
     [
       ['Formação em Dados', 'Data Specialization', 'Escola DNC', 2021, 2022],
+      ['Data Scientist Training', 'Data Scientist Training', 'Data Science Academy', 2021, 2021],
       ['Engenharia de Produção Mecânica', 'B.Sc. in Mechanical Production Engineering', 'UNESP', 2015, 2021],
     ],
   );

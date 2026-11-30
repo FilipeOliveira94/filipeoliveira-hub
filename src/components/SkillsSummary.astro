@@ -65,7 +65,7 @@ const languages = all.filter((s) => s.type === 'language');
                 <li>
                   <span class="name">{pick(e.course)}</span>
                   <span class="muted">
-                    {e.institution} · {e.start}–{e.end ?? t.present}
+                    {e.institution} · {e.start === e.end ? e.start : `${e.start}–${e.end ?? t.present}`}
                   </span>
                 </li>
               ))}
