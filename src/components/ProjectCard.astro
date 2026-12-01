@@ -85,12 +85,17 @@ const meta = [p.start && p.end !== undefined ? projectPeriod(p.start, p.end, lan
     border-radius: var(--radius-lg);
     background: var(--color-bg);
   }
+  /* The image is taken out of the flow so its own ratio never stretches the
+     16:9 box: every card's image area has the same height. */
   .media {
+    position: relative;
     aspect-ratio: 16 / 9;
     background: var(--color-surface);
     border-bottom: var(--border-width) solid var(--color-border);
   }
   .media :global(img:not(.mark)) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;

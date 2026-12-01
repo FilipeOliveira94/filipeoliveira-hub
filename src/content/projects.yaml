@@ -166,6 +166,7 @@
       and standardized 20+ data sources into curated layers for self-service. Built GCP infrastructure
       with Terraform, deploying workloads on VMs, serverless functions, Kubernetes, and Apache Airflow.
   descriptionSource: cv
+  image: ../assets/projects/b2b-marketing-platform.webp
 
 - id: fiber-optic-isp
   title: { pt: 'Migração para Databricks — provedor de fibra óptica', en: 'Databricks migration — fiber-optic ISP' }
@@ -185,6 +186,7 @@
       databases) in batch and SQS streaming (5M events/day), PySpark for bronze, dbt for silver/gold,
       right-sized job clusters, Unity Catalog and Databricks SQL serving 200+ tables to 3 teams.
   descriptionSource: cv
+  image: ../assets/projects/fiber-optic-isp.webp
 
 - id: procurement-price-intelligence
   title: { pt: 'Padronização de bots de preços', en: 'Pricing bot standardization' }
@@ -204,6 +206,7 @@
       Airflow on a VM; cut time to ship a new bot from 3 business days to 6h. Data in S3 with reverse
       ETL to several teams.
   descriptionSource: cv
+  image: ../assets/projects/procurement-price-intelligence.webp
 
 - id: email-marketing-platform
   title: { pt: 'Lakehouse de perfilamento de clientes — e-mail marketing', en: 'Customer-profiling lakehouse — email marketing' }
@@ -224,6 +227,7 @@
       streaming (1M events/day), PySpark on EMR in medallion layers handling severe skew (~70% of
       data), and Athena with 100M records in the main table.
   descriptionSource: cv
+  image: ../assets/projects/email-marketing-platform.webp
 
 - id: construction-company
   title: { pt: 'Lakehouse de métricas operacionais — construtora', en: 'Operational-metrics lakehouse — construction' }
@@ -241,6 +245,7 @@
       Operational-metrics lakehouse on AWS: 7 sources via Airbyte and EMR, PySpark medallion layers
       orchestrated by Step Functions, and 100+ Athena tables serving several teams.
   descriptionSource: cv
+  image: ../assets/projects/construction-company.webp
 
 - id: tv-broadcaster
   title: { pt: 'Lakehouse on-premises open source — emissora de TV', en: 'Open-source on-prem lakehouse — TV broadcaster' }
@@ -488,11 +493,9 @@
     - { kind: live, url: 'https://docs.google.com/spreadsheets/d/1i7tr9xkHzeHTB4Yt2vyvZOYCSvo1KN_Q8MS-jyIOQS4/edit?usp=sharing' }
   image: ../assets/projects/refund-analysis.webp
 
-# The two dashboards answer HTTP 200 but every chart fails with a data source
-# credentials error (checked 2026-11-29), so their links stay out until the
-# source is reconnected (I-15):
-#   course-sales-dashboard: https://datastudio.google.com/reporting/51fe97ee-a3c2-478b-afbb-b99cae64fc12
-#   it-management-dashboard: https://datastudio.google.com/reporting/cb8594cb-3bd5-4f8e-bb0c-986dd90e64a3
+# The two dashboards keep the old gallery links (Filipe, 2026-11-30). On
+# 2026-11-29 every chart failed with a data source credentials error; the data
+# source must be reconnected in Data Studio.
 # Their images are redrawn from the old gallery screenshots by an image model
 # (Filipe, ChatGPT, 2026-11-29); the data shown is fictitious, as in the original.
 - id: course-sales-dashboard
@@ -511,6 +514,8 @@
       providing real-time insights on the complete sales funnel, allowing cross-filtered views on
       product type, vendor data, marketing channel and funnel phase stage.
   descriptionSource: old-gallery
+  links:
+    - { kind: live, url: 'https://datastudio.google.com/reporting/51fe97ee-a3c2-478b-afbb-b99cae64fc12' }
   image: ../assets/projects/course-sales-dashboard.webp
 
 - id: it-management-dashboard
@@ -531,4 +536,6 @@
       identification of bottlenecks on each work week, along with comparisons to show the team's
       evolution.
   descriptionSource: old-gallery
+  links:
+    - { kind: live, url: 'https://datastudio.google.com/reporting/cb8594cb-3bd5-4f8e-bb0c-986dd90e64a3' }
   image: ../assets/projects/it-management-dashboard.webp
