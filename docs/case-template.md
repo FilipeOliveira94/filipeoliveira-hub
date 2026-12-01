@@ -43,6 +43,12 @@ links:
 draft: true # until Filipe approves the case
 ```
 
+## Sources and checks
+
+- Each case keeps a sources file, `docs/case-sources/<slug>.md`: the pinned commit of the project's repository, Filipe's answers, a table of claims with their files, a `## Numbers` table with every number the text shows, and the gaps. `src/lib/case-sources.test.mjs` holds the checks of the open-data-platform case (I-14); a new case adds its own.
+- `npm run cases` (`scripts/check-cases.mjs`, in CI) checks every published case page: the sections of its variant, at least two diagrams for a full case and one for a short one, each with its light and dark version and a summary, no repeated element id, and a link from the cases index (`/cases/`, `/en/cases/`).
+- A diagram whose labels are text has a PT and an EN version, named `<name>-pt` and `<name>-en`.
+
 ## Sample
 
 `src/content/cases/{pt,en}/sample.mdx` is a draft that fills every section with placeholder text. `make case-sample` builds it and checks that both pages render the eight sections in order, their links, the PT/EN pair and axe in light and dark.

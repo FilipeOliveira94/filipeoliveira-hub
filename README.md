@@ -58,6 +58,9 @@ make test      # unit tests (Node's built-in test runner)
 make links     # link and asset check on dist/ for BASE_PATH
 make photos    # no image outside the D-027 places, tracked or added since origin/main
 make pairs     # every page in dist/ and every content item has its PT/EN pair
+make cases     # every published case study: sections, diagrams, unique ids, index link
+make odp-sources # the files the open-data-platform case cites exist at its pinned commit (ODP_DIR)
+make diagrams  # regenerates the open-data-platform case diagrams
 make axe       # axe on every page of dist/, in light and dark (needs Chrome)
 make lighthouse # Lighthouse CI on dist/ built with BASE_PATH=/ (needs Chrome)
 make verify    # everything CI runs, in both base path modes

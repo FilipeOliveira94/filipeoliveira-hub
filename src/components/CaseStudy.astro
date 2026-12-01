@@ -168,6 +168,10 @@ const linkLabel = { repo: t.linkRepo, report: t.linkReport, live: t.linkLive };
     width: min(72rem, 100vw - 3rem);
     margin-inline: calc((100% - min(72rem, 100vw - 3rem)) / 2);
   }
+  /* A long path in inline code wraps instead of widening the page. */
+  .body :global(code) {
+    overflow-wrap: anywhere;
+  }
   .body :global(h2),
   .links h2 {
     margin-top: var(--space-7);
