@@ -124,6 +124,10 @@ jobs:
       # also stops the deploy of main.
       - name: Check PT/EN pairs
         run: npm run pairs
+      # Sections, diagrams (both themes and a summary), unique ids and the
+      # index link of every published case study (I-13, I-14).
+      - name: Check the case studies
+        run: npm run cases
       # Location, contacts and years on the home pages, no phone number and no
       # job-seeking sentence; with the deploy key, the four grid photos (I-11).
       - name: Check the home pages
