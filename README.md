@@ -2,7 +2,7 @@
 
 Site of Filipe Oliveira, Data & Software Engineer. It brings together case studies with architecture diagrams, current and earlier projects and an experience summary, in Portuguese and English.
 
-> The site is a placeholder page until the MVP release. It is published from `main` to GitHub Pages by `.github/workflows/deploy.yml`.
+> The site is live and `noindex` until the MVP release (HUB-31). It is published from `main` to GitHub Pages by `.github/workflows/deploy.yml`.
 
 ---
 
@@ -10,9 +10,8 @@ Site of Filipe Oliveira, Data & Software Engineer. It brings together case studi
 
 | Field | Now |
 | --- | --- |
-| Current phase | Phase 0 — Foundation is verified: the site is live at `https://filipeoliveira-hub.com.br` and CI is green. Phase 1 — Identity and home is next |
-| Next issue | I-05 — Brand tokens and component sample |
-| Ledger | [`PROJECT_STATUS.md`](PROJECT_STATUS.md) · scope in [`ROADMAP.md`](ROADMAP.md) |
+| Milestones | `v0.3.0 Portfolio ready to share` (current), `v0.4.0 Found and measured` |
+| State | [`PROJECT_STATUS.md`](PROJECT_STATUS.md) · attributes in [`ROADMAP.md`](ROADMAP.md) · scope in the GitHub issues |
 
 ---
 
@@ -34,11 +33,13 @@ The reason for each choice is in [`DECISIONS.md`](DECISIONS.md).
 
 ## Documents
 
-- [`ROADMAP.md`](ROADMAP.md): phases, issues I-01 to I-32, dependencies and acceptance criteria.
+- [`ROADMAP.md`](ROADMAP.md): epics, milestones and the attributes of each issue; scope and acceptance live in the GitHub issues.
+- [`docs/epics/`](docs/epics/): one doc per epic, with its decisions, limitations and risks.
 - [`DECISIONS.md`](DECISIONS.md): settled decisions and what is in and out of the MVP.
-- [`PROJECT_STATUS.md`](PROJECT_STATUS.md): state of the current phase and next work.
+- [`PROJECT_STATUS.md`](PROJECT_STATUS.md): current state and next work.
+- [`CHANGELOG.md`](CHANGELOG.md): release notes by milestone.
 - [`AGENTS.md`](AGENTS.md): rules for contributors, people or agents.
-- [`docs/status-log.md`](docs/status-log.md): history.
+- [`docs/history/`](docs/history/): the phase-era roadmap, status file and status log, frozen on 2026-12-02, and the epics migration proposal.
 - [`docs/agent-workflow.md`](docs/agent-workflow.md): prompts to plan, implement and close an issue.
 
 ---
@@ -78,7 +79,7 @@ The private assets (D-021) are fetched into `.assets/` only by CI, with the `ASS
 
 ## Contributing
 
-Each issue is done on its own branch, with a PR. Claude in T3 opens the PR, and only Filipe merges into `main`. The full rules are in [`AGENTS.md`](AGENTS.md).
+Each issue is done on its own branch, with a PR whose body has `Closes #<issue>` and `Part of #<epic>`. Claude in T3 opens the PR, and only Filipe merges into `main`. The full rules are in [`AGENTS.md`](AGENTS.md).
 
 ## License
 

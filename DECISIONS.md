@@ -5,7 +5,7 @@ Short index of the settled decisions for filipeoliveira-hub. The sources are the
 | Record | Reference |
 | --- | --- |
 | This file | Index of the decisions and the state of each one |
-| Related | `ROADMAP.md`, `PROJECT_STATUS.md`, `AGENTS.md`, `docs/status-log.md` |
+| Related | `ROADMAP.md`, `PROJECT_STATUS.md`, `AGENTS.md`, `docs/epics/`, `docs/history/status-log.md` (frozen) |
 
 **How to use it:** the Decision column says what was chosen. The Implemented column says what already exists and was verified in the repository; it changes only with evidence from a verified issue, recorded in `docs/status-log.md`.
 

@@ -1,0 +1,35 @@
+# Professional case studies
+
+Epic issue: [HUB-45](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/45) · Slug: `professional-cases`
+Its issues are the epic issue's sub-issues on GitHub; this doc does not list them.
+
+## Definition
+
+Cases and sheets of employer and client work, written only from Filipe's answers and without confidential detail.
+
+## Decisions
+
+- 2026-11-25: the MVP has two or three short professional cases (context, role, one architecture diagram redrawn without confidential detail, results); the deeper version comes later (D-028, PR #7).
+- 2026-11-25: Filipe approves each case before it is published; until then its diagram drafts stay in the private assets repository (D-027).
+
+## Reports
+
+None yet.
+
+## User feedback
+
+None yet.
+
+## Contributing factors
+
+- What each employer or client allows.
+- The CV and LinkedIn: each number says how it was measured and comes from the CV or from Filipe's answer recorded in the issue.
+
+## Limitations
+
+- A case with no approved text is not published; the release goes with the ones that are.
+
+## Risks
+
+- Confidential detail in a case, a sheet or an issue comment (`hi:client-confidentiality`): the repository and its issues are public.
+- A number without its measurement (`hi:content-claims`).
