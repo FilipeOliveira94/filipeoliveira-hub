@@ -264,6 +264,7 @@
       Fully open-source on-prem lakehouse: NiFi (4 sources), MinIO + Iceberg, Spark and dbt medallion
       layers, Trino and Metabase, orchestrated by Airflow.
   descriptionSource: cv
+  image: ../assets/projects/tv-broadcaster.webp
 
 - id: media-agency
   title: { pt: 'Lakehouse gerencial — agência de mídia', en: 'Management lakehouse — media agency' }
@@ -281,6 +282,7 @@
       AWS lakehouse with 4 sources via Lambda, PySpark on EMR with SCD Type 2 for revenue analysis, and
       Athena + Power BI serving 2 teams.
   descriptionSource: cv
+  image: ../assets/projects/media-agency.webp
 
 - id: financial-notary-services
   title: { pt: 'Pipelines de processos cartorais — serviços financeiros', en: 'Notary-workflow pipelines — financial services' }
@@ -298,6 +300,7 @@
       Azure pipelines (Data Factory, Blob Storage, Synapse with PySpark) for new notary workflows,
       serving Power BI.
   descriptionSource: cv
+  image: ../assets/projects/financial-notary-services.webp
 
 - id: brand-analytics
   title: { pt: 'Coleta automatizada — análise de marca', en: 'Automated collection — brand analytics' }
@@ -315,6 +318,7 @@
       Collection from 5 sources via Cloud Functions into GCS and BigQuery, with Google Sheets + Apps
       Script serving the analytics team.
   descriptionSource: cv
+  image: ../assets/projects/brand-analytics.webp
 
 - id: freight-carrier
   title: { pt: 'Arquitetura com data contracts — transportadora', en: 'Data-contracts architecture — freight carrier' }
@@ -328,6 +332,7 @@
     pt: Arquitetura inicial de lakehouse on-premises com data contracts, Airflow, Airbyte, Spark e dbt.
     en: Initial on-prem lakehouse architecture with data contracts, Airflow, Airbyte, Spark and dbt.
   descriptionSource: cv
+  image: ../assets/projects/freight-carrier.webp
 
 # --- Earlier ("Anteriores") ---
 
