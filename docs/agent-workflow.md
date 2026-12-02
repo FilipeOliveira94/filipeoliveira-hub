@@ -11,10 +11,10 @@ The flow is **branch + PR per issue**. Claude in T3 commits, pushes only the iss
 ```text
 Follow AGENTS.md.
 
-I want to work on issue: <I-NN> — <title>.
-Rating: <Sm|Md|Lg> / <Lo|Med|Hi> (the expected half of the roadmap's Risk and Size columns; estimate it in the plan if missing).
+I want to work on issue: <HUB-NN> — <title> (#<NN>, epic #<E>).
+Rating: <Sm|Md|Lg> / <Lo|Med|Hi> (the issue's `size:` and `risk:` labels).
 
-First read the code, the docs, the issue in ROADMAP.md, the acceptance criterion and PROJECT_STATUS.md. Do not edit files yet.
+First read the code, the docs, the GitHub issue (its Scope and Acceptance), its epic's doc in docs/epics/ and PROJECT_STATUS.md. Do not edit files yet.
 
 Return:
 1. Current state and relevant files.
@@ -28,9 +28,9 @@ Return:
 9. For a content issue: the source of each piece of information (CV, old portfolio or Filipe's answer) and the questions that need an answer before writing.
 10. The Size and Risk, and whether planning raises either.
 11. The `issue-cycle` step 1 checklist items that apply (delivered vs verified, untrusted inputs, failure paths, secrets, access and exposure, expected lines).
-12. Whether this is the phase's first or last open issue, and so whether the PR edits `ROADMAP.md` (AGENTS.md §4.1).
+12. Whether this is the milestone's first or last open issue, and so whether the PR edits `ROADMAP.md` (AGENTS.md §4.1).
 
-Keep the scope to this issue. Do not implement future phases and do not change the stack silently. If the issue turns out bigger or riskier, raise the rating and say why. Above Sm + Lo: present the plan and wait for my approval before editing. Sm + Lo: go straight on to implement and close.
+Keep the scope to this issue. Do not implement other issues and do not change the stack silently. If the issue turns out bigger or riskier, raise the rating and say why. Above Sm + Lo: present the plan and wait for my approval before editing. Sm + Lo: go straight on to implement and close.
 ```
 
 ## 2. Implement (straight away for Sm + Lo; after the plan is approved otherwise)
@@ -42,7 +42,7 @@ Implement only the plan we just agreed on.
 - Work in this thread's own git worktree, on the issue branch from an up-to-date main. Do not work on main or in the main checkout.
 - Keep the diff focused. Explain any deviation before making it.
 - Add or update the tests for the changed behavior.
-- Do not implement tasks from future phases.
+- Do not implement other issues.
 - Do not add dependencies outside the approved plan.
 - Do not invent content: anything without a source is recorded as a gap in the issue.
 - Run the issue's checks and report the actual output.
@@ -62,7 +62,8 @@ Review the current diff against the agreed plan and the acceptance criterion. Do
 - Check that there is no content without a source, no CV PDF and no phone number.
 - Run the checks and report the actual output.
 - Point out acceptance criteria that are not met or not verified.
-- Apply the "Issue closing checklist" (AGENTS.md §10). Touch `ROADMAP.md` only if this is the phase's first or last open issue; otherwise the seen rating goes to `change-ledger finish`.
+- Apply the "Issue closing checklist" (AGENTS.md §10). Touch `ROADMAP.md` only if this is the milestone's first or last open issue; otherwise the seen rating goes to `change-ledger finish`.
+- The PR body has `Closes #<issue>` and `Part of #<epic>`.
 - Commit with Conventional Commits, on the issue branch.
 - Push only the issue branch, open the PR and read the CI. Never push to main (AGENTS.md §5).
 
