@@ -4,6 +4,12 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-12-02 — Shared PR-text check
+
+Branch `ci/pr-text`, a prerequisite of the epics migration. `.github/workflows/pr-text.yml` is agent-config's `claude/templates/pr-text.yml`, copied unchanged. Until `AGENTS.md` says `Framework: epics` it checks only that a legacy roadmap ID shaped like `P1-03` in a PR title comes with a `Closes` or `Refs` line; this repo's `I-NN` IDs do not have that shape, so today every PR passes. After the migration it requires `HUB-N` with `Closes #N` (or a `No issue link:` line) and `Part of #<epic>`. Checked locally by running the step's script with sample titles: both pass with exit 0. No script in `scripts/`, `.github/` or the Makefile reads roadmap IDs, labels or milestones.
+
+---
+
 ### 2026-12-01 — open-data-platform case study (I-14)
 
 Branch `feat/i-14-odp-case`. Hi risk, Lg size (expected and seen). Plan approved by Filipe with his answers on framing, role, constraints, headline numbers, what he would do differently, diagrams, planned work and publishing, recorded in `docs/case-sources/open-data-platform.md`.
