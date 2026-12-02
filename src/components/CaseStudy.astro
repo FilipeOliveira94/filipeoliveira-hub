@@ -162,11 +162,12 @@ const linkLabel = { repo: t.linkRepo, report: t.linkReport, live: t.linkLive };
     overflow-wrap: anywhere;
   }
   /* A diagram is wider than the text column: it takes up to 72rem, centered
-     on the column, and scrolls inside its frame only below 70% of its width
+     on the column, keeps the page gutter on a phone so its edges line up with
+     the text, and scrolls inside its frame only below 70% of its width
      (Diagram.astro). */
   .body :global(figure.diagram) {
-    width: min(72rem, 100vw - 3rem);
-    margin-inline: calc((100% - min(72rem, 100vw - 3rem)) / 2);
+    width: min(72rem, 100vw - 2 * var(--space-4));
+    margin-inline: calc((100% - min(72rem, 100vw - 2 * var(--space-4))) / 2);
   }
   /* A long path in inline code wraps instead of widening the page. */
   .body :global(code) {
