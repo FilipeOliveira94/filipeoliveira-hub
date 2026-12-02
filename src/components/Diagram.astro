@@ -87,9 +87,21 @@ const minWidth = `${Math.round(diagram.light.width * 0.7)}px`;
   :root[data-theme='dark'] .theme--dark {
     display: block;
   }
+  /* The summary reads as the diagram's caption: small, muted, under a hairline,
+     and as wide as the image. A wide figure sets it in two columns, so its
+     lines stay short and both edges line up with the image. */
   .summary {
     margin-top: var(--space-3);
-    max-width: 65ch;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+    columns: 2 22rem;
+    column-gap: var(--space-6);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+  .summary p {
+    margin: 0;
   }
   .summary p + p {
     margin-top: var(--space-2);

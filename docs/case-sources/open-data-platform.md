@@ -86,6 +86,6 @@ ODP_DIR=~/open-data-platform node scripts/check-odp-sources.mjs
 
 | Gap | State |
 | --- | --- |
-| Hours spent | Not in the repository, and git commit times do not measure hours. The case states the dates instead. Filipe says the project moved faster than expected: by the dates, Phase 3 was verified 44 days after the first commit, against the 6 weeks the first plan gave Phases 0 to 3, and the report site, which that plan placed after Phases 7 and 8, was verified the next day; a review of the verified issues and its fixes came in between. The case gives these dates and does not say "faster" |
+| Hours spent | Not in the repository, and git commit times do not measure hours. The case states the dates instead. Filipe says the project moved faster than expected: by the dates, Phase 3 was verified 44 days after the first commit, against the 6 weeks the first plan gave Phases 0 to 3, and the report site, which that plan placed after Phases 7 and 8, was verified the next day; a review of the verified issues and its fixes came in between. The case gives these dates and does not say "faster"; Filipe kept this wording on 2026-12-02 |
 | Results with large data | The live runs used small sources (the run notes at most five OLTP rows on any day). The case says the numbers are "so far" and names the planned Phase 11 volumes; no throughput figure is claimed |
 | Phase 4 to 11 results | Planned. The case links only to their ADRs and the roadmap, and says they are planned |
