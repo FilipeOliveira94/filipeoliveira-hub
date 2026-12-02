@@ -4,6 +4,20 @@ Chronological history of the project, newest entry first. The operational ledger
 
 ---
 
+### 2026-12-01 — open-data-platform case study (I-14)
+
+Branch `feat/i-14-odp-case`. Hi risk, Lg size (expected and seen). Plan approved by Filipe with his answers on framing, role, constraints, headline numbers, what he would do differently, diagrams, planned work and publishing, recorded in `docs/case-sources/open-data-platform.md`.
+
+- `src/content/cases/{pt,en}/open-data-platform.mdx`: the full case, published, in PT and EN. Every repository link points to open-data-platform commit `3d6a482f1830175eb2da6ae5ade14c74c3ef0545` (2026-12-01). The metrics are the three Filipe chose: 7 Gold domains, 0 gaps over 8 daily windows, and 76 reader queries per refresh, stated as "so far". Planned parts (CDC, observability, dashboards, BioGuardia, table contracts) link only to their ADRs and the roadmap.
+- `docs/case-sources/open-data-platform.md`: the source of each claim and number, Filipe's answers and the gaps. The hours spent are not in the repository; the case gives the dates instead.
+- Four diagrams from `scripts/diagrams/odp-case.mjs` (`make diagrams`), drawn with the `diagram-design` rules and the `filipe` profile, in a PT and an EN version (16 SVG files): overview (planned parts dashed; the project site's 3D map is linked), lakehouse, orchestration, quality gate. `verify_geometry.py` and `self_check.py --offline` pass on all 16.
+- Tests: `src/lib/case-sources.test.mjs` fails on a link off the pinned commit, a PT/EN difference in metrics, links, stack or cited files, fewer than four diagrams, or a number in the text that the sources file does not list. `scripts/check-cases.mjs` (`npm run cases`, a new CI step) checks every published case page in `dist/`: the sections of its variant, at least two diagrams (four for this case), each with both themes and a summary, no repeated element id, and a link from the cases index. `scripts/check-odp-sources.mjs` (`make odp-sources`) checks with a local clone that the 33 cited files exist at the pinned commit.
+- `/cases/` and `/en/cases/` list the published cases; the header gains "Estudos de caso" / "Case studies"; the home highlight and the projects card now link to the case. Metric sources render as links labelled by file path, diagrams take up to 72rem, and inline code wraps.
+
+Checked: `make verify` passes (ESLint, `astro check` 0 errors, 212 unit tests, docs-lint, image check, links in both base path modes, pairs, cases, home, SEO, axe on 10 pages in light and dark, Lighthouse). Lighthouse: the PT case page 100 in all four categories; LHCI did not collect `/en/cases/open-data-platform/` (it collected 9 of the 10 pages). `make odp-sources`: all 33 cited files exist. The project report site serves its 3D scene and status table (fetched 2026-12-01). Browser proof (Chromium 1255, `astro preview`, 34 statements passed, evidence in `~/evidence/filipeoliveira-hub/I-14/`): both case pages show the eight sections and four diagrams in the theme of the page at 1440 px with no scroll, the diagrams scroll inside their frame at 390 px with no page scroll, the indexes and home highlights link to the case, Tab reaches the diagram frames, and no console error or third-party request.
+
+---
+
 ### 2026-11-30 — Home and projects layout fixes on mobile and wide screens
 
 Branch `fix/home-mobile-layout`. Lo risk, Sm size (expected and seen). Four issues Filipe found on the live pages:

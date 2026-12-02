@@ -1,0 +1,77 @@
+---
+// The case studies index (I-14), shared by /cases/ and /en/cases/: every
+// published case of the page's language, newest first, with its summary and
+// stack. Drafts show only where casesIn builds them (I-13).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { casePath, casesIn } from '../lib/cases';
+import { langOf, sitePathOf } from '../lib/lang';
+import { withBase } from '../lib/paths';
+import { t as dictionary } from '../i18n/ui';
+
+const lang = langOf(sitePathOf(Astro.url.pathname, import.meta.env.BASE_URL));
+const t = dictionary(lang);
+const cases = await casesIn(lang);
+---
+
+<BaseLayout title={`${t.cases} — Filipe Oliveira`} description={t.casesIntro}>
+  <h1>{t.cases}</h1>
+  <p class="intro">{t.casesIntro}</p>
+  <ul class="cases">
+    {
+      cases.map((c) => (
+        <li>
+          <h2>
+            <a href={withBase(casePath(lang, c))}>{c.data.title}</a>
+          </h2>
+          <p>{c.data.summary}</p>
+          <ul class="stack" aria-label={t.caseStack}>
+            {c.data.stack.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  .intro {
+    max-width: var(--measure);
+    color: var(--color-text-muted);
+  }
+  .cases {
+    display: grid;
+    gap: var(--space-5);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cases > li {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+  }
+  .cases > li > p {
+    max-width: var(--measure);
+    margin: 0;
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stack li {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-strong);
+    font-size: var(--text-sm);
+  }
+</style>

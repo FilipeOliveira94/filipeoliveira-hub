@@ -58,11 +58,15 @@ export const HOME: Record<Lang, string> = { 'pt-BR': '/', en: '/en/' };
 
 export const PROJECTS: Record<Lang, string> = { 'pt-BR': '/projetos/', en: '/en/projects/' };
 
+/** The case studies index (I-14); each case is /cases/<slug>/ under it (I-13). */
+export const CASES: Record<Lang, string> = { 'pt-BR': '/cases/', en: '/en/cases/' };
+
 /**
- * Header links, only to pages that exist (Filipe, I-06). Cases join with the
- * first published case (I-14; I-13 adds only the case page).
+ * Header links, only to pages that exist (Filipe, I-06). Cases joined with the
+ * first published case (I-14).
  */
-export const NAV: { key: 'home' | 'projects'; path: Record<Lang, string> }[] = [
+export const NAV: { key: 'home' | 'cases' | 'projects'; path: Record<Lang, string> }[] = [
   { key: 'home', path: HOME },
+  { key: 'cases', path: CASES },
   { key: 'projects', path: PROJECTS },
 ];

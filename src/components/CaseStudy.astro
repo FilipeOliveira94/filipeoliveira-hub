@@ -9,6 +9,7 @@ import { checkSections, SECTION_LABELS } from '../lib/case-sections';
 import { type Lang } from '../lib/lang';
 import { withBase } from '../lib/paths';
 import { t as dictionary } from '../i18n/ui';
+import { sourceLabel } from '../lib/case-sources.mjs';
 
 interface Props {
   entry: CollectionEntry<'cases'>;
@@ -58,7 +59,8 @@ const linkLabel = { repo: t.linkRepo, report: t.linkReport, live: t.linkLive };
                   <span class="value">{m.value}</span>
                   <span class="label">{m.label}</span>
                   <span class="source">
-                    {t.caseSource}: {m.source}
+                    {t.caseSource}:{' '}
+                    {/^https?:\/\//.test(m.source) ? <a href={m.source}>{sourceLabel(m.source)}</a> : m.source}
                   </span>
                 </li>
               ))}
@@ -157,6 +159,18 @@ const linkLabel = { repo: t.linkRepo, report: t.linkReport, live: t.linkLive };
   .source {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+  /* A diagram is wider than the text column: it takes up to 72rem, centered
+     on the column, keeps the page gutter on a phone so its edges line up with
+     the text, and scrolls inside its frame only below 70% of its width
+     (Diagram.astro). */
+  .body :global(figure.diagram) {
+    width: min(72rem, 100vw - 2 * var(--space-4));
+    margin-inline: calc((100% - min(72rem, 100vw - 2 * var(--space-4))) / 2);
+  }
+  /* A long path in inline code wraps instead of widening the page. */
+  .body :global(code) {
     overflow-wrap: anywhere;
   }
   .body :global(h2),

@@ -1,0 +1,123 @@
+---
+# Sources of every claim and number: docs/case-sources/open-data-platform.md.
+# Repository links point to the commit pinned there (I-14).
+title: Open Data Platform
+summary: An open-source data platform I built alone with agentic workflows, taking six real-world sources to Gold tables people can use, where every published number has a path back to its source.
+variant: full
+date: 2026-12-01
+role: Sole author, from architecture to pipelines, tests and docs, working with agentic workflows (AI coding agents under my review)
+stack: [Python, PostgreSQL, MinIO, Apache Spark, Apache Iceberg, Trino, dbt, Apache Airflow, Docker Compose, GitHub Actions, Astro]
+metrics:
+  - value: '7'
+    label: Gold domains, each in its own schema
+    source: https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0012-medallion-layers.md
+  - value: '0'
+    label: gaps in the daily gap report, over 8 expected windows, after a paused day
+    source: https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/architecture/phase-3-live-run.md
+  - value: '76'
+    label: reader queries during each refresh, none failed (so far, on small sources)
+    source: https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/architecture/phase-3-live-run.md
+links:
+  - kind: repo
+    url: https://github.com/FilipeOliveira94/open-data-platform
+  - kind: report
+    url: https://filipeoliveira94.github.io/open-data-platform/
+---
+
+import Diagram from '../../../components/Diagram.astro';
+
+## Context and problem
+
+"A number in a report should have a path you can follow, from the source to the person who uses it." That line opens the project's [README](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/README.md), and it is the reason for the project: a fully featured data platform, open source end to end, that can take any kind of data engineering case, from historical files and HTTP APIs to a database window and an event log, and turn complex processing into gold-standard tables built for the people who use them. Value comes first: each layer exists because a later table needs it.
+
+It is also a model case for AI implementation workflows in data engineering. I built it alone, with agentic workflows: an AI coding agent plans, implements and closes each issue under my review, following the project's [`AGENTS.md`](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/AGENTS.md) and its [workflow prompts](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/agent-workflow.md).
+
+## Constraints
+
+- **Local only.** Windows 11, WSL2 and Docker Compose on one machine ([README](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/README.md)). One writer at a time: the `make` targets and the Airflow DAGs must not run against the stack together ([orchestration notes](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/architecture/phase-3-orchestration.md)).
+- **Open source only.** No cloud deployment path, and CI on GitHub Actions needs no cloud credentials. MinIO keeps the S3 API, so the S3 client libraries are how the platform talks to its storage, not an AWS dependency ([ADR-0029](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0029-open-source-only-platform.md)).
+- **Licensed public data.** The Olist datasets come from Kaggle under CC BY-NC-SA 4.0. The platform fetches them from the source and never stores them in git ([ADR-0018](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0018-historical-dataset-redistribution.md)).
+- **Time, alone.** The first plan gave the roadmap 16 weeks and Phases 0 to 3 the first 6 ([project genesis](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/project-genesis.md)). The first commit is from 2026-10-14. Phase 3 was verified on 2026-11-27, 44 days later, and the report site on 2026-11-28, although that plan had placed the site after Phases 7 and 8; a review of the issues already verified, and its fixes, came in between ([status log](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/status-log.md)).
+
+## Architecture
+
+Six sources run today ([source list](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/sources/README.md)): the two Olist file sets, the DummyJSON and IBGE APIs, a windowed extract of a PostgreSQL database, and a generated storefront event log. Each lands in a MinIO raw zone under `raw/{source_id}/{dataset}/dt=…/execution_id=…/`. The same execution overwrites its own object, and a new execution adds another one next to it ([ADR-0020](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0020-raw-storage-layout.md)). YAML contracts define fields, keys and null rules before the load; an invalid record stays in the raw file, and its finding goes to a quarantine sidecar ([data contracts](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/architecture/data-contracts.md)).
+
+From raw, Spark writes Bronze and Silver as Iceberg tables, dbt builds Gold through Trino, and Trino reads every layer ([ADR-0005](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0005-compute-and-transform.md), [ADR-0004](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0004-table-catalog-and-sql-engines.md)). Airflow schedules all of it. The project's [report site](https://filipeoliveira94.github.io/open-data-platform/) opens with an interactive 3D map of the target architecture; the diagram below is its flat view, split into what runs today and what is planned.
+
+<Diagram
+  name="odp-overview-en"
+  title="Platform overview"
+  description="From the sources to the report site: what runs today, and what is planned (dashed)."
+  summary={'Six sources of four kinds (files, HTTP APIs, an event log and a PostgreSQL database) go through ingestion, which checks each record against its YAML contract and keeps the findings in quarantine, and land in the MinIO raw zone. From there the Iceberg lakehouse builds Bronze, Silver and Gold with Spark, dbt and Trino, and the report site publishes figures read from Gold. Airflow schedules the ingestion and the lakehouse refresh.\n\nDashed, because they are planned: new sources (BioGuardia Atlantic and the BCB SGS series), change data capture from PostgreSQL through Debezium and Kafka, dashboards and notebooks in Superset and JupyterLab, and observability with metrics and lineage.'}
+/>
+
+### Lakehouse
+
+Bronze keeps each payload as it landed, with its ingestion metadata. Silver types the columns, expands nested JSON and deduplicates. Gold holds business marts with an explicit grain and keys, one domain per schema ([ADR-0012](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0012-medallion-layers.md), [Gold model](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/architecture/gold-model-design.md)). Spark and Trino share an Iceberg JDBC catalog on PostgreSQL, and a promotion registry records each raw object promoted to Bronze with its ETag, so a refresh reads only new objects ([ADR-0024](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0024-incremental-lakehouse-refresh.md)). Each table replace is one Iceberg commit, so a reader never sees a half-written table ([lakehouse notes](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/architecture/phase-2-lakehouse.md)).
+
+<Diagram
+  name="odp-lakehouse-en"
+  title="Lakehouse layers"
+  description="Raw zone, Bronze, Silver and Gold, with the engine that writes or reads each layer."
+  summary={'Spark merges into Bronze only the raw objects the registry has not seen, then records them there. Silver is rebuilt for each dataset with new Bronze rows. dbt builds the 7 Gold schemas through Trino, and Trino serves the readers, such as the report site. A quality gate sits between Bronze and Silver and between Silver and Gold.\n\nEvery table is registered in one Iceberg catalog kept in PostgreSQL and shared by Spark and Trino.'}
+/>
+
+### Orchestration
+
+Airflow 3.4 runs with LocalExecutor, and the DAGs stay thin: they call the package, and the logic stays in it ([ADR-0006](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0006-orchestration.md)). One PostgreSQL extract runs daily over `[D-1, D)` after a settle lag, and weekly over the previous week again, to pick up late commits ([ADR-0007](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0007-daily-weekly-batch.md)). A successful ingestion emits an Airflow Asset, and the refresh runs once for every event queued while it was busy. Each extract window goes to a coverage ledger, and the gap report checks it against every window due up to now, so a stopped DAG shows its gaps ([ADR-0025](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0025-extract-window-coverage-ledger.md), [orchestration notes](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/architecture/phase-3-orchestration.md)).
+
+<Diagram
+  name="odp-orchestration-en"
+  title="Orchestration with Airflow"
+  description="The ingestion DAGs, the Asset that triggers the lakehouse refresh, and the coverage ledger."
+  summary={'Three groups of DAGs feed the lakehouse: source refreshes (the APIs and the manual loads), the daily extract and the weekly re-extract. Each emits a raw Asset only when it succeeds, and the Asset triggers transform_lakehouse, which runs one refresh at a time: Bronze, its checks, Silver, its checks, quarantine staging and the dbt build. A failed check stops the refresh before the next layer.\n\nThe daily and weekly extracts write each window to the coverage ledger, which feeds the gap report. reconcile_gold checks Gold every week.'}
+/>
+
+### Planned
+
+Still planned, with only their design written: change data capture from PostgreSQL through Debezium, Kafka and Spark Structured Streaming, next to the batch windows and not replacing them ([ADR-0008](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0008-streaming-cdc.md)); metrics and lineage ([ADR-0009](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0009-observability.md), [ADR-0010](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0010-lineage.md)); JupyterLab and Superset over Gold, read-only ([ADR-0017](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0017-dataviz.md)); the BioGuardia Atlantic sources at scale ([ADR-0027](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0027-bioguardia-synthetic-sources.md)); and table contracts with the BCB SGS series ([roadmap](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/ROADMAP.md)).
+
+## Decisions and trade-offs
+
+### Open source on one machine, no cloud path
+
+The first plan had an AWS path as Terraform. I withdrew it: it was unbuilt and unverified, and it kept docs for services the project does not run. Every claim stays measurable on the local stack, and cost becomes the measured footprint of that stack, which is planned. Ruled out: keeping the AWS mapping, or swapping it for another cloud ([ADR-0029](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0029-open-source-only-platform.md)).
+
+### Iceberg, Spark, dbt and Trino, each with one job
+
+Parquet with Iceberg went in only after a proof of concept pinned a compatible set of versions; Delta Lake and Hudi were deferred, and Hive-style Parquet stayed as the fallback ([ADR-0003](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0003-table-format-parquet-iceberg.md)). Spark writes Bronze and Silver and dbt builds Gold: Spark alone is weak on analytics models and their tests, and dbt alone is weak on raw engineering ([ADR-0005](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0005-compute-and-transform.md)). The catalog is Iceberg JDBC on the PostgreSQL already in the stack, so Trino was the only new process; Hive Metastore, Nessie and Polaris were not needed ([ADR-0004](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0004-table-catalog-and-sql-engines.md)).
+
+### Airflow with LocalExecutor and thin DAGs
+
+CeleryExecutor, Redis and Flower would add processes without adding a machine, Flower would duplicate the Airflow UI, and Redis after 7.2 is not OSI-licensed. Compute stays in Spark, Trino and dbt; the DAGs only call them ([ADR-0006](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0006-orchestration.md)).
+
+### Contracts and quarantine instead of silent drops
+
+Schema-on-read alone leaves quality ambiguous, and failing a whole batch for one bad row is fragile. Each contract says what to do with an invalid record: exclude it from Silver or keep it with a flag, and never drop it without a count ([ADR-0013](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0013-data-contracts.md)). Silver counts the values a cast turned into NULL and the rows dropped for a null key ([Silver layer](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/architecture/silver-layer.md)).
+
+<Diagram
+  name="odp-quality-gate-en"
+  title="Quality gate and quarantine"
+  description="How a record is checked against its contract, and where its findings go, from ingestion to Gold."
+  summary={'Each record is checked against its contract at ingestion. The raw object is stored whole, and the findings go to a quarantine sidecar next to it. Bronze copies the finding reasons onto each record; Silver excludes or flags the record as its contract says, records the quality counts, and fails when a snapshot shrinks below the volume guard; stage_quarantine loads the findings into the Gold quality facts.\n\nA failed Bronze or Silver check blocks the next layer, also on a later refresh with no new raw data.'}
+/>
+
+### Incremental refresh with a promotion registry
+
+A refresh reads only new raw objects. One `MERGE` per dataset adds them to Bronze in a single Iceberg commit, and a retry after a crash adds nothing twice; a plain `INSERT` would duplicate rows on retry, and a registry of JSON manifests would grow with history and has no transaction. The trade-off: Silver is still rebuilt in full for each dataset with new rows, because a `MERGE` into Silver was deferred ([ADR-0024](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0024-incremental-lakehouse-refresh.md)).
+
+## Results
+
+Phases 0 to 3 and the report site are verified ([README](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/README.md)). In the live orchestration run that closed Phase 3, on 2026-11-27 ([run notes](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/architecture/phase-3-live-run.md)), the daily DAG was paused over a midnight and caught up with exactly one run, and the daily gap report listed 8 expected windows with 0 gaps and 0 overlaps. Trino read the Silver tables in a loop during the daily and weekly refreshes: 76 queries during each, none failed, none saw an empty table. Gold covers 7 business domains, each in its own schema ([ADR-0012](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0012-medallion-layers.md)).
+
+These numbers come from small sources so far: the run's database changed by a few rows a day. They will grow with the next sources, such as the planned BioGuardia Atlantic export of about 24 million rows a day and its telemetry stream of 1 million events an hour ([roadmap](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/ROADMAP.md)).
+
+"Verified" is a point-in-time claim, so I went back over every issue already marked verified and did not take an ADR as proof ([review](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/reviews/2026-11-21-verified-issues-review.md)). The review reopened a Phase 3 acceptance; its Phase 3 findings were fixed before the phase closed, so the quality gate now holds on a refresh with no new data and the gap report sees trailing gaps. The other findings have their own issues.
+
+## What I would do differently
+
+- **Choose the cloud per client, not one path for all.** I planned an AWS path next to the local stack and withdrew it ([ADR-0029](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0029-open-source-only-platform.md)): building for several platforms was too complex for the value it gave. Moving this platform to a cloud takes almost no code change on VMs and little on Kubernetes; a build on managed tools would need drastic changes and fits a project that starts there. I would split the use cases by each client's cloud needs instead of looking for a silver bullet.
+- **Incremental Silver and Gold from the start.** Silver is rebuilt for each dataset that changes ([ADR-0024](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0024-incremental-lakehouse-refresh.md)), and my own review flagged it as the "re-read all history" pattern. In a ground-up build I would use an incremental, copy-data style build that saves cost and time and still keeps full reconstruction and an audit trail for maintenance: full rebuilds of Silver and Gold rarely fit today's fast-arriving and late-arriving data.
+- **Hard sources early.** The first sources did not show what the platform could do, so I later added sources with the problems data engineers meet in real life: a daily export at scale, a telemetry stream, PII and skewed data ([ADR-0027](https://github.com/FilipeOliveira94/open-data-platform/blob/3d6a482f1830175eb2da6ae5ade14c74c3ef0545/docs/decisions/0027-bioguardia-synthetic-sources.md)). Adapting to those edge cases changes a lot of code. I would make them core sources from the start: first a foundation for building pipelines, then the edge cases, then routines turned into frameworks that are easy to maintain.
+- **Business input before Gold.** I would gather more input on how the data will be used before building the Gold layers, to fit the pipelines to real cases. That is hard alone; with a team it gets easier.
