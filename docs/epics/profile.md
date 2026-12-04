@@ -16,6 +16,7 @@ Filipe's CV-derived profile on the home page: experience, skills, education, cer
 - 2026-12-04: the years line is "N anos em dados · M em engenharia de dados", from `yearsSince('2020-09-01')` and `yearsSince('2022-01-01')` (D-030, supersedes D-009; HUB-54).
 - 2026-12-04: each experience entry opens to its CV description and bullets, word for word (the two internships: Filipe's LinkedIn text), with one CV number before it opens and links to the projects page (HUB-54).
 - 2026-12-04: the case highlight comes before the skills; the skills follow the relevance order Filipe approved, 12 featured and the rest in one closed "More skills" block (HUB-54).
+- 2026-12-02: the CV goes on the site as a PDF in PT and EN, linked from the hero and the footer, from the private assets repository with a SHA-256 pin per file (D-031, HUB-55). D-006 is superseded for the PDF; the HTML résumé page stays out.
 
 ## Reports
 
@@ -27,14 +28,17 @@ None yet.
 
 ## Contributing factors
 
-- The CV, only in Portuguese: the English is a translation that Filipe reviews at the release.
-- The photos live in the private assets repository (D-021).
+- The CV, only in Portuguese: the English is a translation that Filipe reviews at the release. HUB-55 added Filipe's own English CV PDF, which the site links but does not quote.
+- The photos and the CV PDFs live in the private assets repository (D-021, D-031).
 
 ## Limitations
 
 - The Microsoft Fabric certification goes in only once it is issued.
+- The CV PDF is Filipe's document as he gave it, minus the phone line: it lists the certifications' expiry and the Hadoop/Spark and Django courses, which the site pages leave out (D-012).
+- Updating the CV takes two steps: the new files in the assets repository's `cv/`, then a PR here that changes their pins in `src/lib/cv.mjs`. Until that PR merges, the build fails on the new files.
+- A PDF cannot carry `noindex`, so search engines may index the CV before HUB-31 removes `noindex` from the pages (Filipe's choice in HUB-55).
 
 ## Risks
 
-- A photo, a phone number or a CV file published (`hi:personal-data`).
+- A photo, a phone number, or a CV file other than the pinned ones published (`hi:personal-data`).
 - A claim beyond the CV or Filipe's answer (`hi:content-claims`).

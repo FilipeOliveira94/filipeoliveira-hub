@@ -4,9 +4,10 @@ import { mkdtempSync, mkdirSync, readdirSync, writeFileSync, existsSync } from '
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { prepareAssets, preparePhotos } from './prepare-assets.mjs';
+import { prepareAssets, prepareCv, preparePhotos } from './prepare-assets.mjs';
 import { HERO_SOURCE, POSTERS, VIDEOS, heroAvailability } from '../src/lib/hero.mjs';
 import { PHOTOS, PHOTO_SIDE } from '../src/lib/photos.mjs';
+import { CV_SOURCE, cvAvailable, sha256 } from '../src/lib/cv.mjs';
 
 function tempDir() {
   return mkdtempSync(join(tmpdir(), 'prepare-assets-'));
@@ -114,4 +115,53 @@ test('with require, a missing photo fails the build and names it', async () => {
   const out = join(tempDir(), 'photos');
   const assets = await fakePhotos(PHOTOS.slice(0, 3).map((p) => p.source));
   await assert.rejects(preparePhotos({ assetsDir: assets, outDir: out, require: true }), /photos missing.*stage\.jpg/);
+});
+
+// CV (HUB-55, D-031): a fake pin table, so the tests do not depend on the real files.
+function hex(text) {
+  const file = join(tempDir(), 'f');
+  writeFileSync(file, text);
+  return sha256(file);
+}
+const FAKE_CV = { 'pt-BR': { file: 'cv-pt.pdf', sha256: hex('pt') }, en: { file: 'cv-en.pdf', sha256: hex('en') } };
+
+function fakeCv(files) {
+  const assets = tempDir();
+  mkdirSync(join(assets, CV_SOURCE), { recursive: true });
+  for (const [name, text] of Object.entries(files)) writeFileSync(join(assets, CV_SOURCE, name), text);
+  return assets;
+}
+
+test('the approved CV files are copied, both of them', () => {
+  const out = join(tempDir(), 'cv');
+  assert.equal(prepareCv({ assetsDir: fakeCv({ 'cv-pt.pdf': 'pt', 'cv-en.pdf': 'en' }), outDir: out, cv: FAKE_CV }), true);
+  assert.deepEqual(readdirSync(out).sort(), ['cv-en.pdf', 'cv-pt.pdf']);
+  assert.equal(cvAvailable(out, FAKE_CV), true);
+});
+
+test('without the CV, nothing is written and it passes; a stale copy is removed', () => {
+  const out = join(tempDir(), 'cv');
+  prepareCv({ assetsDir: fakeCv({ 'cv-pt.pdf': 'pt', 'cv-en.pdf': 'en' }), outDir: out, cv: FAKE_CV });
+  assert.equal(prepareCv({ assetsDir: join(tempDir(), 'missing'), outDir: out, cv: FAKE_CV }), false);
+  assert.equal(existsSync(out), false);
+  assert.equal(cvAvailable(out, FAKE_CV), false);
+});
+
+test('one CV alone is not used, so neither language links a missing file', () => {
+  const out = join(tempDir(), 'cv');
+  assert.equal(prepareCv({ assetsDir: fakeCv({ 'cv-pt.pdf': 'pt' }), outDir: out, cv: FAKE_CV }), false);
+  assert.equal(existsSync(out), false);
+});
+
+test('a CV that is not the pinned file fails, with or without require', () => {
+  const out = join(tempDir(), 'cv');
+  const assets = fakeCv({ 'cv-pt.pdf': 'pt with a phone', 'cv-en.pdf': 'en' });
+  assert.throws(() => prepareCv({ assetsDir: assets, outDir: out, cv: FAKE_CV }), /cv-pt\.pdf is not the approved file/);
+  assert.throws(() => prepareCv({ assetsDir: assets, outDir: out, cv: FAKE_CV, require: true }), /not the approved file/);
+  assert.equal(existsSync(out), false);
+});
+
+test('with require, a missing CV fails the build and names it', () => {
+  const out = join(tempDir(), 'cv');
+  assert.throws(() => prepareCv({ assetsDir: fakeCv({ 'cv-pt.pdf': 'pt' }), outDir: out, cv: FAKE_CV, require: true }), /CV missing.*cv-en\.pdf/);
 });

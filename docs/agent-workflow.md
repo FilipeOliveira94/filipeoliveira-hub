@@ -59,7 +59,7 @@ Follow AGENTS.md.
 
 Review the current diff against the agreed plan and the acceptance criterion. Do not add features.
 - Look for out-of-scope changes, secrets, generated files, weak tests and undocumented behavior.
-- Check that there is no content without a source, no CV PDF and no phone number.
+- Check that there is no content without a source, no phone number (on the pages or in the CV PDF) and no document other than the pinned CVs (D-031).
 - Run the checks and report the actual output.
 - Point out acceptance criteria that are not met or not verified.
 - Apply the "Issue closing checklist" (AGENTS.md §10). Touch `ROADMAP.md` only if this is the milestone's first or last open issue; otherwise the seen rating goes to `change-ledger finish`.

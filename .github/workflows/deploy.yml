@@ -55,6 +55,10 @@ jobs:
       # With the deploy key, a missing grid photo fails the build (I-11) and
       # the home check requires the four photos in dist/.
       REQUIRE_PHOTOS: ${{ secrets.ASSETS_DEPLOY_KEY != '' }}
+      # With the deploy key, a missing CV PDF fails the build and the home
+      # check requires each page's CV link and file (HUB-55, D-031). A CV that
+      # is not the pinned file fails with or without it.
+      REQUIRE_CV: ${{ secrets.ASSETS_DEPLOY_KEY != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -129,9 +133,10 @@ jobs:
       - name: Check the case studies
         run: npm run cases
       # Location, contacts and years on the home pages, no phone number and no
-      # job-seeking sentence; with the deploy key, the four grid photos (I-11).
+      # job-seeking sentence, no document but the pinned CVs; with the deploy
+      # key, the four grid photos (I-11) and each page's CV (HUB-55).
       - name: Check the home pages
-        run: npm run home -- ${{ env.REQUIRE_PHOTOS == 'true' && '--require-photos' || '' }}
+        run: npm run home -- ${{ env.REQUIRE_PHOTOS == 'true' && '--require-photos' || '' }} ${{ env.REQUIRE_CV == 'true' && '--require-cv' || '' }}
       # Canonical, Open Graph, JSON-LD, sitemap.xml and robots.txt (I-17).
       - name: Check the search metadata
         run: npm run seo

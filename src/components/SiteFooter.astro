@@ -4,6 +4,9 @@
 import IfFi from './IfFi.astro';
 import { type Lang } from '../lib/lang';
 import { CONTACT } from '../lib/site';
+import { join } from 'node:path';
+import { CV_PATH, cvAvailable, cvPath } from '../lib/cv.mjs';
+import { withBase } from '../lib/paths';
 import { t as dictionary } from '../i18n/ui';
 
 interface Props {
@@ -13,6 +16,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = dictionary(lang);
 const year = new Date().getFullYear();
+// HUB-55 (D-031): the CV link only when prepare-assets copied the pinned files.
+const cv = cvAvailable(join(process.cwd(), 'public', CV_PATH)) ? withBase(cvPath(lang)) : null;
 ---
 
 <footer class="site-footer">
@@ -24,6 +29,11 @@ const year = new Date().getFullYear();
         <li><a href={`mailto:${CONTACT.email}`}>{t.email}</a></li>
         <li><a href={CONTACT.linkedin} rel="me">LinkedIn</a></li>
         <li><a href={CONTACT.github} rel="me">GitHub</a></li>
+        {cv && (
+          <li>
+            <a href={cv} type="application/pdf">{t.cv}<span class="visually-hidden"> {t.cvFormat}</span></a>
+          </li>
+        )}
       </ul>
     </nav>
   </div>

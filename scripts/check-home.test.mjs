@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkHome, visibleText } from './check-home.mjs';
 import { PHOTOS } from '../src/lib/photos.mjs';
+import { CV, cvPath } from '../src/lib/cv.mjs';
 
 const CERTS = [{ name: 'AWS Certified Cloud Practitioner', year: 2023 }, { name: 'Professional Cloud Architect', year: 2024 }];
 const SKILLS = {
@@ -86,9 +87,49 @@ test('a certification expiry fails (D-012)', () => {
   assert.match(checkHome(page({ lang: 'en', extra: '<p>valid through 2026</p>' }), { ...opts, lang: 'en' }).join(), /expiry/);
 });
 
-test('a CV file, linked or in dist, fails (AGENTS.md §6)', () => {
+test('a document other than the pinned CV, linked or in dist, fails (D-031)', () => {
   assert.match(checkHome(page({ extra: '<a href="/cv.pdf">CV</a>' }), { ...opts, lang: 'pt-BR' }).join(), /document link/);
   assert.match(checkHome(page({ extra: '<a href="/files/resume.docx?v=1">CV</a>' }), { ...opts, lang: 'pt-BR' }).join(), /document link/);
   const files = new Set([...opts.files, 'downloads/Filipe-CV.PDF']);
   assert.match(checkHome(page(), { ...opts, files, lang: 'pt-BR' }).join(), /document file in dist: downloads\/Filipe-CV\.PDF/);
+});
+
+// The pinned CVs (HUB-55, D-031).
+const PT_CV = cvPath('pt-BR');
+const EN_CV = cvPath('en');
+const cvLink = (file, base = '') => `<a href="${base}/${file}" type="application/pdf">CV</a>`;
+const cvFiles = new Set([...opts.files, PT_CV, EN_CV]);
+const cvHashes = { [PT_CV]: CV['pt-BR'].sha256, [EN_CV]: CV.en.sha256 };
+const cvOpts = { ...opts, files: cvFiles, cvHashes, requireCv: true };
+
+test("each page may link its own language's CV, at the root or under a base path", () => {
+  assert.deepEqual(checkHome(page({ extra: cvLink(PT_CV) }), { ...cvOpts, lang: 'pt-BR' }), []);
+  assert.deepEqual(checkHome(page({ lang: 'en', extra: cvLink(EN_CV) }), { ...cvOpts, lang: 'en' }), []);
+  assert.deepEqual(checkHome(page({ extra: cvLink(PT_CV, '/filipeoliveira-hub') }), { ...cvOpts, lang: 'pt-BR', base: '/filipeoliveira-hub/' }), []);
+  assert.match(checkHome(page({ extra: cvLink(PT_CV, '/filipeoliveira-hub') }), { ...cvOpts, lang: 'pt-BR' }).join(), /document link/);
+});
+
+test("the other language's CV fails", () => {
+  assert.match(checkHome(page({ extra: cvLink(EN_CV) }), { ...opts, files: cvFiles, lang: 'pt-BR' }).join(), /document link/);
+  assert.match(checkHome(page({ lang: 'en', extra: cvLink(PT_CV) }), { ...opts, files: cvFiles, lang: 'en' }).join(), /document link/);
+});
+
+test('a lookalike path under cv/ fails, linked or in dist', () => {
+  assert.match(checkHome(page({ extra: cvLink('cv/old-cv.pdf') }), { ...opts, lang: 'pt-BR' }).join(), /document link: \/cv\/old-cv\.pdf/);
+  assert.match(checkHome(page({ extra: cvLink(`x/${PT_CV}`) }), { ...opts, lang: 'pt-BR' }).join(), /document link/);
+  const files = new Set([...cvFiles, 'cv/old-cv.pdf']);
+  assert.match(checkHome(page(), { ...opts, files, lang: 'pt-BR' }).join(), /document file in dist: cv\/old-cv\.pdf/);
+});
+
+test('with requireCv, the link and the file are required and the file must match its pin', () => {
+  assert.match(checkHome(page(), { ...cvOpts, lang: 'pt-BR' }).join(), /CV link missing/);
+  const missing = new Set([...opts.files, EN_CV]);
+  assert.match(checkHome(page({ extra: cvLink(PT_CV) }), { ...cvOpts, files: missing, lang: 'pt-BR' }).join(), /CV file not in dist: cv\//);
+  const changed = { ...cvHashes, [EN_CV]: '0'.repeat(64) };
+  assert.match(checkHome(page({ lang: 'en', extra: cvLink(EN_CV) }), { ...cvOpts, cvHashes: changed, lang: 'en' }).join(), /not the approved file/);
+});
+
+test('a CV in dist that is not the pinned file fails without requireCv too', () => {
+  const changed = { [PT_CV]: 'f'.repeat(64) };
+  assert.match(checkHome(page({ extra: cvLink(PT_CV) }), { ...opts, files: cvFiles, cvHashes: changed, lang: 'pt-BR' }).join(), /not the approved file/);
 });

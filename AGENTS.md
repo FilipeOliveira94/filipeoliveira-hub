@@ -31,7 +31,7 @@ Language, size and risk, and model policy: `~/.agents/claude/workflow.md` (repo 
 - **Release notes:** CHANGELOG.md, English
 - **Profile:** solo. Claude Opus 5.5 plans and implements; no review subagents.
 - **Language:** English for everything; site content always in a PT and EN pair (§6).
-- **Hi risk here** (label `hi:<area>`): `deploy`: `deploy.yml` and its schedule, the assets deploy key and the release token (D-021), DNS and Pages settings, removing `noindex`. `personal-data`: anything that could publish a photo, a phone number or a CV file. `agent-ci`: `AGENTS.md`, `.claude/`, the PR checks (`pr-text.yml`, the `build` job) and the photo guard. `content-claims`: content claims or numbers without a source (§6). `client-confidentiality`: employer or client detail in cases, sheets or issue text (the repository is public).
+- **Hi risk here** (label `hi:<area>`): `deploy`: `deploy.yml` and its schedule, the assets deploy key and the release token (D-021), DNS and Pages settings, removing `noindex`. `personal-data`: anything that could publish a photo, a phone number, or a CV file other than the pinned, approved ones (D-031). `agent-ci`: `AGENTS.md`, `.claude/`, the PR checks (`pr-text.yml`, the `build` job) and the photo guard. `content-claims`: content claims or numbers without a source (§6). `client-confidentiality`: employer or client detail in cases, sheets or issue text (the repository is public).
 - **Model exceptions:** none
 - **Shared resources:** the `make dev` server (Astro's port 4321; Astro moves to the next free port when it is taken, so use the URL it prints). Everything else is per worktree: `dist/`, `.assets/`, `.lighthouseci/`, and the axe and Lighthouse servers, which take a free port.
 
@@ -84,7 +84,7 @@ An entry point of the issue that was not run is not verified. Say which one and 
 - A technical claim in a case points to a file or document in the project's repository, or to Filipe's answer. Every number has a source.
 - A gap in information is recorded in the issue. Do not fill it with a guess.
 - A project description in the gallery goes in only if it comes from the old gallery or from the repository description on GitHub. Without a source, the card shows only title, tag and link.
-- **No CV PDF and no downloadable résumé on the site.** There is no HTML résumé page either.
+- **The CV PDF is the only downloadable résumé** (D-031): the PT and EN files live in the private assets repository, each pinned by its SHA-256 in `src/lib/cv.mjs`, and Filipe approves the exact file in the PR that changes a pin. The published PDF has no phone number. There is no HTML résumé page.
 - No phone number on the site.
 - Every content item and every page has a PT and EN pair. English derived from the CV is a translation and needs Filipe's review before the release (I-18).
 - The number of years of experience is never written by hand in any content file. It comes from the `yearsSince` function (I-09).
