@@ -122,7 +122,21 @@ export const projectSchema = <I extends z.ZodType>(image: I) =>
       path: ['archived'],
     });
 
-/** An entry of experience.yaml (I-10). `end: null` is the current job. */
+/**
+ * A link from an experience entry to the projects page (HUB-54): one of its
+ * groups or one project card. The label comes from the group heading or the
+ * project title, so the link adds no claim.
+ */
+const experienceLink = z.union([
+  z.strictObject({ group: z.enum(['current', 'consulting', 'earlier']) }),
+  z.strictObject({ project: slug }),
+]);
+
+/**
+ * An entry of experience.yaml (I-10). `end: null` is the current job. HUB-54:
+ * `description` and `highlights` open under the entry; `stat` is one number
+ * shown before it opens. All come from the source.
+ */
 export const experienceSchema = z
   .strictObject({
     id: slug,
@@ -131,13 +145,18 @@ export const experienceSchema = z
     start: month,
     end: month.nullable(),
     location: bilingual.optional(),
+    description: bilingual.optional(),
+    highlights: z.array(bilingual).default([]),
+    stat: bilingual.optional(),
+    links: z.array(experienceLink).default([]),
     source,
   })
   .refine((e) => e.end === null || e.end >= e.start, { message: 'end is before start', path: ['end'] });
 
 /** An entry of skills.yaml: a skill group, a certification, education or a language (I-16). */
 export const skillSchema = z.discriminatedUnion('type', [
-  z.strictObject({ id: slug, type: z.literal('group'), name: bilingual, items: z.array(text).min(1), source }),
+  // `featured` (HUB-54): the group shown open above the others, which fold.
+  z.strictObject({ id: slug, type: z.literal('group'), name: bilingual, featured: z.boolean().default(false), items: z.array(text).min(1), source }),
   // Only the year obtained is shown (I-16).
   z.strictObject({ id: slug, type: z.literal('certification'), name: text, issuer: text, year, source }),
   z

@@ -1,30 +1,77 @@
 ---
 // Experience summary (I-10): period, role and company of each CV entry, newest
-// first. No other text (D-007). I-11 places it on the home page.
-import { getCollection } from 'astro:content';
+// first. HUB-54: an entry with a description or bullets opens to them, with
+// one number (`stat`) shown before it opens and links to the projects page;
+// all from the CV (D-007). The newest entry starts open. I-11 places it on the
+// home page.
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { formatMonth } from '../lib/months';
-import { langOf, sitePathOf } from '../lib/lang';
+import { PROJECTS, langOf, sitePathOf } from '../lib/lang';
+import { withBase } from '../lib/paths';
 import { t } from '../i18n/ui';
+
+type Link = CollectionEntry<'experience'>['data']['links'][number];
 
 const lang = langOf(sitePathOf(Astro.url.pathname, import.meta.env.BASE_URL));
 const ui = t(lang);
-const roleOf = (role: { pt: string; en: string }) => (lang === 'en' ? role.en : role.pt);
+const pick = (text: { pt: string; en: string }) => (lang === 'en' ? text.en : text.pt);
 const entries = (await getCollection('experience')).map((e) => e.data).sort((a, b) => b.start.localeCompare(a.start));
+const projects = new Map((await getCollection('projects')).map((p) => [p.data.id, p.data]));
+const groupHeading = { current: ui.projectsCurrent, consulting: ui.projectsConsulting, earlier: ui.projectsEarlier };
+
+function link(l: Link) {
+  if ('group' in l) return { href: withBase(`${PROJECTS[lang]}#group-${l.group}`), label: groupHeading[l.group] };
+  const p = projects.get(l.project);
+  if (!p) throw new Error(`experience.yaml links to an unknown project: ${l.project}`);
+  return { href: withBase(`${PROJECTS[lang]}#project-${p.id}`), label: typeof p.title === 'string' ? p.title : pick(p.title) };
+}
 ---
 
 <section class="experience" aria-labelledby="experience-heading">
   <h2 id="experience-heading">{ui.experience}</h2>
   <ol>
     {
-      entries.map((e) => (
-        <li>
-          <p class="role">{roleOf(e.role)}</p>
-          <p class="muted">
-            {e.company} · <time datetime={e.start}>{formatMonth(e.start, lang)}</time> –{' '}
-            {e.end ? <time datetime={e.end}>{formatMonth(e.end, lang)}</time> : ui.present}
-          </p>
-        </li>
-      ))
+      entries.map((e, i) => {
+        const head = (
+          <>
+            <span class="role">{pick(e.role)}</span>
+            <span class="muted">
+              {e.company} · <time datetime={e.start}>{formatMonth(e.start, lang)}</time> –{' '}
+              {e.end ? <time datetime={e.end}>{formatMonth(e.end, lang)}</time> : ui.present}
+            </span>
+            {e.stat && <span class="stat">{pick(e.stat)}</span>}
+          </>
+        );
+        const hasBody = e.description || e.highlights.length > 0;
+        return (
+          <li>
+            {hasBody ? (
+              <details open={i === 0}>
+                <summary>{head}</summary>
+                <div class="body">
+                  {e.description && <p>{pick(e.description)}</p>}
+                  {e.highlights.length > 0 && (
+                    <ul>
+                      {e.highlights.map((h) => (
+                        <li>{pick(h)}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {e.links.length > 0 && (
+                    <p class="links">
+                      {e.links.map(link).map((l) => (
+                        <a href={l.href}>{l.label}</a>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </details>
+            ) : (
+              <div class="head">{head}</div>
+            )}
+          </li>
+        );
+      })
     }
   </ol>
 </section>
@@ -35,12 +82,77 @@ const entries = (await getCollection('experience')).map((e) => e.data).sort((a, 
     padding: 0;
     margin: 0;
     display: grid;
-    gap: var(--space-4);
+  }
+  ol > li {
+    border-bottom: var(--border-width) solid var(--color-surface-strong);
   }
   p {
     margin: 0;
   }
+  summary,
+  .head {
+    display: grid;
+    gap: 0.15rem;
+    padding: var(--space-3) 0;
+  }
+  summary {
+    position: relative;
+    padding-right: var(--space-6);
+    min-height: 2.75rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--space-3) + 0.4em);
+    right: var(--space-2);
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  details[open] > summary::after {
+    transform: rotate(-135deg);
+  }
   .role {
-    font-weight: 700;
+    font-weight: var(--weight-bold);
+  }
+  .muted {
+    color: var(--color-text-muted);
+  }
+  .stat {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    color: var(--color-accent);
+  }
+  .body {
+    display: grid;
+    gap: var(--space-3);
+    padding-bottom: var(--space-4);
+  }
+  .body ul {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+  }
+  .links a {
+    display: inline-block;
+    padding: var(--space-1) 0;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+  .links a::after {
+    content: ' →';
   }
 </style>

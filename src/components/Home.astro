@@ -1,8 +1,8 @@
 ---
 // Home page (I-11), shared by the PT and EN pairs. Claims: the name, the
 // title of D-022, the location and contacts of D-011, the years counter of
-// D-009 (I-09), the experience from the CV (I-10), and the skills (I-16) and
-// case highlight (I-14) once their content exists. The header overlays the
+// D-030 (I-09, HUB-54), the experience from the CV (I-10, HUB-54), then the
+// case highlight (I-14) before the skills (I-16), on every width (HUB-54). The header overlays the
 // hero; a 2x2 grid of Filipe's photos opens the next section (Filipe, I-11).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from './Hero.astro';
@@ -12,6 +12,7 @@ import ExperienceList from './ExperienceList.astro';
 import SkillsSummary from './SkillsSummary.astro';
 import CaseHighlight from './CaseHighlight.astro';
 import { langOf, sitePathOf } from '../lib/lang';
+import { DATA_START, DE_START } from '../lib/years';
 import { t as dictionary } from '../i18n/ui';
 
 interface Props {
@@ -29,12 +30,15 @@ const t = dictionary(lang);
   <div class="about">
     <div class="side">
       <PhotoGrid lang={lang} />
-      <p class="years"><strong><YearsCounter /></strong> {t.yearsExperience}</p>
+      <p class="years">
+        <strong><YearsCounter start={DATA_START} /></strong> {t.yearsData} ·
+        <strong><YearsCounter start={DE_START} /></strong> {t.yearsDataEngineering}
+      </p>
     </div>
     <ExperienceList />
   </div>
-  <SkillsSummary lang={lang} />
   <CaseHighlight lang={lang} />
+  <SkillsSummary lang={lang} />
   </div>
 </BaseLayout>
 

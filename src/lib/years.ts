@@ -1,9 +1,14 @@
-// Years of experience (I-09, D-009). The number is never written by hand in a
-// content file: pages render yearsSince(CAREER_START, today) at build time and
+// Years of experience (I-09, D-030). The number is never written by hand in a
+// content file: pages render yearsSince(start, today) at build time and
 // YearsCounter.astro corrects it in the browser with the visitor's date.
 
-/** Start of Filipe's career, from his CV (D-009). */
-export const CAREER_START = '2019-09-01';
+/** Start of Filipe's data roles: BI intern at Escola DNC, from his CV (D-030). */
+export const DATA_START = '2020-09-01';
+/** Start of his data engineering roles: Data Lead at Escola DNC, from his CV (D-030). */
+export const DE_START = '2022-01-01';
+
+/** Every start the home page shows, for scripts/check-home.mjs. */
+export const CAREER_STARTS = [DATA_START, DE_START];
 
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 

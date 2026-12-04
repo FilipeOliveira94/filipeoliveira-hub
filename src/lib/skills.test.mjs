@@ -59,15 +59,40 @@ test('every skill comes from the CV or Filipe, once, and the removed ones stay o
   for (const item of [...CV_TEXT, ...FILIPE_ADDED]) assert.ok(items.includes(item), `"${item}" is missing`);
 });
 
+// HUB-54: the order by relevance Filipe approved in the plan (2026-12-04): the
+// featured group first, always visible, then the other groups, folded.
+const APPROVED_ORDER = [
+  ['top', ['Python', 'SQL', 'Apache Spark', 'Apache Airflow', 'dbt', 'Databricks', 'AWS', 'GCP', 'Terraform', 'Kafka',
+    'Lakehouse / Medallion Architecture', 'Technical Leadership']],
+  ['core', ['Data Engineering', 'Data Pipelines', 'ETL/ELT', 'Data Modeling', 'Data Streaming', 'Data Platforms',
+    'Data Ingestion', 'Data Transformation', 'Data Lake / Curated Data Layers', 'Cloud Infrastructure',
+    'Self-Service Analytics', 'Data Contracts', 'Reverse ETL', 'Data Automation', 'RPA', 'MLOps']],
+  ['processing', ['PySpark', 'Kafka Connect', 'AWS DMS', 'Unity Catalog', 'Databricks SQL', 'Airbyte', 'Step Functions',
+    'Dataform', 'Spark Structured Streaming', 'NiFi', 'Debezium', 'Great Expectations', 'Pandas', 'Polars', 'Flink']],
+  ['storage', ['BigQuery', 'Athena', 'S3', 'Iceberg', 'Trino', 'Delta Lake', 'Parquet', 'GCS', 'PostgreSQL', 'MySQL',
+    'SQL Server', 'MongoDB', 'Redshift', 'DuckDB', 'MinIO', 'Azure Blob Storage', 'Redis']],
+  ['cloud', ['EMR', 'Kubernetes', 'Docker', 'Lambda', 'Glue', 'GKE', 'Cloud Functions', 'Azure (Data Factory, Synapse)',
+    'SQS', 'Serverless', 'IAM', 'EKS', 'Pub/Sub', 'Cloud Run', 'GitHub Actions', 'Linux', 'EC2', 'RDS', 'EBS', 'VMs',
+    'Helm', 'Microsoft Fabric']],
+  ['programming', ['APIs', 'Git', 'Bash', 'TypeScript', 'JavaScript', 'Java']],
+  ['bi', ['Power BI', 'Looker Studio', 'Metabase', 'Streamlit', 'Grafana']],
+];
+
+test('skills in the approved relevance order, the top 12 featured (HUB-54)', () => {
+  assert.deepEqual(ofType('group').map((g) => [g.id, g.items]), APPROVED_ORDER);
+  assert.deepEqual(ofType('group').filter((g) => g.featured).map((g) => g.id), ['top']);
+});
+
 test('the skill groups, in PT and EN', () => {
   assert.deepEqual(
     ofType('group').map((g) => [g.name.pt, g.name.en]),
     [
+      ['Destaques', 'Top skills'],
       ['Competências principais', 'Core skills'],
-      ['Programação', 'Programming'],
       ['Processamento e orquestração', 'Processing and orchestration'],
       ['Armazenamento e consulta', 'Storage and query'],
       ['Cloud e infraestrutura', 'Cloud and infrastructure'],
+      ['Programação', 'Programming'],
       ['BI e visualização', 'BI and visualization'],
     ],
   );

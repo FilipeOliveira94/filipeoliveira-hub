@@ -6,6 +6,27 @@
 # as Looker Studio; the four certifications with only the year obtained, no
 # course and no Fabric certification (D-012); levels capitalized.
 # src/lib/skills.test.mjs pins these values to those sources (D-007).
+# HUB-54: the groups hold the same skills in the order by relevance Filipe
+# approved in the plan (2026-12-04): the featured group (always visible) first,
+# then the others, folded; a skill sits in one group only.
+- id: top
+  type: group
+  name: { pt: Destaques, en: Top skills }
+  featured: true
+  items:
+    - Python
+    - SQL
+    - Apache Spark
+    - Apache Airflow
+    - dbt
+    - Databricks
+    - AWS
+    - GCP
+    - Terraform
+    - Kafka
+    - Lakehouse / Medallion Architecture
+    - Technical Leadership
+  source: "CV (its Core skills and Technologies lists, and Lakehouse / Medallion Architecture from its experience text)"
 - id: core
   type: group
   name: { pt: Competências principais, en: Core skills }
@@ -13,59 +34,39 @@
     - Data Engineering
     - Data Pipelines
     - ETL/ELT
-    - Data Ingestion
-    - Data Transformation
+    - Data Modeling
     - Data Streaming
     - Data Platforms
+    - Data Ingestion
+    - Data Transformation
     - Data Lake / Curated Data Layers
-    - Lakehouse / Medallion Architecture
+    - Cloud Infrastructure
+    - Self-Service Analytics
     - Data Contracts
     - Reverse ETL
-    - Cloud Infrastructure
     - Data Automation
     - RPA
-    - Data Modeling
-    - Self-Service Analytics
     - MLOps
-    - Technical Leadership
   source: "CV"
-- id: programming
-  type: group
-  name: { pt: Programação, en: Programming }
-  items:
-    - Python
-    - SQL
-    - Bash
-    - Java
-    - JavaScript
-    - TypeScript
-    - Git
-    - APIs
-  source: "CV; Bash, Java, JavaScript, TypeScript and Git: Filipe's answer, I-16 thread, 2026-11-30"
 - id: processing
   type: group
   name: { pt: Processamento e orquestração, en: Processing and orchestration }
   items:
-    - Apache Airflow
-    - dbt
-    - Dataform
-    - Apache Spark
     - PySpark
+    - Kafka Connect
+    - AWS DMS
+    - Unity Catalog
+    - Databricks SQL
+    - Airbyte
+    - Step Functions
+    - Dataform
     - Spark Structured Streaming
-    - Flink
+    - NiFi
+    - Debezium
+    - Great Expectations
     - Pandas
     - Polars
-    - Databricks
-    - Databricks SQL
-    - Unity Catalog
-    - Kafka
-    - Kafka Connect
-    - Debezium
-    - AWS DMS
-    - Airbyte
-    - NiFi
-    - Step Functions
-    - Great Expectations
+    - Flink
   source: "CV; Spark Structured Streaming, Flink, Pandas, Polars, Debezium and Great Expectations: Filipe's answer, I-16 thread, 2026-11-30"
 - id: storage
   type: group
@@ -73,52 +74,60 @@
   items:
     - BigQuery
     - Athena
-    - Redshift
-    - Trino
-    - DuckDB
+    - S3
     - Iceberg
+    - Trino
     - Delta Lake
     - Parquet
-    - S3
     - GCS
-    - Azure Blob Storage
-    - MinIO
     - PostgreSQL
     - MySQL
     - SQL Server
     - MongoDB
+    - Redshift
+    - DuckDB
+    - MinIO
+    - Azure Blob Storage
     - Redis
   source: "CV; Delta Lake, Redshift, DuckDB, Parquet, PostgreSQL and Redis: Filipe's answer, I-16 thread, 2026-11-30"
 - id: cloud
   type: group
   name: { pt: Cloud e infraestrutura, en: Cloud and infrastructure }
   items:
-    - AWS
-    - GCP
-    - Azure (Data Factory, Synapse)
-    - Microsoft Fabric
     - EMR
-    - Glue
-    - Lambda
-    - SQS
-    - RDS
-    - EC2
-    - EBS
-    - EKS
-    - IAM
-    - Cloud Functions
-    - Cloud Run
-    - Pub/Sub
-    - GKE
-    - Terraform
     - Kubernetes
-    - Helm
     - Docker
-    - Linux
-    - VMs
+    - Lambda
+    - Glue
+    - GKE
+    - Cloud Functions
+    - 'Azure (Data Factory, Synapse)'
+    - SQS
     - Serverless
+    - IAM
+    - EKS
+    - Pub/Sub
+    - Cloud Run
     - GitHub Actions
+    - Linux
+    - EC2
+    - RDS
+    - EBS
+    - VMs
+    - Helm
+    - Microsoft Fabric
   source: "CV; Microsoft Fabric, IAM, Cloud Run, Pub/Sub, Helm and GitHub Actions: Filipe's answer, I-16 thread, 2026-11-30"
+- id: programming
+  type: group
+  name: { pt: Programação, en: Programming }
+  items:
+    - APIs
+    - Git
+    - Bash
+    - TypeScript
+    - JavaScript
+    - Java
+  source: "CV; Bash, Java, JavaScript, TypeScript and Git: Filipe's answer, I-16 thread, 2026-11-30"
 - id: bi
   type: group
   name: { pt: BI e visualização, en: BI and visualization }
@@ -126,8 +135,8 @@
     - Power BI
     - Looker Studio
     - Metabase
-    - Grafana
     - Streamlit
+    - Grafana
   source: "CV (Looker Studio is the CV's Google Data Studio); Grafana and Streamlit: Filipe's answer, I-16 thread, 2026-11-30"
 - id: aws-cloud-practitioner
   type: certification

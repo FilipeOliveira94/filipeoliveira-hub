@@ -4,12 +4,12 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 
 | Project | Current |
 | --- | --- |
-| Last updated | 2026-12-02 (America/Sao_Paulo). Moved to the epics framework |
+| Last updated | 2026-12-04 (America/Sao_Paulo). Home storytelling (HUB-54): years in data and in data engineering, experience details, case before skills |
 
 ## Now
 
 - **Open milestones:** [v0.3.0 Portfolio ready to share](https://github.com/FilipeOliveira94/filipeoliveira-hub/milestone/1) (current), [v0.4.0 Found and measured](https://github.com/FilipeOliveira94/filipeoliveira-hub/milestone/2).
-- **Live:** `https://filipeoliveira-hub.com.br` (PT at the root, EN under `/en/`), deployed from `main` by `deploy.yml`: the home page with the hero, the photos, the experience and the skills; the projects page; the cases index with the open-data-platform case. Every page is `noindex` until [HUB-31](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/31).
+- **Live:** `https://filipeoliveira-hub.com.br` (PT at the root, EN under `/en/`), deployed from `main` by `deploy.yml`: the home page with the hero, the photos, the years in data and in data engineering (D-030), the experience with its CV details, the case highlight and the skills by relevance; the projects page; the cases index with the open-data-platform case. Every page is `noindex` until [HUB-31](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/31).
 - **In progress:** none.
 - **Next:** [HUB-30](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/30) (short professional cases, waiting on Filipe's answers), then [HUB-31](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/31) (MVP release).
 
