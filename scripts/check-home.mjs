@@ -1,8 +1,8 @@
 // Checks the built home pages (I-11). Usage:
 //   node scripts/check-home.mjs [distDir] [--require-photos]
 // On dist/index.html and dist/en/index.html: the location and the e-mail,
-// LinkedIn and GitHub links (D-011); the years counter equals yearsSince
-// (D-009); no phone number and no sentence about looking for a job (AGENTS.md
+// LinkedIn and GitHub links (D-011); one years counter per career start of
+// D-030, each equal to yearsSince; the case highlight before the skills (HUB-54); no phone number and no sentence about looking for a job (AGENTS.md
 // §6). With --require-photos (CI with the deploy key) the page must carry the
 // four grid photos as AVIF and WebP, and those files must be in dist/ (D-021).
 // The skills section (I-16) shows its headings and each certification of
@@ -12,7 +12,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { walk } from './lib/dist.mjs';
-import { CAREER_START, yearsSince } from '../src/lib/years.ts';
+import { CAREER_STARTS, yearsSince } from '../src/lib/years.ts';
 import { parse } from 'yaml';
 import { PHOTOS } from '../src/lib/photos.mjs';
 import { ui } from '../src/i18n/ui.ts';
@@ -47,9 +47,17 @@ export function checkHome(html, { lang, years, certifications = [], requirePhoto
   if (!/href="https:\/\/www\.linkedin\.com\/[^"]+"/.test(html)) errors.push('LinkedIn link missing');
   if (!/href="https:\/\/github\.com\/[^"]+"/.test(html)) errors.push('GitHub link missing');
 
-  const counter = html.match(/data-years-since="[^"]*"[^>]*>\s*(\d+)\s*</);
-  if (!counter) errors.push('years counter missing');
-  else if (Number(counter[1]) !== years) errors.push(`years counter shows ${counter[1]}, yearsSince gives ${years}`);
+  // `years` maps each career start to its yearsSince value.
+  const counters = new Map([...html.matchAll(/data-years-since="([^"]*)"[^>]*>\s*(\d+)\s*</g)].map((m) => [m[1], Number(m[2])]));
+  for (const [start, expected] of Object.entries(years)) {
+    if (!counters.has(start)) errors.push(`years counter ${start} missing`);
+    else if (counters.get(start) !== expected) errors.push(`years counter ${start} shows ${counters.get(start)}, yearsSince gives ${expected}`);
+  }
+  for (const start of counters.keys()) if (!(start in years)) errors.push(`unexpected years counter ${start}`);
+
+  const caseAt = html.indexOf('id="case-heading"');
+  const skillsAt = html.indexOf('id="skills-heading"');
+  if (caseAt >= 0 && skillsAt >= 0 && caseAt > skillsAt) errors.push('case highlight after the skills');
 
   const phone = text.match(PHONE);
   if (phone || /href="tel:/i.test(html)) errors.push(`phone number on the page: ${phone?.[0] ?? 'tel: link'}`);
@@ -93,7 +101,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const distDir = path.resolve(args.find((a) => !a.startsWith('--')) ?? 'dist');
   const requirePhotos = args.includes('--require-photos');
   const files = new Set((await walk(distDir)).map((f) => path.relative(distDir, f).split(path.sep).join('/')));
-  const years = yearsSince(CAREER_START);
+  const years = Object.fromEntries(CAREER_STARTS.map((start) => [start, yearsSince(start)]));
   const skills = parse(await readFile(new URL('../src/content/skills.yaml', import.meta.url), 'utf8'));
   const certifications = skills.filter((s) => s.type === 'certification');
   let failed = false;

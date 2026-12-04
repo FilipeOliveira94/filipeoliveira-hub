@@ -9,15 +9,16 @@ const SKILLS = {
   en: `<section><h2 id="skills-heading">Skills</h2><h3>Certifications</h3><ul><li>AWS Certified Cloud Practitioner · AWS · 2023</li><li>Professional Cloud Architect · Google Cloud · 2024</li></ul><h3>Education</h3><h3>Languages</h3></section>`,
 };
 
-const page = ({ lang = 'pt-BR', years = 7, extra = '', photo = true, skills = true } = {}) => `<!doctype html><html lang="${lang}"><body>
+const CASE = '<section class="case"><h2 id="case-heading">Case</h2></section>';
+const page = ({ lang = 'pt-BR', years = [6, 4], extra = '', photo = true, skills = true, caseFirst = true } = {}) => `<!doctype html><html lang="${lang}"><body>
 <p class="eyebrow">${lang === 'en' ? 'São José dos Campos, SP, Brazil' : 'São José dos Campos, SP, Brasil'}</p>
 <a href="mailto:filipe@example.com">E-mail</a><a href="https://www.linkedin.com/in/x/">LinkedIn</a><a href="https://github.com/x">GitHub</a>
-<span data-years-since="2019-09-01">${years}</span>
+<p class="years"><span data-years-since="2020-09-01">${years[0]}</span> anos em dados · <span data-years-since="2022-01-01">${years[1]}</span> em engenharia de dados</p>
 ${photo ? PHOTOS.map(({ name }) => `<picture><source srcset="/_astro/${name}.abc.avif 240w" type="image/avif"><source srcset="/_astro/${name}.abc.webp 240w" type="image/webp"><img src="/_astro/${name}.abc.jpg"></picture>`).join('') : ''}
-${skills ? SKILLS[lang] : ''}
+${caseFirst ? CASE : ''}${skills ? SKILLS[lang] : ''}${caseFirst ? '' : CASE}
 ${extra}<script>const n = "(12) 99999-9999";</script></body></html>`;
 
-const opts = { years: 7, certifications: CERTS, files: new Set(PHOTOS.flatMap(({ name }) => [`_astro/${name}.abc.avif`, `_astro/${name}.abc.webp`])) };
+const opts = { years: { '2020-09-01': 6, '2022-01-01': 4 }, certifications: CERTS, files: new Set(PHOTOS.flatMap(({ name }) => [`_astro/${name}.abc.avif`, `_astro/${name}.abc.webp`])) };
 
 test('a complete home page passes', () => {
   assert.deepEqual(checkHome(page(), { ...opts, lang: 'pt-BR', requirePhotos: true }), []);
@@ -39,8 +40,20 @@ test('a sentence about looking for a job fails', () => {
   assert.match(checkHome(page({ lang: 'en', extra: '<p>Open to work</p>' }), { ...opts, lang: 'en' }).join(), /job/);
 });
 
-test('a wrong years number fails', () => {
-  assert.match(checkHome(page({ years: 6 }), { ...opts, lang: 'pt-BR' }).join(), /years/);
+test('a wrong years number fails, in either counter (D-030)', () => {
+  assert.match(checkHome(page({ years: [7, 4] }), { ...opts, lang: 'pt-BR' }).join(), /years counter 2020-09-01 shows 7, yearsSince gives 6/);
+  assert.match(checkHome(page({ years: [6, 5] }), { ...opts, lang: 'pt-BR' }).join(), /years counter 2022-01-01 shows 5/);
+});
+
+test('each career start needs its counter (D-030)', () => {
+  const one = page().replace(/<span data-years-since="2022-01-01">4<\/span>/, '4');
+  assert.match(checkHome(one, { ...opts, lang: 'pt-BR' }).join(), /years counter 2022-01-01 missing/);
+  const old = page().replace('2020-09-01', '2019-09-01');
+  assert.match(checkHome(old, { ...opts, lang: 'pt-BR' }).join(), /unexpected years counter 2019-09-01/);
+});
+
+test('the case highlight comes before the skills (HUB-54)', () => {
+  assert.match(checkHome(page({ caseFirst: false }), { ...opts, lang: 'pt-BR' }).join(), /case highlight after the skills/);
 });
 
 test('the location and each contact link are required', () => {

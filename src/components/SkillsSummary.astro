@@ -2,9 +2,11 @@
 // Skills, certifications, education and languages (I-16), from skills.yaml:
 // Filipe's CV and his answers, pinned by src/lib/skills.test.mjs. Each group
 // lists its items as tags; certifications show only the year obtained (D-012).
+// HUB-54: the featured group (the top skills by relevance) is always visible;
+// the other groups sit in one closed "More skills" block, on every width.
 // scripts/check-home.mjs fails the build when the section is missing.
 // getCollection returns entries sorted by id; the page keeps skills.yaml's
-// order (the CV's), so the file is read once more for its ids.
+// order (by relevance), so the file is read once more for its ids.
 import { getCollection } from 'astro:content';
 import { parse } from 'yaml';
 import skillsYaml from '../content/skills.yaml?raw';
@@ -21,6 +23,9 @@ const pick = (text: { pt: string; en: string }) => (lang === 'en' ? text.en : te
 const order: string[] = parse(skillsYaml).map((e: { id: string }) => e.id);
 const all = (await getCollection('skills')).map((e) => e.data).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 const groups = all.filter((s) => s.type === 'group');
+const featured = groups.filter((g) => g.featured);
+const more = groups.filter((g) => !g.featured);
+const moreCount = more.reduce((n, g) => n + g.items.length, 0);
 const certifications = all.filter((s) => s.type === 'certification');
 const education = all.filter((s) => s.type === 'education');
 const languages = all.filter((s) => s.type === 'language');
@@ -30,22 +35,35 @@ const languages = all.filter((s) => s.type === 'language');
   all.length > 0 && (
     <section class="skills" aria-labelledby="skills-heading">
       <h2 id="skills-heading">{t.skills}</h2>
-      {groups.length > 0 && (
-        <div class="groups">
-          {groups.map((g, i) => (
-            <details class="block" open data-fold={i > 0 ? '' : undefined}>
-              <summary>
-                <h3 class="group-name">{pick(g.name)}</h3>
-                <span class="count" aria-hidden="true">{g.items.length}</span>
-              </summary>
-              <ul class="tags">
-                {g.items.map((item) => (
-                  <li class="tag">{item}</li>
-                ))}
-              </ul>
-            </details>
-          ))}
+      {featured.map((g) => (
+        <div class="featured">
+          <h3 class="group-name">{pick(g.name)}</h3>
+          <ul class="tags">
+            {g.items.map((item) => (
+              <li class="tag">{item}</li>
+            ))}
+          </ul>
         </div>
+      ))}
+      {more.length > 0 && (
+        <details class="more">
+          <summary>
+            <span class="more-label">{t.moreSkills}</span>
+            <span class="count">({moreCount})</span>
+          </summary>
+          <div class="groups">
+            {more.map((g) => (
+              <div>
+                <h3 class="group-name">{pick(g.name)}</h3>
+                <ul class="tags">
+                  {g.items.map((item) => (
+                    <li class="tag">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
       )}
       <div class="facts">
         {certifications.length > 0 && (
@@ -103,14 +121,15 @@ const languages = all.filter((s) => s.type === 'language');
 }
 
 <script is:inline>
-  // Narrow screens (Filipe, 2026-11-30): every block after the core skills
-  // starts folded; wide screens show them all. The HTML ships them open, so without JS nothing is hidden;
-  // this runs while the page parses, before the section is painted.
+  // Narrow screens (Filipe, 2026-11-30): certifications, education and
+  // languages start folded; wide screens show them all. The HTML ships them open, so without JS nothing is hidden;
+  // this runs while the page parses, before the section is painted. The
+  // "More skills" block (HUB-54) is closed on every width and not handled here.
   (() => {
     const narrow = matchMedia('(max-width: 47.99rem)');
-    const blocks = document.querySelectorAll('.skills details');
+    const blocks = document.querySelectorAll('.skills .facts details');
     const fold = () => {
-      for (const d of blocks) if (d.hasAttribute('data-fold') || !narrow.matches) d.open = !narrow.matches;
+      for (const d of blocks) d.open = !narrow.matches;
     };
     // On wide screens a block never stays closed (Enter on its summary).
     for (const d of blocks) d.addEventListener('toggle', () => !narrow.matches && !d.open && (d.open = true));
@@ -138,8 +157,8 @@ const languages = all.filter((s) => s.type === 'language');
     display: grid;
     gap: var(--space-4);
   }
-  /* A block folds on narrow screens only (see the script); on wide screens
-     the summary is a plain heading. */
+  /* A facts block folds on narrow screens only (see the script); on wide
+     screens its summary is a plain heading. */
   summary {
     display: flex;
     align-items: center;
@@ -155,23 +174,20 @@ const languages = all.filter((s) => s.type === 'language');
     color: var(--color-text-muted);
   }
   @media (min-width: 48rem) {
-    summary {
+    .facts summary {
       pointer-events: none;
-    }
-    .count {
-      display: none;
     }
   }
   @media (max-width: 47.99rem) {
     .block {
       border-bottom: var(--border-width) solid var(--color-surface-strong);
     }
-    summary {
+    .facts summary {
       min-height: 2.75rem;
       margin-bottom: 0;
       cursor: pointer;
     }
-    summary::after {
+    .facts summary::after {
       content: '';
       width: 0.5em;
       height: 0.5em;
@@ -180,16 +196,46 @@ const languages = all.filter((s) => s.type === 'language');
       border-bottom: 2px solid currentColor;
       transform: rotate(45deg);
     }
-    .block[open] summary::after {
+    .facts .block[open] summary::after {
       transform: rotate(-135deg);
     }
     .block[open] > :last-child {
       margin-bottom: var(--space-4);
     }
-    .groups,
     .facts {
       gap: 0;
     }
+  }
+  .featured {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .more {
+    border-block: var(--border-width) solid var(--color-surface-strong);
+  }
+  .more > summary {
+    min-height: 2.75rem;
+    margin: 0;
+    cursor: pointer;
+    font-weight: var(--weight-bold);
+  }
+  .more > summary::after {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    margin-left: auto;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .more[open] > summary::after {
+    transform: rotate(-135deg);
+  }
+  .more .groups {
+    padding: var(--space-4) 0 var(--space-5);
+  }
+  .groups h3 {
+    margin-bottom: var(--space-3);
   }
   ul {
     list-style: none;

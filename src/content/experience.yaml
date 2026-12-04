@@ -1,39 +1,101 @@
 # experience collection (I-08); schema in src/lib/content-schemas.ts.
 # I-10: the six entries of Filipe's CV, PT and EN versions; nothing outside it
-# (D-007). src/lib/experience.test.mjs pins these values to the CV.
+# (D-007). HUB-54: each entry's description and bullets are the CV's lines,
+# word for word (PT from the PT CV, EN from the EN CV, received in the I-10
+# thread, 2026-11-28), and `stat` repeats one of their numbers. The CV has no
+# text for the two internships: their bullets are Filipe's LinkedIn text, his
+# answer in HUB-54 (2026-12-04). Clients stay
+# anonymized as in the CV. src/lib/experience.test.mjs pins these values to the CV.
 - id: stack-data-engineer
   company: Stack Tecnologias
   role: { pt: Engenheiro de Dados, en: Data Engineer }
   start: '2024-05'
   end: '2026-05'
-  source: CV
+  description:
+    pt: Consultoria em Engenharia de Dados para 9 clientes de 8 setores, com vários projetos em paralelo.
+    en: Data engineering consulting for 9 clients across 8 industries, with several engagements in parallel.
+  highlights:
+    - pt: Processamento diário reduzido de 26h para 6h (-77%) com 50+ DAGs migrados para Databricks.
+      en: Cut a daily batch from 26h to 6h (-77%) by migrating 50+ DAGs to Databricks.
+    - pt: Lakehouses em camadas medalhão na AWS (EMR, Step Functions, Athena), no Azure (Synapse) e on-premises open source (Iceberg, Trino).
+      en: Built medallion lakehouses on AWS (EMR, Step Functions, Athena), Azure (Synapse), and open-source on-prem (Iceberg, Trino).
+    - pt: Streaming de mais de 6 mi eventos/dia (SQS e Kafka Connect) e replicação de 5.000+ tabelas MySQL e MongoDB via DMS.
+      en: Streamed 6M+ events/day (SQS and Kafka Connect) and replicated 5,000+ MySQL and MongoDB tables via DMS.
+    - pt: Padronização de 200+ bots de RPA para 150+ fontes, reduzindo a criação de um bot de 3 dias úteis para 6h.
+      en: Standardized 200+ RPA bots across 150+ sources, cutting time to ship a new bot from 3 business days to 6h.
+    - pt: Infraestrutura AWS ou GCP provisionada via Terraform e pipelines orquestrados com Airflow e dbt.
+      en: Provisioned AWS or GCP infrastructure with Terraform and orchestrated pipelines with Airflow and dbt.
+  stat: { pt: processamento diário de 26h para 6h, en: daily batch from 26h to 6h }
+  links:
+    - group: consulting
+  source: CV (period, role, description and bullets)
 - id: stack-tech-lead
   company: Stack Tecnologias
   role: { pt: Tech Lead em Engenharia de Dados, en: Data Engineering Tech Lead }
   start: '2023-02'
   end: '2024-04'
-  source: CV
+  description:
+    pt: Tech lead do projeto de uma plataforma de marketing B2B em GCP, referência técnica para um time de 5 pessoas.
+    en: Tech lead for a B2B marketing platform project on GCP, technical reference for a five-person team.
+  highlights:
+    - pt: Relatório Power BI monolítico migrado para BigQuery + Power BI a 20% do custo, e API migrada de Java para Python no GKE (-R$ 2 mil/mês).
+      en: Moved a monolithic Power BI report to BigQuery + Power BI at 20% of the cost, and migrated an API from Java to Python on GKE (-BRL 2k/month).
+    - pt: Ingestão de 7 fontes via Cloud Functions e GKE e padronização de 20+ bases em camadas curadas para self-service.
+      en: Ingested 7 sources via Cloud Functions and GKE and standardized 20+ data sources into curated layers for self-service.
+    - pt: Infraestrutura no GCP com Terraform, com deploy em VMs, funções serverless, Kubernetes e Apache Airflow.
+      en: Built GCP infrastructure with Terraform, deploying workloads on VMs, serverless functions, Kubernetes, and Apache Airflow.
+  stat: { pt: relatório a 20% do custo, en: reporting at 20% of the cost }
+  links:
+    - project: b2b-marketing-platform
+  source: CV (period, role, description and bullets)
 - id: dnc-data-lead
   company: Escola DNC
   role: { pt: Data Lead, en: Data Lead }
   start: '2022-01'
   end: '2023-01'
-  source: CV
+  highlights:
+    - pt: Liderança de equipe de 5 profissionais com foco em Engenharia de Dados e infraestrutura Cloud.
+      en: Led a five-person team focused on Data Engineering and cloud infrastructure.
+    - pt: Estruturação da área de Data Engineering desde a base.
+      en: Built the Data Engineering function from the ground up.
+    - pt: Desenvolvimento de Data Lakes, pipelines de dados e infraestrutura Apache Spark.
+      en: Developed data lakes, data pipelines, and Apache Spark infrastructure.
+    - pt: Estruturação inicial dos processos de Data Science e MLOps.
+      en: Established initial Data Science and MLOps processes.
+  stat: { pt: equipe de 5 profissionais, en: five-person team }
+  source: CV (period, role and bullets)
 - id: dnc-business-analytics
   company: Escola DNC
   role: { pt: Business Analytics Specialist, en: Business Analytics Specialist }
   start: '2021-03'
   end: '2021-12'
-  source: CV
+  highlights:
+    - pt: Manutenção e evolução de bancos de dados.
+      en: Maintained and enhanced databases.
+    - pt: Definição de KPIs e OKRs para diferentes áreas da empresa.
+      en: Defined KPIs and OKRs for multiple business functions.
+    - pt: Análises estratégicas para Marketing, Sales, Customer Experience e Product.
+      en: Delivered strategic analyses for Marketing, Sales, Customer Experience, and Product.
+  source: CV (period, role and bullets)
 - id: dnc-bi-intern
   company: Escola DNC
   role: { pt: Business Intelligence Intern, en: Business Intelligence Intern }
   start: '2020-09'
   end: '2021-02'
-  source: CV
+  highlights:
+    - pt: Estruturação da área de BI da empresa
+      en: Set up the company's BI function
+    - pt: Projeto de elaboração de todos os indicadores da empresa
+      en: Built dashboards for all company KPIs in Google Data Studio
+  source: "CV (period and role); bullets: Filipe's LinkedIn, his answer in HUB-54 (2026-12-04)"
 - id: suzano-forestry-intern
   company: Suzano Papel e Celulose
   role: { pt: Estagiário de Planejamento Estratégico Florestal, en: Forestry Strategic Planning Intern }
   start: '2019-09'
   end: '2020-03'
-  source: CV
+  highlights:
+    - pt: Manutenção de indicadores de colheita florestal
+      en: Maintained forest harvesting KPIs
+    - pt: Projeto de dashboard da base florestal
+      en: Designed a dashboard for the company's forest base
+  source: "CV (period and role); bullets: Filipe's LinkedIn, his answer in HUB-54 (2026-12-04)"

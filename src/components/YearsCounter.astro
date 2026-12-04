@@ -1,13 +1,13 @@
 ---
-// Years of experience (I-09, D-009): computed at build time, then corrected in
+// Years of experience (I-09, D-030): computed at build time, then corrected in
 // the browser so the page stays right between deploys.
-import { CAREER_START, yearsSince } from '../lib/years';
+import { yearsSince } from '../lib/years';
 
 interface Props {
-  start?: string;
+  start: string;
 }
 
-const { start = CAREER_START } = Astro.props;
+const { start } = Astro.props;
 ---
 
 <span data-years-since={start}>{yearsSince(start)}</span>

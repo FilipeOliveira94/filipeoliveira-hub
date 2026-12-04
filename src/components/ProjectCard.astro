@@ -31,7 +31,7 @@ const meta = [p.start && p.end !== undefined ? projectPeriod(p.start, p.end, lan
   .join(' · ');
 ---
 
-<article class="project" data-project={p.id}>
+<article class="project" id={`project-${p.id}`} data-project={p.id}>
   <div class="media">
     {
       p.image ? (
