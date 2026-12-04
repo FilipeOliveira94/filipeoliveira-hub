@@ -101,14 +101,28 @@ const CV_TEXT = {
     ],
   },
 };
+// The two internships have no text in the CV; their bullets are Filipe's
+// LinkedIn text, his answer in HUB-54 (2026-12-04).
+const LINKEDIN_TEXT = {
+  'dnc-bi-intern': {
+    pt: ['Estruturação da área de BI da empresa', 'Projeto de elaboração de todos os indicadores da empresa'],
+    en: ["Set up the company's BI function", 'Built dashboards for all company KPIs in Google Data Studio'],
+  },
+  'suzano-forestry-intern': {
+    pt: ['Manutenção de indicadores de colheita florestal', 'Projeto de dashboard da base florestal'],
+    en: ['Maintained forest harvesting KPIs', "Designed a dashboard for the company's forest base"],
+  },
+};
 const NUMBER = /\d[\d.,]*/g;
 const texts = (e) => [e.description, ...(e.highlights ?? [])].filter(Boolean);
 
-test('descriptions and bullets are CV lines, in PT and EN (HUB-54)', () => {
+test('descriptions and bullets are CV or LinkedIn lines, in PT and EN, and every entry has some (HUB-54)', () => {
   for (const e of entries) {
-    const cv = CV_TEXT[e.id] ?? { pt: [], en: [] };
+    const cv = CV_TEXT[e.id] ?? LINKEDIN_TEXT[e.id] ?? { pt: [], en: [] };
+    assert.ok(texts(e).length > 0, `${e.id} has no description or bullets`);
+    if (LINKEDIN_TEXT[e.id]) assert.match(e.source, /LinkedIn, his answer in HUB-54/);
     for (const lang of ['pt', 'en']) {
-      for (const t of texts(e)) assert.ok(cv[lang].includes(t[lang]), `${e.id} (${lang}): "${t[lang]}" is not a CV line`);
+      for (const t of texts(e)) assert.ok(cv[lang].includes(t[lang]), `${e.id} (${lang}): "${t[lang]}" is not a source line`);
       assert.equal(texts(e).length, cv[lang].length, `${e.id} (${lang}): every CV line, once`);
     }
   }

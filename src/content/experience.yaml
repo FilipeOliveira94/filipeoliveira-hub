@@ -2,7 +2,9 @@
 # I-10: the six entries of Filipe's CV, PT and EN versions; nothing outside it
 # (D-007). HUB-54: each entry's description and bullets are the CV's lines,
 # word for word (PT from the PT CV, EN from the EN CV, received in the I-10
-# thread, 2026-11-28), and `stat` repeats one of their numbers. Clients stay
+# thread, 2026-11-28), and `stat` repeats one of their numbers. The CV has no
+# text for the two internships: their bullets are Filipe's LinkedIn text, his
+# answer in HUB-54 (2026-12-04). Clients stay
 # anonymized as in the CV. src/lib/experience.test.mjs pins these values to the CV.
 - id: stack-data-engineer
   company: Stack Tecnologias
@@ -80,10 +82,20 @@
   role: { pt: Business Intelligence Intern, en: Business Intelligence Intern }
   start: '2020-09'
   end: '2021-02'
-  source: CV (period and role; the CV has no description, HUB-54 waits on the LinkedIn text)
+  highlights:
+    - pt: Estruturação da área de BI da empresa
+      en: Set up the company's BI function
+    - pt: Projeto de elaboração de todos os indicadores da empresa
+      en: Built dashboards for all company KPIs in Google Data Studio
+  source: "CV (period and role); bullets: Filipe's LinkedIn, his answer in HUB-54 (2026-12-04)"
 - id: suzano-forestry-intern
   company: Suzano Papel e Celulose
   role: { pt: Estagiário de Planejamento Estratégico Florestal, en: Forestry Strategic Planning Intern }
   start: '2019-09'
   end: '2020-03'
-  source: CV (period and role; the CV has no description, HUB-54 waits on the LinkedIn text)
+  highlights:
+    - pt: Manutenção de indicadores de colheita florestal
+      en: Maintained forest harvesting KPIs
+    - pt: Projeto de dashboard da base florestal
+      en: Designed a dashboard for the company's forest base
+  source: "CV (period and role); bullets: Filipe's LinkedIn, his answer in HUB-54 (2026-12-04)"

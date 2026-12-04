@@ -14,7 +14,7 @@ Filipe's CV-derived profile on the home page: experience, skills, education, cer
 - 2026-11-15: the four certifications appear with only the year obtained; the Hadoop/Spark and Django courses stay off (D-012).
 - 2026-11-25: the title is "Engenheiro de Dados & Software" / "Data & Software Engineer" (D-022).
 - 2026-12-04: the years line is "N anos em dados · M em engenharia de dados", from `yearsSince('2020-09-01')` and `yearsSince('2022-01-01')` (D-030, supersedes D-009; HUB-54).
-- 2026-12-04: each experience entry opens to its CV description and bullets, word for word, with one CV number before it opens and links to the projects page (HUB-54).
+- 2026-12-04: each experience entry opens to its CV description and bullets, word for word (the two internships: Filipe's LinkedIn text), with one CV number before it opens and links to the projects page (HUB-54).
 - 2026-12-04: the case highlight comes before the skills; the skills follow the relevance order Filipe approved, 12 featured and the rest in one closed "More skills" block (HUB-54).
 
 ## Reports
@@ -33,7 +33,6 @@ None yet.
 ## Limitations
 
 - The Microsoft Fabric certification goes in only once it is issued.
-- The CV gives no description for the BI internship or the forestry internship; their text comes from LinkedIn once Filipe supplies it (HUB-54).
 
 ## Risks
 
