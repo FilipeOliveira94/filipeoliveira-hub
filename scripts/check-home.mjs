@@ -6,8 +6,11 @@
 // §6). With --require-photos (CI with the deploy key) the page must carry the
 // four grid photos as AVIF and WebP, and those files must be in dist/ (D-021).
 // The skills section (I-16) shows its headings and each certification of
-// skills.yaml with its year, in the file's order, and no expiry (D-012); no page links a document
-// and dist/ holds none, so no CV file is published (AGENTS.md §6).
+// skills.yaml with its year, in the file's order, and no expiry (D-012).
+// Documents (D-031): a page links no document except its own language's CV,
+// dist/ holds no document except the two CVs, and a CV in dist/ must match its
+// SHA-256 pin in src/lib/cv.mjs. With --require-cv (CI with the deploy key)
+// each page must link its CV and the file must be in dist/.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +19,7 @@ import { CAREER_STARTS, yearsSince } from '../src/lib/years.ts';
 import { parse } from 'yaml';
 import { PHOTOS } from '../src/lib/photos.mjs';
 import { ui } from '../src/i18n/ui.ts';
+import { CV, cvPath, sha256 } from '../src/lib/cv.mjs';
 
 const LOCATION = { 'pt-BR': 'São José dos Campos, SP, Brasil', en: 'São José dos Campos, SP, Brazil' };
 const PHONE = /(?:\+\d{1,3}[\s.-]?)?\(?\b\d{2}\)?[\s.-]?\d{4,5}[\s.-]?\d{4}\b/;
@@ -39,7 +43,7 @@ export function visibleText(html) {
  * Returns one message per failed rule. `files` holds the dist/ paths, with
  * "/" separators, for the photo check.
  */
-export function checkHome(html, { lang, years, certifications = [], requirePhotos = false, files = new Set() }) {
+export function checkHome(html, { lang, years, certifications = [], requirePhotos = false, files = new Set(), requireCv = false, cvHashes = {}, base = '/' }) {
   const errors = [];
   const text = visibleText(html);
   if (!text.includes(LOCATION[lang])) errors.push(`location "${LOCATION[lang]}" missing`);
@@ -79,10 +83,26 @@ export function checkHome(html, { lang, years, certifications = [], requirePhoto
   const expiry = text.match(EXPIRY);
   if (expiry) errors.push(`certification expiry on the page: "${expiry[0]}"`);
 
+  // The own CV, under the base path the build used (BASE_PATH, I-01).
+  const ownCv = cvPath(lang);
+  const isOwnCv = (href) => href === `${base.replace(/\/+$/, '')}/${ownCv}`;
+  let cvLinked = false;
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
-    if (DOCUMENT.test(href.replace(/[?#].*$/, ''))) errors.push(`document link: ${href}`);
+    const bare = href.replace(/[?#].*$/, '');
+    if (!DOCUMENT.test(bare)) continue;
+    if (isOwnCv(bare)) cvLinked = true;
+    else errors.push(`document link: ${href}`);
   }
-  for (const file of files) if (DOCUMENT.test(file)) errors.push(`document file in dist: ${file}`);
+  const allCvs = Object.keys(CV).map((l) => cvPath(l));
+  for (const file of files) if (DOCUMENT.test(file) && !allCvs.includes(file)) errors.push(`document file in dist: ${file}`);
+  for (const [l, { sha256: pin }] of Object.entries(CV)) {
+    const file = cvPath(l);
+    if (file in cvHashes && cvHashes[file] !== pin) errors.push(`CV ${file} in dist is not the approved file (sha256 ${cvHashes[file]})`);
+  }
+  if (requireCv) {
+    if (!cvLinked) errors.push(`CV link missing: /${ownCv}`);
+    if (!files.has(ownCv)) errors.push(`CV file not in dist: ${ownCv}`);
+  }
 
   if (requirePhotos) {
     for (const { name } of PHOTOS) {
@@ -100,16 +120,24 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const args = process.argv.slice(2);
   const distDir = path.resolve(args.find((a) => !a.startsWith('--')) ?? 'dist');
   const requirePhotos = args.includes('--require-photos');
+  const requireCv = args.includes('--require-cv');
   const files = new Set((await walk(distDir)).map((f) => path.relative(distDir, f).split(path.sep).join('/')));
   const years = Object.fromEntries(CAREER_STARTS.map((start) => [start, yearsSince(start)]));
   const skills = parse(await readFile(new URL('../src/content/skills.yaml', import.meta.url), 'utf8'));
   const certifications = skills.filter((s) => s.type === 'certification');
+  const cvHashes = Object.fromEntries(
+    Object.keys(CV)
+      .map((l) => cvPath(l))
+      .filter((file) => files.has(file))
+      .map((file) => [file, sha256(path.join(distDir, file))]),
+  );
   let failed = false;
   for (const [lang, page] of [['pt-BR', 'index.html'], ['en', 'en/index.html']]) {
-    const errors = checkHome(await readFile(path.join(distDir, page), 'utf8'), { lang, years, certifications, requirePhotos, files });
+    const errors = checkHome(await readFile(path.join(distDir, page), 'utf8'), { lang, years, certifications, requirePhotos, files, requireCv, cvHashes, base: process.env.BASE_PATH || '/' });
     for (const e of errors) console.error(`${page}: ${e}`);
     failed ||= errors.length > 0;
   }
   if (failed) process.exit(1);
-  console.log(`Home check passed (PT and EN${requirePhotos ? ', with the four photos' : ''}).`);
+  const extras = [requirePhotos && 'the four photos', requireCv && 'the pinned CVs'].filter(Boolean).join(' and ');
+  console.log(`Home check passed (PT and EN${extras ? `, with ${extras}` : ''}).`);
 }

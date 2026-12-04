@@ -27,7 +27,7 @@ Short index of the settled decisions for filipeoliveira-hub. The sources are the
 | D-003 | Languages and routes | PT at the root and EN under `/en/`. Every page and every content item has a PT/EN pair, and CI fails if one is missing. The English derived from the CV is a translation, reviewed by Filipe before the release (I-18) | PT at the root and EN under `/en/` with the same path (`src/lib/lang.ts`, I-06); interface strings in `src/i18n/ui.ts`; reciprocal pt-BR, en and x-default `hreflang`; `scripts/check-pairs.mjs` fails on a missing page pair or `hreflang` link (I-04, I-07) | `approved` | Plan §2, §4 |
 | D-004 | Home page title | "Engenheiro de Dados Sênior", whatever the current job title. Superseded by D-022 | — | `superseded` | Plan §1 |
 | D-005 | Visual identity | New, created from scratch in I-05: palette, typography and tokens as CSS variables. The MVP ships with a light theme only; the dark theme is I-27. Superseded by D-023 | — | `superseded` | Plan §2, §5 |
-| D-006 | Résumé | No CV PDF, no downloadable résumé and no HTML résumé page. Whoever asks for a PDF uses LinkedIn, which is on the first screen | — | `approved` | Plan §2, §4, §10 |
+| D-006 | Résumé | No CV PDF, no downloadable résumé and no HTML résumé page. Whoever asks for a PDF uses LinkedIn, which is on the first screen. Superseded by D-031 for the PDF; the HTML résumé page stays out | — | `superseded` | Plan §2, §4, §10 |
 | D-007 | Content sources | Experience, skills, education, certifications, languages and metrics come only from the CV, from the old portfolio when the CV does not cover the point, or from Filipe's recorded answer. Nothing invented. A gap is recorded in the issue | — | `approved` | Plan §4 |
 | D-008 | Base path | Astro's `site` and `base` come from `SITE_URL` and `BASE_PATH`, filled in the workflow from the output of `actions/configure-pages`. Every internal link and asset goes through a single helper | `astro.config.mjs` and `withBase` in `src/lib/paths.ts`, link check in both modes (I-01) | `approved` | Plan §6 |
 | D-009 | Years counter | Pure function `yearsSince('2019-09-01', today)`, in full years. Computed at build time and corrected in the browser by a minimal inline script. The number is not written in any content file. Superseded by D-030 | — | `superseded` | Plan §4 |
@@ -53,6 +53,7 @@ Short index of the settled decisions for filipeoliveira-hub. The sources are the
 | D-028 | Professional case studies | The MVP has two or three short professional case studies (I-32): context, role, one architecture diagram redrawn without confidential detail, and results. Each number says how it was measured and comes from the CV or from Filipe's answer recorded in the issue. Filipe approves each case before it is published. The deeper version (detailed experience page, client sheets) stays after the MVP (I-19, I-20) | — | `approved` | Filipe's answer, 2026-11-25 |
 | D-029 | Projects page | Two groups: current ("Atuais": open-data-platform, A Conta, PedsLetter, shown as in progress) and earlier ("Anteriores": the other projects of the old gallery). Each card has an image from the project's repository, report or published page, or the brand placeholder. The rest of D-013 stays: a description only with a source, `links` and `legacyLinks`, and the notice that the projects' data is fictitious. Supersedes D-013 | — | `approved` | Filipe's answer, 2026-11-25 |
 | D-030 | Years counter | Two numbers on the home page: years in data since the BI internship (`yearsSince('2020-09-01', today)`) and years in data engineering since the Data Lead role (`yearsSince('2022-01-01', today)`), both from the CV: "6 anos em dados · 4 em engenharia de dados" / "6 years in data · 4 in data engineering" in December 2026. Same mechanism as D-009: computed at build time, corrected in the browser, never written by hand. LinkedIn ("Data Engineer since 2022") and the CVs tell the same story. Supersedes D-009 | `years.ts` (`DATA_START`, `DE_START`); `check-home` checks both counters against `yearsSince` (HUB-54) | `approved` | Filipe's answer, HUB-54, 2026-12-02 and 2026-12-04 |
+| D-031 | CV PDF | Filipe's CV is published as a PDF in PT and EN, linked as "CV" next to E-mail, LinkedIn and GitHub in the hero and the footer, each language linking its own file. The PDFs live in the private assets repository's `cv/` folder and the build fetches them like the photos (D-021); they never enter this repository. Each file is pinned by its SHA-256 in `src/lib/cv.mjs`, so a new CV reaches the site only through a reviewed PR here, and Filipe approves the exact file in it. The published PDF has no phone number (D-011). The HTML résumé page stays out. The PDF is Filipe's document: D-012's rules on certifications (no expiry, no courses) apply to the site pages, not to it | `scripts/prepare-assets.mjs` copies the pinned files to `public/cv/` and fails on any other file; `check-home` allows no document but each page's own CV, and with the deploy key requires the link and the pinned file in `dist/` (HUB-55) | `approved` | Filipe's decision, 2026-12-02 (HUB-55) |
 
 `—` means not yet implemented or verified in the repository.
 
@@ -77,9 +78,9 @@ Short index of the settled decisions for filipeoliveira-hub. The sources are the
 
 **Removed from the plan:**
 
-- HTML résumé and downloadable PDF.
+- HTML résumé page (the CV PDF is in, D-031).
 - `opendatasus_flu_analysis`, `agent-config` and the old portfolio as gallery items.
-- The phone number, and the Hadoop/Spark and Django courses listed with the certifications in the CV.
+- The phone number, and, on the site pages, the Hadoop/Spark and Django courses listed with the certifications in the CV.
 - Mermaid with Playwright in the build, and the dark theme as a later issue.
 
 ## How to record a new decision
@@ -105,3 +106,4 @@ Short index of the settled decisions for filipeoliveira-hub. The sources are the
 | 2026-11-26 | I-23 verified: Implemented filled for D-026 and updated for D-002 |
 | 2026-11-28 | D-025 revised in I-30 with Filipe: the if/fi moment goes to the site footer, and the videos come with a read-only fine-grained token (ADR-0001 addendum). Previous text: "the if/fi moment; … I-30 settles how the build gets the videos, which are in private Releases of the assets repository" |
 | 2026-12-04 | New D-030 (two years counters, data and data engineering) supersedes D-009 (HUB-54) |
+| 2026-12-04 | New D-031 (HUB-55, Filipe's decision of 2026-12-02): the CV PDF, in PT and EN, from the private assets repository with a SHA-256 pin. D-006 superseded for the PDF; the HTML résumé page stays out. Previous text of D-006: "No CV PDF, no downloadable résumé and no HTML résumé page. Whoever asks for a PDF uses LinkedIn, which is on the first screen" |

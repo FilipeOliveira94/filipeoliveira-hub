@@ -59,6 +59,14 @@ Filipe's manual steps:
 2. `gh secret set ASSETS_RELEASE_TOKEN -R FilipeOliveira94/filipeoliveira-hub` and paste the token.
 3. Renew it before it expires; a lapsed token fails the build with "Fetch the hero videos".
 
+## Addendum 2026-12-04 — CV PDF (HUB-55, D-031)
+
+Filipe's CV PDFs follow the same path as the photos: they live in the assets repository's `cv/` folder (`filipe-oliveira-cv-pt.pdf`, `filipe-oliveira-cv-en.pdf`), come with the deploy key checkout, and `scripts/prepare-assets.mjs` copies them into `public/cv/`, which git ignores. So every earlier version, and any version with a phone number or client detail, stays out of this public repository's history.
+
+Unlike the photos, each file is pinned by its SHA-256 in `src/lib/cv.mjs`, and a file that is not the pinned one fails the build with or without the key. Without the pin, a CV changed in the assets repository would reach the site at the next deploy (the weekly rebuild included) with no review here. With the deploy key, `REQUIRE_CV=true` makes a missing file fail the build and `check-home --require-cv` requires each page's CV link and file. Without the key, the site has no CV link.
+
+Alternative considered: commit the PDFs in this repository's `public/`. Simpler, and forks build with the CV, but every version would stay public in the history, and a PDF with an embedded photo would bypass the photo guard, which checks image files only.
+
 ## Evidence / validation
 
 On 2026-11-17, in this checkout, `git ls-files` listed no image, and `git log --all --diff-filter=A` for jpg, jpeg, png, webp, avif, heic, gif and tif returned nothing: there is no history to rewrite. Nothing has been built yet; the implementation evidence goes into `docs/status-log.md` in I-03, I-04 and I-11.

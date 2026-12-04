@@ -10,6 +10,7 @@ C:*
 .assets/
 # Copies of those assets for the build (I-30, scripts/prepare-assets.mjs).
 public/generated/
+public/cv/
 # Public GitHub activity for the header Fi grid (I-31, scripts/fetch-activity.mjs).
 src/generated/
 # The prepared portrait (I-11, D-021).
