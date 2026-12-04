@@ -108,6 +108,34 @@ const logoLabel = activityText ? `${t.logoLink}. ${activityText}` : t.logoLink;
       width: 40px;
     }
   }
+  /* Below 40rem the logo, the navigation and the language switcher do not fit
+     one row (the PT row needs ~530px plus the 6vw gutters), so the header takes
+     two fixed rows: the logo and the switcher, then the navigation. The hero
+     reserves the two-row height (--header-height in global.css) so nothing
+     overlaps its location (HUB-56). */
+  @media (max-width: 39.99rem) {
+    .inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        'logo lang'
+        'nav nav';
+      align-items: center;
+    }
+    .logo {
+      grid-area: logo;
+    }
+    nav {
+      grid-area: nav;
+    }
+    nav ul {
+      flex-wrap: nowrap;
+      column-gap: var(--space-4);
+    }
+    .inner > :global(.lang-switcher) {
+      grid-area: lang;
+    }
+  }
   nav ul {
     display: flex;
     flex-wrap: wrap;

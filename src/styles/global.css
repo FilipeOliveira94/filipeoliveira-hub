@@ -85,6 +85,14 @@
   --header-height: 4rem;
 }
 
+/* Below 40rem the site header takes two rows: logo and language switcher, then
+   the navigation (SiteHeader, HUB-56). */
+@media (max-width: 39.99rem) {
+  :root {
+    --header-height: 7.5rem;
+  }
+}
+
 *,
 *::before,
 *::after {
