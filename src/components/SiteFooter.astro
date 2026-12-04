@@ -1,6 +1,6 @@
 ---
 // Site footer (I-06): name, year and the contact links Filipe gave in I-06,
-// with the if/fi moment of I-30.
+// with the if/fi moment of I-30 as the brand line on its own row (HUB-56).
 import IfFi from './IfFi.astro';
 import { type Lang } from '../lib/lang';
 import { CONTACT } from '../lib/site';
@@ -22,20 +22,22 @@ const cv = cvAvailable(join(process.cwd(), 'public', CV_PATH)) ? withBase(cvPath
 
 <footer class="site-footer">
   <div class="inner">
-    <p>© {year} Filipe Oliveira</p>
     <IfFi />
-    <nav aria-label={t.contact}>
-      <ul>
-        <li><a href={`mailto:${CONTACT.email}`}>{t.email}</a></li>
-        <li><a href={CONTACT.linkedin} rel="me">LinkedIn</a></li>
-        <li><a href={CONTACT.github} rel="me">GitHub</a></li>
-        {cv && (
-          <li>
-            <a href={cv} type="application/pdf">{t.cv}<span class="visually-hidden"> {t.cvFormat}</span></a>
-          </li>
-        )}
-      </ul>
-    </nav>
+    <div class="meta">
+      <p>© {year} Filipe Oliveira</p>
+      <nav aria-label={t.contact}>
+        <ul>
+          <li><a href={`mailto:${CONTACT.email}`}>{t.email}</a></li>
+          <li><a href={CONTACT.linkedin} rel="me">LinkedIn</a></li>
+          <li><a href={CONTACT.github} rel="me">GitHub</a></li>
+          {cv && (
+            <li>
+              <a href={cv} type="application/pdf">{t.cv}<span class="visually-hidden"> {t.cvFormat}</span></a>
+            </li>
+          )}
+        </ul>
+      </nav>
+    </div>
   </div>
 </footer>
 
@@ -46,15 +48,25 @@ const cv = cvAvailable(join(process.cwd(), 'public', CV_PATH)) ? withBase(cvPath
     color: var(--color-text-muted);
     font-size: var(--text-sm);
   }
+  /* The brand line (mark and slogan) on its own row above a divider, so it
+     reads as one deliberate line and not as a fragment between the name and
+     the links (HUB-56). */
   .inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: var(--space-5) var(--space-4);
+  }
+  .inner > :global(.iffi) {
+    padding-bottom: var(--space-4);
+    border-bottom: var(--border-width) solid var(--color-surface-strong);
+  }
+  .meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-3) var(--space-5);
-    max-width: var(--page-max);
-    margin: 0 auto;
-    padding: var(--space-5) var(--space-4);
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-3);
   }
   p {
     margin: 0;
