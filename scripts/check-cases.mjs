@@ -48,7 +48,11 @@ export function duplicateIds(html) {
 export function checkCasePage(html, { lang, slug, file }) {
   const errors = [];
   const found = h2Texts(html).join('\n');
-  const variant = Object.entries(expectedSections(lang)).find(([, list]) => list.join('\n') === found)?.[0];
+  // A short case shows its links section only when it has a link (I-32, HUB-30).
+  const lists = Object.entries(expectedSections(lang)).flatMap(([name, list]) =>
+    name === 'short' ? [[name, list], [name, list.slice(0, -1)]] : [[name, list]],
+  );
+  const variant = lists.find(([, list]) => list.join('\n') === found)?.[0];
   if (!variant) errors.push(`${file}: sections ${JSON.stringify(h2Texts(html))} match no variant`);
   const figures = diagrams(html);
   const min = Math.max(MIN_DIAGRAMS[variant ?? 'short'], MIN_BY_SLUG[slug] ?? 0);

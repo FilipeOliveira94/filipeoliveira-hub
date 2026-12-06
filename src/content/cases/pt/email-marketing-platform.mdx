@@ -1,0 +1,51 @@
+---
+# Fontes de cada afirmação e número: docs/case-sources/email-marketing-platform.md.
+# Detalhe do cliente fica de fora (HUB-30): sem nomes de empresa, tabelas ou fontes.
+title: Lakehouse de perfilamento de clientes para uma plataforma de e-mail marketing
+summary: Na Stack Tecnologias, construí um lakehouse na AWS que junta 5.000+ tabelas MySQL de mesmo formato, mais dados do MongoDB e do Kafka, em perfis de clientes que antes não era possível montar, e reduzi o volume escaneado por consulta de 3 GB para 150 MB em média.
+variant: short
+date: 2026-12-06
+role: Engenheiro líder na Stack Tecnologias, quase sempre sozinho, junto com o time de produto do cliente
+stack: [AWS DMS, Amazon MSK Connect, Amazon S3, Amazon EMR, Apache Spark, Delta Lake, Amazon Athena, AWS Step Functions, MySQL, MongoDB, Kafka]
+metrics:
+  - value: 5.000+
+    label: tabelas MySQL juntadas em um só modelo
+    source: CV
+  - value: 1 mi
+    label: eventos Kafka por dia, em streaming
+    source: CV (página de projetos)
+  - value: 3 GB → 150 MB
+    label: volume médio escaneado por consulta no Athena, depois do particionamento por cliente
+    source: "Resposta do Filipe, thread da HUB-30 (2026-12-06)"
+---
+
+import Diagram from '../../../components/Diagram.astro';
+
+## Contexto e problema
+
+Os dados para o perfilamento de clientes estavam espalhados em mais de 5.000 tabelas MySQL com os mesmos dados, que precisavam ser juntadas antes que qualquer perfilamento fosse possível. Outras fontes, no MongoDB e no Kafka, também tinham dados para a análise e ainda não eram usadas.
+
+Construí quase tudo sozinho, junto com o time de produto do cliente. Fiz toda a infraestrutura AWS do projeto, menos a rede, que o cliente já tinha: os recursos AWS, o código PySpark no EMR, a configuração do DMS e do MSK Connect, e a configuração do Athena.
+
+## Arquitetura
+
+O DMS replica em batch as tabelas MySQL e MongoDB para uma zona de landing no S3, e o MSK Connect manda para lá os eventos do Kafka, cerca de 1 milhão por dia. O Spark no EMR grava uma Bronze só de append. A Silver, em Delta, une as tabelas de mesma estrutura em tabelas combinadas. A Gold, também em Delta, guarda as views agregadas e a tabela final de perfis, particionada por cliente. O Athena serve os dados. O Step Functions orquestra a execução diária e manda alertas no Slack.
+
+<Diagram
+  name="email-marketing-platform-architecture-pt"
+  title="Arquitetura"
+  description="Do MySQL, MongoDB e Kafka até o Athena, passando por um lakehouse medalhão no S3 montado pelo Spark no EMR."
+  summary={'O DMS replica em batch 5.000+ tabelas MySQL e as tabelas do MongoDB para a Landing no S3, e o MSK Connect manda para lá os eventos do Kafka. O Spark no EMR grava uma Bronze só de append, une na Silver as tabelas de mesma estrutura e monta na Gold as views agregadas e os perfis de clientes, em Delta e particionados por chave de cliente. O Athena serve a Gold. O Step Functions orquestra a execução, com alertas no Slack.'}
+/>
+
+### Decisões
+
+- **Step Functions na orquestração.** Muito barato para um processo que roda uma vez por dia, e o resto da stack já estava na AWS.
+- **Athena para servir os dados.** Barato, e pago por consulta. O uso cresceu ao longo dos meses e provavelmente ainda é baixo o bastante para não valer a pena um data warehouse.
+- **Particionamento por chave de cliente.** Os dados tinham skew: consultas de clientes menores liam gigabytes que eram do maior cliente.
+
+## Resultados
+
+- **Os perfis de clientes passaram a existir.** Antes, o perfilamento não era possível nas tabelas espalhadas; agora a Gold tem um perfil para cada cliente.
+- **Volume escaneado por consulta de 3 GB para 150 MB em média**, segundo o Athena, antes e depois do particionamento por chave de cliente.
+- **5.000+ tabelas MySQL** juntadas, mais cerca de 1 milhão de eventos Kafka por dia.

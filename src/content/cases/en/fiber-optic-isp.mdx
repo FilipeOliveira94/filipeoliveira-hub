@@ -1,0 +1,51 @@
+---
+# Sources of every claim and number: docs/case-sources/fiber-optic-isp.md.
+# Client detail stays out (HUB-30): no company, table or source names.
+title: Databricks migration for a fiber-optic ISP
+summary: At Stack Tecnologias, I turned a Databricks migration into templated pipelines for each business area, and the daily batch went from 26 hours to 6, for data the operational areas need at 9 AM every day.
+variant: short
+date: 2026-12-06
+role: Data Engineer at Stack Tecnologias, in a small team that had already done the initial migration
+stack: [Databricks, Unity Catalog, Databricks SQL, PySpark, dbt, Apache Airflow, Databricks Jobs, SQL Server, Amazon SQS]
+metrics:
+  - value: 26h → 6h
+    label: daily batch, end to end (-77%)
+    source: "CV; how it was measured: Filipe's answer, HUB-30 thread (2026-12-06)"
+  - value: 50+
+    label: Airflow DAGs migrated
+    source: CV
+  - value: 200+
+    label: tables served to 3 teams through Databricks SQL
+    source: CV
+---
+
+import Diagram from '../../../components/Diagram.astro';
+
+## Context and problem
+
+The client's operational areas ran on metrics built from several sources, the main one a SQL Server database. One SSIS pipeline extracted that data, transformed it and merged it for each area, and it took more than 26 hours, while the data was needed at 9 AM every day. The database system could not process data at that scale, so the processes that depended on it were failing and being retired.
+
+I joined after the initial migration to Databricks, in a small team. I consolidated the main pipeline files (ingestion, the Airflow DAGs, and the dbt models and macros) into templates, then used them to build the equivalent pipeline for each area, orchestrating end to end what each source and report needed.
+
+## Architecture
+
+Batch sources (10+ SQL Server databases, HTTP APIs and CSV files) go through an ingestion of 100+ tables in parallel into a landing zone. Events from an SQS queue, 6 million a day, are read by PySpark streaming consumers. From landing, data is copied into an append-only Bronze, next to tables that track the windows each load covered. dbt builds Silver as views and Gold as materialized tables. Unity Catalog is the catalog of the whole lakehouse, and Databricks SQL serves it. Airflow and Databricks Jobs orchestrate the runs and send alerts to Teams.
+
+<Diagram
+  name="fiber-optic-isp-architecture-en"
+  title="Architecture"
+  description="From batch and streaming sources to Databricks SQL, through a medallion lakehouse under Unity Catalog."
+  summary={'Batch sources (SQL Server databases, HTTP APIs and CSV files) go through a parallel ingestion of 100+ tables into Landing; events from an SQS queue are read by PySpark streaming consumers. Landing is copied into an append-only Bronze, with tables that track each loaded window. dbt builds Silver as views and Gold as tables, and Databricks SQL serves Gold to 3 teams. Everything sits under Unity Catalog. Airflow and Databricks Jobs orchestrate the ingestion and the lakehouse, with alerts in Teams.'}
+/>
+
+### Decisions
+
+- **Window tracking in Bronze.** Many of the problems came from missing windows: a subset of sources was not yet updated in SQL Server on the day of ingestion. Bronze only appends, and the tracking tables record which windows each load covered, so a missing window shows up.
+- **Large clusters first, then right-sized ones.** The first versions ran on large general-purpose clusters, because the data was already large. Then the cost work: job clusters, smaller clusters that stop and start, and spot instances with at least one on-demand node, so losing spot capacity does not crash the whole job.
+- **Cleanup rules per table.** OPTIMIZE and VACUUM jobs clean most tables on rules set per table; the tables that need long-term auditability keep their history.
+
+## Results
+
+- **Daily batch from 26 hours to 6 (-77%).** Before: the total job time in SSIS. After: the combined time of the Airflow DAGs, from the start of the first ingestion job to the end of the last Gold job. This is the one before-and-after measurement of the project.
+- **50+ Airflow DAGs** migrated to Databricks.
+- **200+ tables** served to 3 teams through Databricks SQL.

@@ -4,14 +4,14 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 
 | Project | Current |
 | --- | --- |
-| Last updated | 2026-12-04 (America/Sao_Paulo). CV PDF in PT and EN on the hero and footer (HUB-55, D-031); home storytelling (HUB-54) |
+| Last updated | 2026-12-06 (America/Sao_Paulo). Two short professional cases (HUB-30) |
 
 ## Now
 
 - **Open milestones:** [v0.3.0 Portfolio ready to share](https://github.com/FilipeOliveira94/filipeoliveira-hub/milestone/1) (current), [v0.4.0 Found and measured](https://github.com/FilipeOliveira94/filipeoliveira-hub/milestone/2).
-- **Live:** `https://filipeoliveira-hub.com.br` (PT at the root, EN under `/en/`), deployed from `main` by `deploy.yml`: the home page with the hero, the photos, the years in data and in data engineering (D-030), the experience with its CV details, the case highlight and the skills by relevance; the CV PDF in PT and EN, linked from the hero and the footer (D-031); the projects page; the cases index with the open-data-platform case. Every page is `noindex` until [HUB-31](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/31).
+- **Live:** `https://filipeoliveira-hub.com.br` (PT at the root, EN under `/en/`), deployed from `main` by `deploy.yml`: the home page with the hero, the photos, the years in data and in data engineering (D-030), the experience with its CV details, the case highlight and the skills by relevance; the CV PDF in PT and EN, linked from the hero and the footer (D-031); the projects page; the cases index with the open-data-platform case and two short professional cases (Databricks migration, customer-profiling lakehouse). Every page is `noindex` until [HUB-31](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/31).
 - **In progress:** none.
-- **Next:** [HUB-30](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/30) (short professional cases, waiting on Filipe's answers), then [HUB-31](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/31) (MVP release).
+- **Next:** [HUB-31](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/31) (MVP release).
 
 ## Health
 
@@ -23,7 +23,6 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 
 ## Waiting on Filipe
 
-- [HUB-30](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/30): which two or three engagements, and what each employer allows.
 - [HUB-34](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/34): links and material for the A Conta and PedsLetter cases.
 - [HUB-51](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/51): reconnect the Data Studio source of the Course Sales and IT Management dashboards.
 - [PR #26](https://github.com/FilipeOliveira94/filipeoliveira-hub/pull/26): close it unmerged; its evidence is now in `docs/history/status-log.md`.
