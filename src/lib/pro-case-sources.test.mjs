@@ -59,6 +59,9 @@ test('the projects page drops the client figures Filipe ruled out (HUB-30)', () 
   const yaml = read('../content/projects.yaml');
   const entry = yaml.slice(yaml.indexOf('- id: email-marketing-platform'), yaml.indexOf('- id: construction-company'));
   assert.ok(entry.length > 0);
-  assert.doesNotMatch(entry, /100 ?mi|100M|70%/);
+  // Only the 1M events/day stream may carry a million figure, and no share at all.
+  const millions = [...entry.matchAll(/(\d[\d.,]*)\s?(?:M|mi)\b/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(millions)], ['1']);
+  assert.doesNotMatch(entry, /%/);
   assert.doesNotMatch(yaml, /5 mi eventos|5M events/);
 });
