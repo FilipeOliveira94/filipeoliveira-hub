@@ -141,7 +141,11 @@
 # and description is the CV's. The EN titles, the months and the order come
 # from Filipe's LinkedIn projects (screenshots in the I-15 thread, 2026-11-29);
 # the PT titles are their translation (I-18 review). A published case study
-# whose file is named after a project id is linked from its card.
+# whose file is named after a project id is linked from its card. HUB-30
+# (Filipe's answer in its thread, 2026-12-06): the SQS stream of
+# fiber-optic-isp is 6M events/day, not the 5M first written here (the CV's
+# "6M+" is that stream), and email-marketing-platform drops its client figures
+# (record count, skew share), which the client does not allow.
 
 - id: b2b-marketing-platform
   title: { pt: 'Plataforma de dados de marketing B2B', en: 'B2B marketing data platform' }
@@ -179,11 +183,11 @@
   description:
     pt: >-
       Processamento diário de 26h para 6h (-77%) migrando 50+ DAGs para Databricks: SQL Server (10+
-      bancos) em batch e SQS em streaming (5 mi eventos/dia), PySpark na bronze, dbt na silver/gold,
+      bancos) em batch e SQS em streaming (6 mi eventos/dia), PySpark na bronze, dbt na silver/gold,
       job clusters otimizados, Unity Catalog e Databricks SQL com 200+ tabelas para 3 times.
     en: >-
       Cut the daily batch from 26h to 6h (-77%) by migrating 50+ DAGs to Databricks: SQL Server (10+
-      databases) in batch and SQS streaming (5M events/day), PySpark for bronze, dbt for silver/gold,
+      databases) in batch and SQS streaming (6M events/day), PySpark for bronze, dbt for silver/gold,
       right-sized job clusters, Unity Catalog and Databricks SQL serving 200+ tables to 3 teams.
   descriptionSource: cv
   image: ../assets/projects/fiber-optic-isp.webp
@@ -221,11 +225,11 @@
     pt: >-
       Lakehouse de perfilamento de clientes: 5.000+ tabelas MySQL e MongoDB via DMS e streaming Kafka
       Connect (1 mi eventos/dia), PySpark no EMR em camadas medalhão com tratamento de skew severo
-      (~70% dos dados) e Athena com 100 mi registros na tabela principal.
+      e Athena.
     en: >-
       Customer-profiling lakehouse: 5,000+ MySQL and MongoDB tables via DMS plus Kafka Connect
-      streaming (1M events/day), PySpark on EMR in medallion layers handling severe skew (~70% of
-      data), and Athena with 100M records in the main table.
+      streaming (1M events/day), PySpark on EMR in medallion layers handling severe skew,
+      and Athena.
   descriptionSource: cv
   image: ../assets/projects/email-marketing-platform.webp
 

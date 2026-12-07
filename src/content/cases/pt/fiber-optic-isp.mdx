@@ -1,0 +1,51 @@
+---
+# Fontes de cada afirmação e número: docs/case-sources/fiber-optic-isp.md.
+# Detalhe do cliente fica de fora (HUB-30): sem nomes de empresa, tabelas ou fontes.
+title: Migração para Databricks em um provedor de fibra óptica
+summary: Na Stack Tecnologias, transformei uma migração para Databricks em pipelines padronizados para cada área de negócio, e o processamento diário caiu de 26 horas para 6, para dados que as áreas operacionais precisam às 9h todos os dias.
+variant: short
+date: 2026-12-06
+role: Engenheiro de Dados na Stack Tecnologias, em um time pequeno que já tinha feito a migração inicial
+stack: [Databricks, Unity Catalog, Databricks SQL, PySpark, dbt, Apache Airflow, Databricks Jobs, SQL Server, Amazon SQS]
+metrics:
+  - value: 26h → 6h
+    label: processamento diário, de ponta a ponta (-77%)
+    source: "CV; como foi medido: resposta do Filipe, thread da HUB-30 (2026-12-06)"
+  - value: 50+
+    label: DAGs do Airflow migrados
+    source: CV
+  - value: 200+
+    label: tabelas servidas a 3 times pelo Databricks SQL
+    source: CV
+---
+
+import Diagram from '../../../components/Diagram.astro';
+
+## Contexto e problema
+
+As áreas operacionais do cliente dependiam de métricas montadas a partir de várias fontes, a principal delas um banco SQL Server. Um processamento em SQL Server, na mesma máquina do banco, extraía esses dados, transformava e juntava para cada área, e levava mais de 26 horas, enquanto os dados eram necessários às 9h todos os dias. O banco não dava conta de processar dados nessa escala, então os processos que dependiam dele estavam falhando e sendo descontinuados.
+
+Entrei depois da migração inicial para o Databricks, em um time pequeno. Consolidei os arquivos principais do pipeline (ingestão, os DAGs do Airflow e os modelos e macros do dbt) em templates, e usei esses templates para construir o pipeline equivalente de cada área, orquestrando de ponta a ponta o que cada fonte e cada relatório precisavam.
+
+## Arquitetura
+
+As fontes batch (10+ bancos SQL Server, APIs HTTP e arquivos CSV) passam por uma ingestão de 100+ tabelas em paralelo até uma zona de landing. Os eventos de uma fila SQS, 6 milhões por dia, são lidos por consumidores de PySpark streaming. Da landing, os dados são copiados para uma Bronze só de append, ao lado de tabelas que registram as janelas que cada carga cobriu. O dbt monta a Silver como views e a Gold como tabelas materializadas. O Unity Catalog é o catálogo do lakehouse inteiro, e o Databricks SQL o serve. Airflow e Databricks Jobs orquestram as execuções e mandam alertas no Teams.
+
+<Diagram
+  name="fiber-optic-isp-architecture-pt"
+  title="Arquitetura"
+  description="Das fontes batch e streaming até o Databricks SQL, passando por um lakehouse medalhão sob o Unity Catalog."
+  summary={'Fontes batch (bancos SQL Server, APIs HTTP e arquivos CSV) passam por uma ingestão paralela de 100+ tabelas até a Landing; os eventos de uma fila SQS são lidos por consumidores de PySpark streaming. A Landing é copiada para uma Bronze só de append, com tabelas que registram cada janela carregada. O dbt monta a Silver como views e a Gold como tabelas, e o Databricks SQL serve a Gold a 3 times. Tudo fica sob o Unity Catalog. Airflow e Databricks Jobs orquestram a ingestão e o lakehouse, com alertas no Teams.'}
+/>
+
+### Decisões
+
+- **Controle de janelas na Bronze.** Boa parte dos problemas vinha de janelas faltando: um subconjunto das fontes ainda não estava atualizado no SQL Server no dia da ingestão. A Bronze só recebe append, e as tabelas de controle registram quais janelas cada carga cobriu, então uma janela faltando aparece.
+- **Clusters grandes primeiro, depois do tamanho certo.** As primeiras versões rodaram em clusters grandes de uso geral, porque os dados já eram grandes. Depois veio o trabalho de custo: job clusters, clusters menores que ligam e desligam, e instâncias spot com pelo menos um nó on-demand, para que perder capacidade spot não derrube o job inteiro.
+- **Regras de limpeza por tabela.** Jobs de OPTIMIZE e VACUUM limpam a maior parte das tabelas com regras definidas por tabela; as tabelas que precisam de auditoria de longo prazo mantêm o histórico.
+
+## Resultados
+
+- **Processamento diário de 26 horas para 6 (-77%).** Antes: o tempo total do processamento no SQL Server. Depois: o tempo combinado dos DAGs do Airflow, do início do primeiro job de ingestão ao fim do último job da Gold. É a única medição de antes e depois do projeto.
+- **50+ DAGs do Airflow** migrados para o Databricks.
+- **200+ tabelas** servidas a 3 times pelo Databricks SQL.

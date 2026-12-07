@@ -58,10 +58,13 @@ const linkLabel = { repo: t.linkRepo, report: t.linkReport, live: t.linkLive };
                 <li>
                   <span class="value">{m.value}</span>
                   <span class="label">{m.label}</span>
-                  <span class="source">
-                    {t.caseSource}:{' '}
-                    {/^https?:\/\//.test(m.source) ? <a href={m.source}>{sourceLabel(m.source)}</a> : m.source}
-                  </span>
+                  {/* A link the reader can follow is shown; a CV or answer source stays in
+                      the frontmatter and docs/case-sources/ only (HUB-30, Filipe's feedback). */}
+                  {/^https?:\/\//.test(m.source) && (
+                    <span class="source">
+                      {t.caseSource}: <a href={m.source}>{sourceLabel(m.source)}</a>
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

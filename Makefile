@@ -76,8 +76,9 @@ case-sample: ## Builds the draft sample case study into dist-drafts/ and checks 
 odp-sources: ## Checks that every open-data-platform file the case cites exists at the pinned commit (ODP_DIR, I-14)
 	ODP_DIR=$(ODP_DIR) node scripts/check-odp-sources.mjs
 
-diagrams: ## Regenerates the open-data-platform case diagrams into src/assets/diagrams/odp-* (I-14)
+diagrams: ## Regenerates the case diagrams into src/assets/diagrams/ (I-14, HUB-30)
 	node scripts/diagrams/odp-case.mjs
+	node scripts/diagrams/pro-cases.mjs
 
 docs-lint: ## Checks the Markdown tables (no empty header)
 	python3 scripts/check_markdown_tables.py

@@ -27,6 +27,15 @@ test('the short variant needs one diagram', () => {
   assert.deepEqual(checkCasePage(html, { lang: 'pt-BR', slug: 'y', file: 'cases/y/index.html' }), []);
 });
 
+test('a short case without links has no links section; a full one must have it', () => {
+  const [first, ...rest] = expectedSections('en').short;
+  const html = h2s([first]) + figure('a') + h2s(rest.slice(0, -1)).replaceAll('id="s', 'id="r');
+  assert.deepEqual(checkCasePage(html, { lang: 'en', slug: 'y', file: 'f' }), []);
+  const full = expectedSections('en').full;
+  const noLinks = h2s(full.slice(0, -1)) + figure('a') + figure('b');
+  assert.match(checkCasePage(noLinks, { lang: 'en', slug: 'x', file: 'f' })[0], /match no variant/);
+});
+
 test('open-data-platform needs four diagrams', () => {
   const html = fullPage('en', [figure('a'), figure('b'), figure('c')]);
   const errors = checkCasePage(html, { lang: 'en', slug: 'open-data-platform', file: 'f' });

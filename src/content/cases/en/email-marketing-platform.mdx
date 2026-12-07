@@ -1,0 +1,51 @@
+---
+# Sources of every claim and number: docs/case-sources/email-marketing-platform.md.
+# Client detail stays out (HUB-30): no company, table or source names.
+title: Customer-profiling lakehouse for an email marketing platform
+summary: At Stack Tecnologias, I built an AWS lakehouse that combines 5,000+ MySQL tables of the same shape, plus MongoDB and Kafka data, into customer profiles that could not be built before, and cut the data scanned per query from 3 GB to 150 MB on average.
+variant: short
+date: 2026-12-06
+role: Engineer at Stack Tecnologias, with a Stack product owner and an internal product owner at the client
+stack: [AWS DMS, Amazon MSK Connect, Amazon S3, Amazon EMR, Apache Spark, Delta Lake, Amazon Athena, AWS Step Functions, MySQL, MongoDB, Kafka]
+metrics:
+  - value: 5,000+
+    label: MySQL tables combined into one model
+    source: CV
+  - value: 1M
+    label: Kafka events a day, streamed
+    source: CV (projects page)
+  - value: 3 GB → 150 MB
+    label: average data scanned per Athena query, after partitioning by customer
+    source: "Filipe's answer, HUB-30 thread (2026-12-06)"
+---
+
+import Diagram from '../../../components/Diagram.astro';
+
+## Context and problem
+
+The data for customer profiling was split across more than 5,000 MySQL tables holding the same data, which had to be combined before any profiling was possible. Other sources, in MongoDB and Kafka, also had data for the analysis and were not used yet.
+
+I worked with a Stack product owner and an internal product owner at the client. I did the AWS infrastructure of the project except the networking, which the client already had: the AWS resources, the PySpark code on EMR, the DMS and MSK Connect configuration, and the Athena setup.
+
+## Architecture
+
+DMS replicates the MySQL and MongoDB tables in batch into a landing zone on S3, and MSK Connect streams the Kafka events there, about 1 million a day. Spark on EMR writes an append-only Bronze. Silver, on Delta, unions the tables that share a structure into combined tables. Gold, also on Delta, holds the aggregated views and the final profiles table, partitioned by customer. Athena serves it. Step Functions orchestrates the daily run and sends alerts to Slack.
+
+<Diagram
+  name="email-marketing-platform-architecture-en"
+  title="Architecture"
+  description="From MySQL, MongoDB and Kafka to Athena, through a medallion lakehouse on S3 built by Spark on EMR."
+  summary={'DMS replicates 5,000+ MySQL tables and the MongoDB tables in batch into Landing on S3, and MSK Connect streams the Kafka events there. Spark on EMR writes an append-only Bronze, unions the tables of the same structure in Silver, and builds the aggregated views and customer profiles in Gold, on Delta and partitioned by customer key. Athena serves Gold. Step Functions orchestrates the run, with alerts in Slack.'}
+/>
+
+### Decisions
+
+- **Step Functions for orchestration.** Very cheap for a process that runs once a day, and the rest of the stack was already on AWS.
+- **Athena for serving.** Cheap, and paid per query. Usage grew over the months and is probably still low enough that a data warehouse is not worth it.
+- **Partitioning by customer key.** The data was skewed: queries from smaller customers were reading gigabytes that belonged to the biggest one.
+
+## Results
+
+- **Customer profiles now exist.** Before, profiling was not possible on the scattered tables; Gold now holds a profile for each customer.
+- **Data scanned per query from 3 GB to 150 MB on average**, as Athena reports it, before and after partitioning by customer key.
+- **5,000+ MySQL tables** combined, plus about 1 million Kafka events a day.
