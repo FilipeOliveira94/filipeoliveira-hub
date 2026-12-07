@@ -6,8 +6,8 @@ import { joinBase } from './paths.ts';
 
 export const SITE_NAME = 'Filipe Oliveira';
 
-/** Every page is noindex until the release; I-18 sets this to true. */
-export const RELEASED = false;
+/** The site is released (HUB-31): every page outside NOINDEX_PATHS may be indexed. */
+export const RELEASED = true;
 
 /**
  * Pages that stay out of search for good: the I-05 brand and component sample
