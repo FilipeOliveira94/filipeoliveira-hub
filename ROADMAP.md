@@ -14,16 +14,6 @@ Attributes only. Scope and acceptance live in each GitHub issue; order lives in 
 | projects-gallery | [HUB-49](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/49) | [docs/epics/projects-gallery.md](docs/epics/projects-gallery.md) |
 | profile | [HUB-50](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/50) | [docs/epics/profile.md](docs/epics/profile.md) |
 
-## v0.3.0 Portfolio ready to share
-
-Value: a visitor can read the open-data-platform case, the professional cases and the projects in PT and EN, on a site that is indexed and reviewed.
-
-| ID | Title | Epic | Type | Milestone | Expected/Seen Risk | Expected/Seen Size | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [HUB-29](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/29) | open-data-platform case study | project-cases | planned | v0.3.0 Portfolio ready to share | Hi/- | Lg/- | Delivered |
-| [HUB-30](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/30) | Short professional case studies | professional-cases | planned | v0.3.0 Portfolio ready to share | Hi/- | Md/- | Planned |
-| [HUB-31](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/31) | MVP release | site-quality | visibility | v0.3.0 Portfolio ready to share | Hi/- | Sm/- | Planned |
-
 ## v0.4.0 Found and measured
 
 Value: the site shows up in search and in link previews, visits and outbound clicks are measured, and the old portfolio no longer competes with it.
@@ -55,6 +45,27 @@ Unscheduled work, no milestone, by type.
 | [HUB-35](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/35) | Blog with RSS | blog | planned | - | Lo/- | Md/- | Planned |
 | [HUB-52](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/52) | Add the Microsoft Fabric certification once issued | profile | planned | - | Lo/- | Sm/- | Planned |
 
+### Optimizations
+
+| ID | Title | Epic | Type | Milestone | Expected/Seen Risk | Expected/Seen Size | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [HUB-61](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/61) | Font-swap layout shift on the cases index | site-quality | optimization | - | Lo/- | Sm/- | Planned |
+
 ## Delivered
 
-No closed milestone holds issues: the work delivered before the migration (phases 0 to 2, `I-01` to `I-31`) was built through PRs with no GitHub issue. It is in [`docs/history/ROADMAP-phases.md`](docs/history/ROADMAP-phases.md) and in [`CHANGELOG.md`](CHANGELOG.md) (`v0.1.0`, `v0.2.0`).
+### v0.3.0 Portfolio ready to share
+
+Value: a visitor can read the open-data-platform case, the professional cases and the projects in PT and EN, on a site that is indexed and reviewed. Release notes in [`CHANGELOG.md`](CHANGELOG.md). HUB-29 predates the change ledger, so its seen halves stay empty.
+
+| ID | Title | Epic | Type | Milestone | Expected/Seen Risk | Expected/Seen Size | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [HUB-29](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/29) | open-data-platform case study | project-cases | planned | v0.3.0 Portfolio ready to share | Hi/- | Lg/- | Delivered |
+| [HUB-30](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/30) | Short professional case studies | professional-cases | planned | v0.3.0 Portfolio ready to share | Hi/Hi | Md/Md | Delivered |
+| [HUB-31](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/31) | MVP release | site-quality | visibility | v0.3.0 Portfolio ready to share | Hi/Hi | Sm/Sm | Delivered |
+| [HUB-54](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/54) | Home storytelling: experience impact, career years, case first, skills by relevance | profile | user-requested | v0.3.0 Portfolio ready to share | Hi/Hi | Md/Md | Delivered |
+| [HUB-55](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/55) | CV PDF on the site | profile | user-requested | v0.3.0 Portfolio ready to share | Hi/Hi | Sm/Sm | Delivered |
+| [HUB-56](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/56) | Hero language switcher overlap and footer slogan on mobile | site-quality | fix | v0.3.0 Portfolio ready to share | Lo/Lo | Sm/Sm | Delivered |
+
+### Before the migration
+
+The work delivered before the migration (phases 0 to 2, `I-01` to `I-31`) was built through PRs with no GitHub issue. It is in [`docs/history/ROADMAP-phases.md`](docs/history/ROADMAP-phases.md) and in [`CHANGELOG.md`](CHANGELOG.md) (`v0.1.0`, `v0.2.0`).

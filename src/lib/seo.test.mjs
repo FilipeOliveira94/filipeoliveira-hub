@@ -22,9 +22,9 @@ test('the brand sample stays noindex in both languages, with or without a traili
   assert.equal(robotsContent('/brand/'), 'noindex, nofollow');
 });
 
-test('every page is noindex until the release (I-18)', () => {
-  assert.equal(RELEASED, false);
-  assert.equal(robotsContent('/'), 'noindex, nofollow');
+test('after the release (HUB-31) every other page may be indexed', () => {
+  assert.equal(RELEASED, true);
+  for (const p of ['/', '/en/', '/projetos/', '/en/projects/', '/cases/open-data-platform/']) assert.equal(robotsContent(p), null, p);
 });
 
 test('Open Graph locales', () => {

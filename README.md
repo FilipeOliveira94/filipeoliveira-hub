@@ -2,7 +2,7 @@
 
 Site of Filipe Oliveira, Data & Software Engineer. It brings together case studies with architecture diagrams, current and earlier projects and an experience summary, in Portuguese and English.
 
-> The site is live and `noindex` until the MVP release (HUB-31). It is published from `main` to GitHub Pages by `.github/workflows/deploy.yml`.
+> The site is live and indexable since the MVP release (HUB-31). It is published from `main` to GitHub Pages by `.github/workflows/deploy.yml`.
 
 ---
 
@@ -71,7 +71,7 @@ make clean     # removes dist/, .astro/ and .lighthouseci/
 
 `SITE_URL` and `BASE_PATH` set Astro's `site` and `base`. Locally both may be left unset. In CI they come from `actions/configure-pages`. Every internal link and asset goes through `withBase` in `src/lib/paths.ts`; a link written without it fails `make links` under `BASE_PATH=/filipeoliveira-hub`.
 
-`make axe` and `make lighthouse` need Chrome. The Makefile uses the newest Playwright Chromium in `~/.cache/ms-playwright` when there is one; otherwise set `CHROME_PATH` or install Google Chrome. In CI, accessibility, best practices or SEO below 95 fail the PR and the performance score is reported in the job summary (D-014). The site is `noindex` until the release, so the Lighthouse `is-crawlable` audit is skipped until I-18.
+`make axe` and `make lighthouse` need Chrome. The Makefile uses the newest Playwright Chromium in `~/.cache/ms-playwright` when there is one; otherwise set `CHROME_PATH` or install Google Chrome. In CI, accessibility, best practices or SEO below 95 fail the PR and the performance score is reported in the job summary (D-014). The SEO score includes the `is-crawlable` audit, so a `noindex` left on a page fails it; the brand sample pages, which stay `noindex` for good, are held to accessibility and best practices only.
 
 The private assets (D-021) are fetched into `.assets/` only by CI, with the `ASSETS_DEPLOY_KEY` secret. The build passes without them.
 
