@@ -23,7 +23,7 @@ import Diagram from '../../../components/Diagram.astro';
 
 ## Context and problem
 
-The client's operational areas ran on metrics built from several sources, the main one a SQL Server database. One SSIS pipeline extracted that data, transformed it and merged it for each area, and it took more than 26 hours, while the data was needed at 9 AM every day. The database system could not process data at that scale, so the processes that depended on it were failing and being retired.
+The client's operational areas ran on metrics built from several sources, the main one a SQL Server database. SQL Server processing on the same host machine extracted that data, transformed it and merged it for each area, and it took more than 26 hours, while the data was needed at 9 AM every day. The database system could not process data at that scale, so the processes that depended on it were failing and being retired.
 
 I joined after the initial migration to Databricks, in a small team. I consolidated the main pipeline files (ingestion, the Airflow DAGs, and the dbt models and macros) into templates, then used them to build the equivalent pipeline for each area, orchestrating end to end what each source and report needed.
 
@@ -46,6 +46,6 @@ Batch sources (10+ SQL Server databases, HTTP APIs and CSV files) go through an 
 
 ## Results
 
-- **Daily batch from 26 hours to 6 (-77%).** Before: the total job time in SSIS. After: the combined time of the Airflow DAGs, from the start of the first ingestion job to the end of the last Gold job. This is the one before-and-after measurement of the project.
+- **Daily batch from 26 hours to 6 (-77%).** Before: the total processing time in SQL Server. After: the combined time of the Airflow DAGs, from the start of the first ingestion job to the end of the last Gold job. This is the one before-and-after measurement of the project.
 - **50+ Airflow DAGs** migrated to Databricks.
 - **200+ tables** served to 3 teams through Databricks SQL.

@@ -12,7 +12,7 @@ Filipe's rule for this case (HUB-30 thread): no company numbers, only metrics ab
 | --- | --- |
 | Role: Data Engineer at Stack Tecnologias, May 2024 to January 2025 | CV; projects page (`src/content/projects.yaml`) |
 | Joined after the initial migration, in a small team; consolidated ingestion, DAGs and dbt models and macros into templates and built each area's pipeline from them | Filipe's answer |
-| Context: operational areas on metrics from several sources, mainly SQL Server; an SSIS pipeline took over 26 hours for data needed at 9 AM; processes failing and being retired | Filipe's answer |
+| Context: operational areas on metrics from several sources, mainly SQL Server; SQL Server processing on the same host machine took over 26 hours for data needed at 9 AM; processes failing and being retired | Filipe's answer |
 | Sources: SQL Server (10+ databases), APIs, CSV files; SQS read by PySpark streaming consumers into Landing | CV (SQL Server, SQS); Filipe's answer (APIs, CSV, consumers, Landing) |
 | Ingestion of 100+ tables in parallel into Landing; append-only Bronze with window-tracking tables; Silver as dbt views; Gold as dbt tables | Filipe's answer |
 | Unity Catalog for the whole lakehouse; Databricks SQL serving 200+ tables to 3 teams | CV; Filipe's answer |
@@ -23,7 +23,7 @@ Filipe's rule for this case (HUB-30 thread): no company numbers, only metrics ab
 
 | Number | Claim | Source |
 | --- | --- | --- |
-| 26 | hours of the daily batch before (SSIS total job time) | CV; measurement: Filipe's answer |
+| 26 | hours of the daily batch before (total SQL Server processing time) | CV; measurement: Filipe's answer |
 | 6 | hours after (Airflow DAGs from the first ingestion start to the last Gold job end); also the SQS stream, 6M events/day | CV; Filipe's answer (the SQS stream is 6M a day, not the 5M first on the projects page) |
 | 77 | percent cut of the daily batch | CV |
 | 9 | AM, when the data is needed | Filipe's answer |

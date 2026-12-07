@@ -23,7 +23,7 @@ import Diagram from '../../../components/Diagram.astro';
 
 ## Contexto e problema
 
-As áreas operacionais do cliente dependiam de métricas montadas a partir de várias fontes, a principal delas um banco SQL Server. Um pipeline em SSIS extraía esses dados, transformava e juntava para cada área, e levava mais de 26 horas, enquanto os dados eram necessários às 9h todos os dias. O banco não dava conta de processar dados nessa escala, então os processos que dependiam dele estavam falhando e sendo descontinuados.
+As áreas operacionais do cliente dependiam de métricas montadas a partir de várias fontes, a principal delas um banco SQL Server. Um processamento em SQL Server, na mesma máquina do banco, extraía esses dados, transformava e juntava para cada área, e levava mais de 26 horas, enquanto os dados eram necessários às 9h todos os dias. O banco não dava conta de processar dados nessa escala, então os processos que dependiam dele estavam falhando e sendo descontinuados.
 
 Entrei depois da migração inicial para o Databricks, em um time pequeno. Consolidei os arquivos principais do pipeline (ingestão, os DAGs do Airflow e os modelos e macros do dbt) em templates, e usei esses templates para construir o pipeline equivalente de cada área, orquestrando de ponta a ponta o que cada fonte e cada relatório precisavam.
 
@@ -46,6 +46,6 @@ As fontes batch (10+ bancos SQL Server, APIs HTTP e arquivos CSV) passam por uma
 
 ## Resultados
 
-- **Processamento diário de 26 horas para 6 (-77%).** Antes: o tempo total dos jobs no SSIS. Depois: o tempo combinado dos DAGs do Airflow, do início do primeiro job de ingestão ao fim do último job da Gold. É a única medição de antes e depois do projeto.
+- **Processamento diário de 26 horas para 6 (-77%).** Antes: o tempo total do processamento no SQL Server. Depois: o tempo combinado dos DAGs do Airflow, do início do primeiro job de ingestão ao fim do último job da Gold. É a única medição de antes e depois do projeto.
 - **50+ DAGs do Airflow** migrados para o Databricks.
 - **200+ tabelas** servidas a 3 times pelo Databricks SQL.

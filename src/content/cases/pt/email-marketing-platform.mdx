@@ -5,7 +5,7 @@ title: Lakehouse de perfilamento de clientes para uma plataforma de e-mail marke
 summary: Na Stack Tecnologias, construí um lakehouse na AWS que junta 5.000+ tabelas MySQL de mesmo formato, mais dados do MongoDB e do Kafka, em perfis de clientes que antes não era possível montar, e reduzi o volume escaneado por consulta de 3 GB para 150 MB em média.
 variant: short
 date: 2026-12-06
-role: Engenheiro líder na Stack Tecnologias, quase sempre sozinho, junto com o time de produto do cliente
+role: Engenheiro na Stack Tecnologias, com um PO da Stack e um PO interno do cliente
 stack: [AWS DMS, Amazon MSK Connect, Amazon S3, Amazon EMR, Apache Spark, Delta Lake, Amazon Athena, AWS Step Functions, MySQL, MongoDB, Kafka]
 metrics:
   - value: 5.000+
@@ -25,7 +25,7 @@ import Diagram from '../../../components/Diagram.astro';
 
 Os dados para o perfilamento de clientes estavam espalhados em mais de 5.000 tabelas MySQL com os mesmos dados, que precisavam ser juntadas antes que qualquer perfilamento fosse possível. Outras fontes, no MongoDB e no Kafka, também tinham dados para a análise e ainda não eram usadas.
 
-Construí quase tudo sozinho, junto com o time de produto do cliente. Fiz toda a infraestrutura AWS do projeto, menos a rede, que o cliente já tinha: os recursos AWS, o código PySpark no EMR, a configuração do DMS e do MSK Connect, e a configuração do Athena.
+Trabalhei com um PO da Stack e um PO interno do cliente. Fiz a infraestrutura AWS do projeto, menos a rede, que o cliente já tinha: os recursos AWS, o código PySpark no EMR, a configuração do DMS e do MSK Connect, e a configuração do Athena.
 
 ## Arquitetura
 

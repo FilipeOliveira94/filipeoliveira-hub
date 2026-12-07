@@ -5,7 +5,7 @@ title: Customer-profiling lakehouse for an email marketing platform
 summary: At Stack Tecnologias, I built an AWS lakehouse that combines 5,000+ MySQL tables of the same shape, plus MongoDB and Kafka data, into customer profiles that could not be built before, and cut the data scanned per query from 3 GB to 150 MB on average.
 variant: short
 date: 2026-12-06
-role: Lead Engineer at Stack Tecnologias, mostly on my own, alongside the client's product team
+role: Engineer at Stack Tecnologias, with a Stack product owner and an internal product owner at the client
 stack: [AWS DMS, Amazon MSK Connect, Amazon S3, Amazon EMR, Apache Spark, Delta Lake, Amazon Athena, AWS Step Functions, MySQL, MongoDB, Kafka]
 metrics:
   - value: 5,000+
@@ -25,7 +25,7 @@ import Diagram from '../../../components/Diagram.astro';
 
 The data for customer profiling was split across more than 5,000 MySQL tables holding the same data, which had to be combined before any profiling was possible. Other sources, in MongoDB and Kafka, also had data for the analysis and were not used yet.
 
-I built it mostly on my own, alongside the client's product team. I did all the AWS infrastructure of the project except the networking, which the client already had: the AWS resources, the PySpark code on EMR, the DMS and MSK Connect configuration, and the Athena setup.
+I worked with a Stack product owner and an internal product owner at the client. I did the AWS infrastructure of the project except the networking, which the client already had: the AWS resources, the PySpark code on EMR, the DMS and MSK Connect configuration, and the Athena setup.
 
 ## Architecture
 

@@ -10,8 +10,9 @@ Filipe's rule for this case (HUB-30 thread): no company numbers, only metrics ab
 
 | Claim | Source |
 | --- | --- |
-| Role: Lead Engineer at Stack Tecnologias, October 2024 to June 2025 | CV; projects page (`src/content/projects.yaml`) |
-| Mostly solo, alongside the client's product team; all the AWS infrastructure except networking, the PySpark code on EMR, the DMS and MSK Connect configuration and the Athena setup | Filipe's answer |
+| Role: Engineer at Stack Tecnologias, October 2024 to June 2025 (the case drops "Lead" at Filipe's request) | CV; projects page (`src/content/projects.yaml`); Filipe's feedback on PR #60 |
+| Worked with a Stack product owner and an internal product owner at the client | Filipe's feedback on PR #60 |
+| The AWS infrastructure: all the AWS infrastructure except networking, the PySpark code on EMR, the DMS and MSK Connect configuration and the Athena setup | Filipe's answer |
 | Context: 5,000+ MySQL tables with the same data had to be combined before profiling was possible; MongoDB and Kafka data not yet used | CV (5,000+ tables); Filipe's answer |
 | DMS batch replication of MySQL and MongoDB into Landing; MSK Connect streaming of Kafka events, 1M a day | CV; projects page (1M); Filipe's answer (MSK Connect, Landing) |
 | EMR Spark: append-only Bronze; Silver on Delta unions tables of the same structure; Gold on Delta with aggregated views and the profiles table, partitioned by customer key | Filipe's answer |
