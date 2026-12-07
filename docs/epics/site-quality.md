@@ -13,6 +13,7 @@ The checks that a page must pass on accessibility, performance, links and PT/EN 
 - 2026-11-15: the PR runs `astro check`, the build, the link check, axe and Lighthouse CI; `main` publishes (D-015).
 - 2026-11-17: no photo enters the repository; `scripts/check-no-photos.mjs` checks the tracked files and every commit of a PR (D-021, D-027, I-04 PR #9).
 - 2026-12-02: the `pr-text` check enforces the issue and epic links in every PR body (PR #43).
+- 2026-12-07: the site is released (HUB-31): `noindex` stays only on the brand sample, and Lighthouse's SEO gate includes `is-crawlable` on every other page; the brand pages are held to accessibility and best practices.
 
 ## Reports
 
@@ -28,11 +29,11 @@ None yet.
 
 ## Limitations
 
-- The Lighthouse `is-crawlable` audit is skipped while the site is `noindex`; the release removes both.
+- Lighthouse runs with mobile emulation on a local server, once per page; its Core Web Vitals are lab values, not field data. Field data comes with Search Console (HUB-37).
 - The image check guards paths and file contents, not intent.
 - `make domain` reads the live site and is not in CI.
 
 ## Risks
 
-- Removing `noindex` or changing `deploy.yml` (`hi:deploy`).
+- Adding `noindex` to a page, or changing `deploy.yml` (`hi:deploy`).
 - Weakening a check or the photo guard (`hi:agent-ci`, `hi:personal-data`).

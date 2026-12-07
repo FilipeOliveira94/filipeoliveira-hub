@@ -4,14 +4,14 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 
 | Project | Current |
 | --- | --- |
-| Last updated | 2026-12-06 (America/Sao_Paulo). Two short professional cases (HUB-30) |
+| Last updated | 2026-12-07 (America/Sao_Paulo). MVP release: the site is indexable; v0.3.0 delivered (HUB-31) |
 
 ## Now
 
-- **Open milestones:** [v0.3.0 Portfolio ready to share](https://github.com/FilipeOliveira94/filipeoliveira-hub/milestone/1) (current), [v0.4.0 Found and measured](https://github.com/FilipeOliveira94/filipeoliveira-hub/milestone/2).
-- **Live:** `https://filipeoliveira-hub.com.br` (PT at the root, EN under `/en/`), deployed from `main` by `deploy.yml`: the home page with the hero, the photos, the years in data and in data engineering (D-030), the experience with its CV details, the case highlight and the skills by relevance; the CV PDF in PT and EN, linked from the hero and the footer (D-031); the projects page; the cases index with the open-data-platform case and two short professional cases (Databricks migration, customer-profiling lakehouse). Every page is `noindex` until [HUB-31](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/31).
-- **In progress:** none.
-- **Next:** [HUB-31](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/31) (MVP release).
+- **Open milestones:** [v0.4.0 Found and measured](https://github.com/FilipeOliveira94/filipeoliveira-hub/milestone/2) (current). v0.3.0 Portfolio ready to share is delivered ([`CHANGELOG.md`](CHANGELOG.md)).
+- **Live:** `https://filipeoliveira-hub.com.br` (PT at the root, EN under `/en/`), deployed from `main` by `deploy.yml`: the home page with the hero, the photos, the years in data and in data engineering (D-030), the experience with its CV details, the case highlight and the skills by relevance; the CV PDF in PT and EN, linked from the hero and the footer (D-031); the projects page; the cases index with the open-data-platform case and two short professional cases (Databricks migration, customer-profiling lakehouse). Every page but the brand sample is indexable since the release (HUB-31).
+- **In progress:** [HUB-39](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/39) (archive the old portfolio, after the release deploys).
+- **Next:** the rest of v0.4.0: [HUB-37](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/37) (Search Console), [HUB-36](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/36) (analytics), [HUB-38](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/38) (per-page Open Graph image).
 
 ## Health
 
@@ -29,8 +29,8 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 
 ## Known limits
 
-- The Lighthouse `is-crawlable` audit is skipped while the site is `noindex`, so a `noindex` left by mistake is not caught by CI until [HUB-31](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/31) removes both.
+- CLS on the PT cases index measured 0.107 at the release, over the 0.1 budget, from the web font swap ([HUB-61](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/61)). Core Web Vitals so far are Lighthouse lab values; field data comes with HUB-37.
 - `ASSETS_RELEASE_TOKEN` (hero videos) is a fine-grained token with an expiry date; when it expires, the build fails until Filipe renews it (ADR-0001 addendum).
 - The image check guards paths and file contents, not intent: a photo saved in an allowed directory passes it. Review stays the guard there.
 - The repository is public: drafts, and anything written in an issue, are visible even with `draft: true`.
-- A new CV needs a PR that changes its SHA-256 pin in `src/lib/cv.mjs`; until it merges, the build fails on the new file in the assets repository (D-031). The CV PDF can be indexed before HUB-31, since a PDF cannot carry `noindex`.
+- A new CV needs a PR that changes its SHA-256 pin in `src/lib/cv.mjs`; until it merges, the build fails on the new file in the assets repository (D-031).

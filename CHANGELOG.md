@@ -2,6 +2,16 @@
 
 Release notes by milestone, newest first, written when a milestone closes (`AGENTS.md`, "Agent workflow"). The two entries below are history entries for work delivered before the move to the epics framework (2026-12-02); their scope and evidence are in `docs/history/ROADMAP-phases.md` and `docs/history/status-log.md`, under the `I-NN` IDs of that period.
 
+## v0.3.0 Portfolio ready to share
+
+Delivered 2026-12-02 to 2026-12-07.
+
+- The site is released: every page except the brand sample can be indexed by search engines, and Lighthouse now fails a PR when a page carries a `noindex` by mistake (HUB-31). The English texts translated from the CV were reviewed by Filipe before the release.
+- Case studies in PT and EN: the open-data-platform case with its architecture diagrams and a cases index (HUB-29), and two short professional cases, a Databricks migration and a customer-profiling lakehouse, with client details kept out (HUB-30).
+- The home page tells the career story: the impact of each role, the years in data and in data engineering, the case first and the skills by relevance (HUB-54).
+- The CV can be downloaded as a PDF in PT and EN from the hero and the footer, each file pinned to the version Filipe approved (HUB-55).
+- On phones, the hero's language switcher no longer overlaps the header, and the footer brand line fits (HUB-56).
+
 ## v0.2.0 Branded bilingual home page
 
 Delivered 2026-11-26 to 2026-11-30 (phase 1).
