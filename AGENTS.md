@@ -74,6 +74,7 @@ An entry point of the issue that was not run is not verified. Say which one and 
 - Use Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `ci:`, `refactor:`).
 - Do not use `--force` on a shared branch, do not rewrite `main`'s history and do not skip hooks without a recorded reason.
 - The `chore: estrutura inicial do projeto` commit was made straight on local `main`. It was a one-time exception authorized by Filipe. Do not repeat it.
+- An issue with an outward-facing step on an archived repository names the whole sequence up front (unarchive, act, re-archive), so Filipe confirms it once.
 
 ## 6. Content rules
 
@@ -83,6 +84,7 @@ An entry point of the issue that was not run is not verified. Say which one and 
   3. Filipe's answer recorded in the issue.
 - A technical claim in a case points to a file or document in the project's repository, or to Filipe's answer. Every number has a source.
 - A gap in information is recorded in the issue. Do not fill it with a guess.
+- An issue whose source is a LinkedIn page quotes the page's text in its body: agents cannot read LinkedIn.
 - A project description in the gallery goes in only if it comes from the old gallery or from the repository description on GitHub. Without a source, the card shows only title, tag and link.
 - **The CV PDF is the only downloadable résumé** (D-031): the PT and EN files live in the private assets repository, each pinned by its SHA-256 in `src/lib/cv.mjs`, and Filipe approves the exact file in the PR that changes a pin. The published PDF has no phone number. There is no HTML résumé page.
 - No phone number on the site.
