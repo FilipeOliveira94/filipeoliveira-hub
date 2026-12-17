@@ -1,7 +1,7 @@
 // Search metadata shared by the page head, the sitemap and robots.txt written
 // at build time, and scripts/check-seo.mjs (I-17). Plain JS so the Astro
 // integration in astro.config.mjs and the check scripts import it directly.
-import { alternates } from './lang.ts';
+import { alternates, langOf } from './lang.ts';
 import { joinBase } from './paths.ts';
 
 export const SITE_NAME = 'Filipe Oliveira';
@@ -20,6 +20,20 @@ export const NOINDEX_PATHS = ['/brand/', '/en/brand/'];
  * lockup of that language by src/pages/og.png.ts and src/pages/en/og.png.ts.
  */
 export const OG_IMAGE = { path: { 'pt-BR': '/og.png', en: '/en/og.png' }, width: 1200, height: 630 };
+
+/**
+ * Pages with their own Open Graph image (HUB-38): each case study and the
+ * projects page. The image sits at the page's path plus og.png, made by the
+ * og.png.ts route next to the page.
+ */
+const OWN_OG_IMAGE = [/^(\/en)?\/cases\/[^/]+\/$/, /^\/projetos\/$/, /^\/en\/projects\/$/];
+
+/** The site path of a page's Open Graph image: its own, or its language's default. */
+export function ogImagePath(sitePath) {
+  const path = withSlash(sitePath);
+  if (OWN_OG_IMAGE.some((re) => re.test(path))) return `${path}og.png`;
+  return OG_IMAGE.path[langOf(path)];
+}
 
 /** Pages GitHub Pages serves for any path, never listed in the sitemap. */
 const NOT_ROUTES = new Set(['404.html']);

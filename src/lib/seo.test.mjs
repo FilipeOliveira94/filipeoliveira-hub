@@ -5,6 +5,7 @@ import {
   absoluteUrl,
   isNoindexPath,
   jsonLd,
+  ogImagePath,
   ogLocale,
   robotsContent,
   robotsTxt,
@@ -80,4 +81,13 @@ test('inline JSON cannot close its script tag', () => {
   const out = scriptJson({ a: '</script><script>alert(1)</script>' });
   assert.ok(!out.includes('<'));
   assert.deepEqual(JSON.parse(out), { a: '</script><script>alert(1)</script>' });
+});
+
+test('a case study and the projects page have their own Open Graph image; other pages use the language default', () => {
+  assert.equal(ogImagePath('/cases/open-data-platform/'), '/cases/open-data-platform/og.png');
+  assert.equal(ogImagePath('/en/cases/open-data-platform'), '/en/cases/open-data-platform/og.png');
+  assert.equal(ogImagePath('/projetos/'), '/projetos/og.png');
+  assert.equal(ogImagePath('/en/projects/'), '/en/projects/og.png');
+  for (const p of ['/', '/cases/', '/brand/', '/projects/']) assert.equal(ogImagePath(p), '/og.png', p);
+  for (const p of ['/en/', '/en/cases/', '/en/brand/', '/en/projetos/']) assert.equal(ogImagePath(p), '/en/og.png', p);
 });

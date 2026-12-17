@@ -25,7 +25,7 @@ const groups = [
 ].map((g) => ({ ...g, items: published.filter((p) => p.group === g.id) }));
 ---
 
-<BaseLayout title={`${t.projects} — Filipe Oliveira`} description={t.projectsIntro}>
+<BaseLayout title={`${t.projects} — Filipe Oliveira`} description={t.projectsIntro} ogImageAlt={`${t.projects}: ${t.projectsIntro}`}>
   <h1>{t.projects}</h1>
   <p class="intro">
     {t.projectsIntro}{' '}
