@@ -4,14 +4,15 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 
 | Project | Current |
 | --- | --- |
-| Last updated | 2026-12-17 (America/Sao_Paulo). Font-swap layout shift fixed on the cases index (HUB-61) |
+| Last updated | 2026-12-17 (America/Sao_Paulo). Analytics dropped (HUB-36, D-016 rejected); font-swap layout shift fixed on the cases index (HUB-61) |
 
 ## Now
 
 - **Open milestones:** [v0.4.0 Found and measured](https://github.com/FilipeOliveira94/filipeoliveira-hub/milestone/2) (current). v0.3.0 Portfolio ready to share is delivered ([`CHANGELOG.md`](CHANGELOG.md)).
 - **Live:** `https://filipeoliveira-hub.com.br` (PT at the root, EN under `/en/`), deployed from `main` by `deploy.yml`: the home page with the hero, the photos, the years in data and in data engineering (D-030), the experience with its CV details, the case highlight and the skills by relevance; the CV PDF in PT and EN, linked from the hero and the footer (D-031); the projects page; the cases index with the open-data-platform case and two short professional cases (Databricks migration, customer-profiling lakehouse). Every page but the brand sample is indexable since the release (HUB-31).
-- **In progress:** [HUB-39](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/39) (archive the old portfolio, after the release deploys).
-- **Next:** the rest of v0.4.0: [HUB-37](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/37) (Search Console), [HUB-36](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/36) (analytics), [HUB-38](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/38) (per-page Open Graph image).
+- **Old portfolio:** its GitHub Pages site is unpublished and the `filipe-portfolio` repository is archived (HUB-39). The repository stays public as a content source (D-007).
+- **In progress:** none.
+- **Next:** the rest of v0.4.0: [HUB-37](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/37) (Search Console), [HUB-38](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/38) (per-page Open Graph image).
 
 ## Health
 
