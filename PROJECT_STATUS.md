@@ -4,7 +4,7 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 
 | Project | Current |
 | --- | --- |
-| Last updated | 2026-12-07 (America/Sao_Paulo). Old portfolio unpublished and archived (HUB-39) |
+| Last updated | 2026-12-17 (America/Sao_Paulo). Analytics dropped (HUB-36, D-016 rejected) |
 
 ## Now
 
@@ -12,7 +12,7 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 - **Live:** `https://filipeoliveira-hub.com.br` (PT at the root, EN under `/en/`), deployed from `main` by `deploy.yml`: the home page with the hero, the photos, the years in data and in data engineering (D-030), the experience with its CV details, the case highlight and the skills by relevance; the CV PDF in PT and EN, linked from the hero and the footer (D-031); the projects page; the cases index with the open-data-platform case and two short professional cases (Databricks migration, customer-profiling lakehouse). Every page but the brand sample is indexable since the release (HUB-31).
 - **Old portfolio:** its GitHub Pages site is unpublished and the `filipe-portfolio` repository is archived (HUB-39). The repository stays public as a content source (D-007).
 - **In progress:** none.
-- **Next:** the rest of v0.4.0: [HUB-37](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/37) (Search Console), [HUB-36](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/36) (analytics), [HUB-38](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/38) (per-page Open Graph image).
+- **Next:** the rest of v0.4.0: [HUB-37](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/37) (Search Console), [HUB-38](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/38) (per-page Open Graph image).
 
 ## Health
 
