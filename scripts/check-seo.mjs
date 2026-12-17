@@ -6,7 +6,8 @@
 // - a page lacks a single canonical link on SITE_URL with its own path, or an
 //   og:url equal to it;
 // - a page lacks an Open Graph tag or the Twitter card, or its og:image is not
-//   a file of the build;
+//   the one ogImagePath gives it (HUB-38), not a file of the build, or not
+//   1200×630;
 // - a page's JSON-LD does not parse or has no schema.org @context and @type;
 // - a page of NOINDEX_PATHS (src/lib/seo.mjs) has no noindex;
 // - sitemap.xml does not list exactly the indexable pages of dist/;
@@ -15,8 +16,18 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { htmlPages, normalizeBase, resolveFile } from './lib/dist.mjs';
-import { OG_IMAGE, absoluteUrl, isNoindexPath, sitePathOfPage, sitemapPages } from '../src/lib/seo.mjs';
-import { langOf } from '../src/lib/lang.ts';
+import sharp from 'sharp';
+import { OG_IMAGE, absoluteUrl, isNoindexPath, ogImagePath, sitePathOfPage, sitemapPages } from '../src/lib/seo.mjs';
+
+/** The width×height of an image file, or "not an image". */
+async function imageSize(file) {
+  try {
+    const { width, height } = await sharp(file).metadata();
+    return `${width}×${height}`;
+  } catch {
+    return 'not an image';
+  }
+}
 
 const DEFAULT_SITE = 'http://localhost:4321';
 const EXEMPT_PAGES = new Set(['404.html']);
@@ -83,10 +94,15 @@ export async function checkSeo(distDir, site = DEFAULT_SITE, basePath = '/') {
     const image = prop('og:image');
     if (image) {
       const prefix = absoluteUrl(site, base, '/');
-      const want = absoluteUrl(site, base, OG_IMAGE.path[langOf(sitePath)]);
+      const want = absoluteUrl(site, base, ogImagePath(sitePath));
+      const file = image === want && image.startsWith(prefix) ? await resolveFile(distDir, `/${image.slice(prefix.length)}`) : null;
       if (image !== want) errors.push(`${page}: og:image ${image} should be ${want}`);
       else if (!image.startsWith(prefix)) errors.push(`${page}: og:image ${image} is not on ${prefix}`);
-      else if (!(await resolveFile(distDir, `/${image.slice(prefix.length)}`))) errors.push(`${page}: og:image ${image} is not in the build`);
+      else if (!file) errors.push(`${page}: og:image ${image} is not in the build`);
+      else {
+        const size = await imageSize(file);
+        if (size !== `${OG_IMAGE.width}×${OG_IMAGE.height}`) errors.push(`${page}: og:image ${image} is ${size}, not ${OG_IMAGE.width}×${OG_IMAGE.height}`);
+      }
     }
     if (!metas.some((m) => m.name === 'twitter:card' && m.content)) errors.push(`${page}: no twitter:card`);
 

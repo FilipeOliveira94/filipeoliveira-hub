@@ -28,7 +28,7 @@ if (errors.length > 0) {
 const linkLabel = { repo: t.linkRepo, report: t.linkReport, live: t.linkLive };
 ---
 
-<BaseLayout title={`${data.title} — Filipe Oliveira`} description={data.summary}>
+<BaseLayout title={`${data.title} — Filipe Oliveira`} description={data.summary} ogImageAlt={`${t.linkCase}: ${data.title}`}>
   <article class="case">
     <header>
       <h1>{data.title}</h1>

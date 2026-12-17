@@ -12,9 +12,11 @@ interface Props {
   description: string;
   /** The header overlays the hero (home page, I-11). */
   overlayHeader?: boolean;
+  /** The alt text of a page's own Open Graph image (HUB-38): the text it shows. */
+  ogImageAlt?: string;
 }
 
-const { title, description, overlayHeader = false } = Astro.props;
+const { title, description, overlayHeader = false, ogImageAlt } = Astro.props;
 const sitePath = sitePathOf(Astro.url.pathname, import.meta.env.BASE_URL);
 const lang = langOf(sitePath);
 ---
@@ -22,7 +24,7 @@ const lang = langOf(sitePath);
 <!doctype html>
 <html lang={lang}>
   <head>
-    <BaseHead title={title} description={description} sitePath={sitePath} />
+    <BaseHead title={title} description={description} sitePath={sitePath} ogImageAlt={ogImageAlt} />
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang).skip}</a>
