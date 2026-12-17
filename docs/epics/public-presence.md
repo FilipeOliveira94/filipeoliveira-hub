@@ -12,6 +12,7 @@ How people outside the site find it, preview it and reach it, and how those visi
 - 2026-11-15: analytics with GoatCounter: no cookies, open source, and it measures outbound clicks (D-016).
 - 2026-11-25: the domain `filipeoliveira-hub.com.br` is set on GitHub Pages; the `github.io` URL redirects to it (D-026, I-23 PR #10).
 - 2026-11-29: canonical, `hreflang`, static Open Graph images per language, sitemap, `robots.txt` and JSON-LD (I-17, PR #23); validator.schema.org reports 0 errors and 0 warnings on `/` and `/en/` (`docs/history/status-log.md`).
+- 2026-12-07: the old portfolio's GitHub Pages site is unpublished, so `filipeoliveira94.github.io/filipe-portfolio/` answers 404, and the `filipe-portfolio` repository stays archived and public as a content source (D-007, HUB-39). GitHub refuses to delete Pages on an archived repository (HTTP 409), so the repository was unarchived, its Pages site deleted and the repository archived again.
 
 ## Reports
 
