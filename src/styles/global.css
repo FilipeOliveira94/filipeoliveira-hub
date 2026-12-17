@@ -27,6 +27,36 @@
   src: url('../assets/brand/fonts/urbanist-latin-700-normal.woff2') format('woff2');
 }
 
+/*
+ * Metric-matched fallbacks (HUB-61): a local Arial-metric face scaled to
+ * Urbanist's widths and line box, shown until the web font arrives, so the
+ * swap does not reflow text (CLS, D-014). Arial, Liberation Sans and
+ * Helvetica share Arial's metrics. size-adjust is Urbanist's average advance
+ * over Liberation Sans's on mixed PT/EN text; the overrides are Urbanist's
+ * ascent (1900/2000), descent (500/2000) and line gap (0), divided by it.
+ */
+@font-face {
+  font-family: 'Urbanist Fallback';
+  font-style: normal;
+  font-weight: 500;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Helvetica');
+  size-adjust: 98.92%;
+  ascent-override: 96.03%;
+  descent-override: 25.27%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Urbanist Fallback';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Helvetica Bold');
+  size-adjust: 95.48%;
+  ascent-override: 99.49%;
+  descent-override: 26.18%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light dark;
 
@@ -44,7 +74,7 @@
   --color-dot: var(--fi-dot);
 
   /* Type: Urbanist 500 for text, 700 for headings and the name (DESIGN.md). */
-  --font-sans: 'Urbanist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Urbanist', 'Urbanist Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --weight-regular: 500;
   --weight-bold: 700;

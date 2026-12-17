@@ -4,7 +4,7 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 
 | Project | Current |
 | --- | --- |
-| Last updated | 2026-12-17 (America/Sao_Paulo). Analytics dropped (HUB-36, D-016 rejected) |
+| Last updated | 2026-12-17 (America/Sao_Paulo). Analytics dropped (HUB-36, D-016 rejected); font-swap layout shift fixed on the cases index (HUB-61) |
 
 ## Now
 
@@ -30,7 +30,7 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 
 ## Known limits
 
-- CLS on the PT cases index measured 0.107 at the release, over the 0.1 budget, from the web font swap ([HUB-61](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/61)). Core Web Vitals so far are Lighthouse lab values; field data comes with HUB-37.
+- Core Web Vitals so far are Lighthouse lab values; field data comes with HUB-37.
 - `ASSETS_RELEASE_TOKEN` (hero videos) is a fine-grained token with an expiry date; when it expires, the build fails until Filipe renews it (ADR-0001 addendum).
 - The image check guards paths and file contents, not intent: a photo saved in an allowed directory passes it. Review stays the guard there.
 - The repository is public: drafts, and anything written in an issue, are visible even with `draft: true`.
