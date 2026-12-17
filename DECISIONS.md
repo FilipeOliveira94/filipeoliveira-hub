@@ -37,7 +37,7 @@ Short index of the settled decisions for filipeoliveira-hub. The sources are the
 | D-013 | Project gallery | Two groups: data engineering ("Engenharia de dados") featured and analysis and ML ("Análise e ML") below. A description only with a source (the old gallery or the repository description on GitHub). Where the old link diverges from the current repository, `links` points to the current one and `legacyLinks` keeps the old one. The gallery keeps the notice that the projects' data is fictitious. Superseded by D-029 | — | `superseded` | Plan §4, I-15 |
 | D-014 | Quality | Lighthouse ≥ 95 in accessibility, best practices and SEO, zero axe violations and zero broken internal links in CI. The Lighthouse performance score is reported and does not fail a PR (revised 2026-11-25: the score varies between CI runs and the first fold has a video); Core Web Vitals "good" on mobile stays the target, checked at the release (I-18). Accessibility WCAG 2.2 AA. Budget: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, JS ≤ 50 KB per page | `lighthouserc.cjs` fails below 0.95 in accessibility, best practices and SEO; `scripts/check-axe.mjs` in light and dark; `scripts/check-links.mjs`; performance in the job summary (I-04); since the release the SEO gate includes `is-crawlable` on every page but the brand sample (HUB-31) | `approved` | Plan §1, §5 |
 | D-015 | PR checks and deploy | The PR runs `astro check`, build, link check, axe and Lighthouse CI. `main` publishes with `actions/deploy-pages` | The `build` job of `deploy.yml` runs them on every PR and before each deploy of `main` (I-01, I-04) | `approved` | Plan §6 |
-| D-016 | Analytics | GoatCounter, in phase 4 (I-24). Free for personal use, no cookies, open source, and it measures outbound clicks. Plausible is paid; Cloudflare Web Analytics does not measure those clicks. Outside the MVP | — | `approved` | Plan §6 |
+| D-016 | Analytics | GoatCounter, in phase 4 (I-24). Free for personal use, no cookies, open source, and it measures outbound clicks. Plausible is paid; Cloudflare Web Analytics does not measure those clicks. Outside the MVP. Rejected on 2026-12-17: any visitor analytics sends visitor IPs to a third party, and Filipe does not want the LGPD handling that brings. The site has no analytics script; Search Console (HUB-37) measures how people find it | — | `rejected` | Plan §6; Filipe's answer in HUB-36 |
 | D-017 | Domain | `filipeoliveira-hub.com.br` only in phase 4 (I-23), after the purchase. Until then the site stays on the GitHub Pages URL. Outside the MVP. Superseded by D-026 | — | `superseded` | Plan §6 |
 | D-018 | MVP scope | See the "Scope" section below | — | `approved` | Plan §2 |
 | D-019 | Workflow | Branch + PR per issue from phase 0. Claude in T3 Code plans, implements on a new branch from an up-to-date `main`, runs the checks, commits, pushes the branch and opens the PR with a summary; it never merges. Filipe reviews the PR, merges it and deletes the branch. No double approval. No PO or Reviewer bots; agent workflow profile `solo` (no review subagents). Each issue's size and risk decide whether the plan stops for approval. Replies, code and docs in English. Conventional Commits | Rules in `AGENTS.md` | `approved` | Filipe's instruction, 2026-11-15; revised on 2026-11-19, on 2026-11-20 (simplified flow) and on 2026-11-24 (bots removed) |
@@ -73,7 +73,7 @@ Short index of the settled decisions for filipeoliveira-hub. The sources are the
 
 - Detailed professional experience page and client project sheets.
 - Full case studies of A Conta and PedsLetter.
-- Blog, analytics and per-page Open Graph images.
+- Blog and per-page Open Graph images.
 - Microsoft Fabric Data Engineer certification, only after it is issued.
 
 **Removed from the plan:**
@@ -82,6 +82,7 @@ Short index of the settled decisions for filipeoliveira-hub. The sources are the
 - `opendatasus_flu_analysis`, `agent-config` and the old portfolio as gallery items.
 - The phone number, and, on the site pages, the Hadoop/Spark and Django courses listed with the certifications in the CV.
 - Mermaid with Playwright in the build, and the dark theme as a later issue.
+- Visitor analytics (D-016, HUB-36): no LGPD handling for visitor data.
 
 ## How to record a new decision
 
