@@ -153,12 +153,15 @@ export const experienceSchema = z
   })
   .refine((e) => e.end === null || e.end >= e.start, { message: 'end is before start', path: ['end'] });
 
+// The public page that verifies a certification or a language level (HUB-71).
+const credential = z.string().regex(/^https:\/\/\S+$/, 'Use an https:// URL').optional();
+
 /** An entry of skills.yaml: a skill group, a certification, education or a language (I-16). */
 export const skillSchema = z.discriminatedUnion('type', [
   // `featured` (HUB-54): the group shown open above the others, which fold.
   z.strictObject({ id: slug, type: z.literal('group'), name: bilingual, featured: z.boolean().default(false), items: z.array(text).min(1), source }),
   // Only the year obtained is shown (I-16).
-  z.strictObject({ id: slug, type: z.literal('certification'), name: text, issuer: text, year, source }),
+  z.strictObject({ id: slug, type: z.literal('certification'), name: text, issuer: text, year, url: credential, source }),
   z
     .strictObject({
       id: slug,
@@ -170,7 +173,7 @@ export const skillSchema = z.discriminatedUnion('type', [
       source,
     })
     .refine((e) => e.end === null || e.end >= e.start, { message: 'end is before start', path: ['end'] }),
-  z.strictObject({ id: slug, type: z.literal('language'), name: bilingual, level: bilingual, source }),
+  z.strictObject({ id: slug, type: z.literal('language'), name: bilingual, level: bilingual, url: credential, source }),
 ]);
 
 const LANGS: Record<string, string> = { pt: 'en', en: 'pt' };

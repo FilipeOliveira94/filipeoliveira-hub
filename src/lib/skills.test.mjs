@@ -121,6 +121,21 @@ test('the four CV certifications and the issued Fabric one, with only the year o
   );
 });
 
+test('each certification and English link to their public credential (HUB-71)', () => {
+  assert.deepEqual(
+    entries.filter((e) => e.url).map((e) => [e.id, e.url]),
+    [
+      ['aws-cloud-practitioner', 'https://www.credly.com/badges/a4ffdbcb-9501-42db-b283-34a870bbd373/public_url'],
+      ['gcp-professional-cloud-architect', 'https://www.credly.com/badges/34b8311a-5aee-4f3c-a94e-6bf7b8ce8842/public_url'],
+      ['gcp-associate-cloud-engineer', 'https://www.credly.com/badges/0553aa29-6446-42dc-a819-b5feb0de953c/public_url'],
+      ['gcp-cloud-digital-leader', 'https://www.credly.com/badges/96c4333c-2c63-46f8-a1ac-a596b23d40d3/public_url'],
+      ['microsoft-fabric-data-engineer', 'https://learn.microsoft.com/users/filipeoliveira-94/credentials/6d96cc8c6faac023'],
+      ['english', 'https://cert.efset.org/en/Jhz68a'],
+    ],
+  );
+  for (const e of entries) assert.ok(!e.url?.includes('linkedin'), `${e.id}: drop the LinkedIn tracking from the URL`);
+});
+
 test('no course from the certifications list (D-012)', () => {
   const all = JSON.stringify(entries.filter((e) => e.type !== 'group'));
   for (const banned of ['Hadoop', 'Django', 'Alura']) {

@@ -18,6 +18,7 @@ Filipe's CV-derived profile on the home page: experience, skills, education, cer
 - 2026-12-04: the case highlight comes before the skills; the skills follow the relevance order Filipe approved, 12 featured and the rest in one closed "More skills" block (HUB-54).
 - 2026-12-02: the CV goes on the site as a PDF in PT and EN, linked from the hero and the footer, from the private assets repository with a SHA-256 pin per file (D-031, HUB-55). D-006 is superseded for the PDF; the HTML résumé page stays out.
 - 2026-12-18: the Microsoft Fabric Data Engineer Associate certification (2026, issuer Microsoft) joins the four CV ones; its source is the issued Microsoft Learn credential, as Filipe gave it, since the CV predates it (D-012, HUB-52).
+- 2026-12-18: each certification's name, and English, link to the public credential that verifies it (Credly, Microsoft Learn, EF SET), with the URLs Filipe gave from his LinkedIn profile; the page still shows only the year obtained (HUB-71).
 
 ## Reports
 
