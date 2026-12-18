@@ -14,17 +14,6 @@ Attributes only. Scope and acceptance live in each GitHub issue; order lives in 
 | projects-gallery | [HUB-49](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/49) | [docs/epics/projects-gallery.md](docs/epics/projects-gallery.md) |
 | profile | [HUB-50](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/50) | [docs/epics/profile.md](docs/epics/profile.md) |
 
-## v0.4.0 Found and measured
-
-Value: the site shows up in search and in link previews, visits and outbound clicks are measured, and the old portfolio no longer competes with it.
-
-| ID | Title | Epic | Type | Milestone | Expected/Seen Risk | Expected/Seen Size | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [HUB-36](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/36) | Analytics with GoatCounter | public-presence | visibility | v0.4.0 Found and measured | Med/- | Sm/- | Planned |
-| [HUB-37](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/37) | Search Console | public-presence | visibility | v0.4.0 Found and measured | Lo/- | Sm/- | Planned |
-| [HUB-38](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/38) | Per-page Open Graph image | public-presence | visibility | v0.4.0 Found and measured | Lo/- | Md/- | Planned |
-| [HUB-39](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/39) | Archive the old portfolio | public-presence | visibility | v0.4.0 Found and measured | Med/- | Sm/- | Planned |
-
 ## Later
 
 Unscheduled work, no milestone, by type.
@@ -49,9 +38,20 @@ Unscheduled work, no milestone, by type.
 
 | ID | Title | Epic | Type | Milestone | Expected/Seen Risk | Expected/Seen Size | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [HUB-61](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/61) | Font-swap layout shift on the cases index | site-quality | optimization | - | Lo/- | Sm/- | Planned |
+| [HUB-61](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/61) | Font-swap layout shift on the cases index | site-quality | optimization | - | Lo/Lo | Sm/Sm | Planned |
 
 ## Delivered
+
+### v0.4.0 Found and measured
+
+Value: the site shows up in search and in link previews, Search Console measures how search finds it, and the old portfolio no longer competes with it. Visitor analytics was withdrawn (HUB-36, D-016 rejected), so visits and outbound clicks are not counted. Release notes in [`CHANGELOG.md`](CHANGELOG.md).
+
+| ID | Title | Epic | Type | Milestone | Expected/Seen Risk | Expected/Seen Size | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [HUB-36](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/36) | Analytics with GoatCounter | public-presence | visibility | v0.4.0 Found and measured | Med/Lo | Sm/Sm | Withdrawn |
+| [HUB-37](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/37) | Search Console | public-presence | visibility | v0.4.0 Found and measured | Lo/Hi | Sm/Sm | Delivered |
+| [HUB-38](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/38) | Per-page Open Graph image | public-presence | visibility | v0.4.0 Found and measured | Lo/Lo | Md/Sm | Delivered |
+| [HUB-39](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/39) | Archive the old portfolio | public-presence | visibility | v0.4.0 Found and measured | Med/Med | Sm/Sm | Delivered |
 
 ### v0.3.0 Portfolio ready to share
 

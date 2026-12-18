@@ -4,15 +4,16 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 
 | Project | Current |
 | --- | --- |
-| Last updated | 2026-12-17 (America/Sao_Paulo). Analytics dropped (HUB-36, D-016 rejected); font-swap layout shift fixed on the cases index (HUB-61); per-page Open Graph images for the case studies and the projects page (HUB-38) |
+| Last updated | 2026-12-18 (America/Sao_Paulo). Search Console verified and the sitemap processed (HUB-37); v0.4.0 delivered |
 
 ## Now
 
-- **Open milestones:** [v0.4.0 Found and measured](https://github.com/FilipeOliveira94/filipeoliveira-hub/milestone/2) (current). v0.3.0 Portfolio ready to share is delivered ([`CHANGELOG.md`](CHANGELOG.md)).
+- **Open milestones:** none. v0.4.0 Found and measured is delivered ([`CHANGELOG.md`](CHANGELOG.md)).
+- **Search:** Google Search Console has a Domain property for `filipeoliveira-hub.com.br`, verified by a DNS TXT record at the zone root; removing that record unverifies it. `sitemap.xml` is submitted and processed (HUB-37).
 - **Live:** `https://filipeoliveira-hub.com.br` (PT at the root, EN under `/en/`), deployed from `main` by `deploy.yml`: the home page with the hero, the photos, the years in data and in data engineering (D-030), the experience with its CV details, the case highlight and the skills by relevance; the CV PDF in PT and EN, linked from the hero and the footer (D-031); the projects page; the cases index with the open-data-platform case and two short professional cases (Databricks migration, customer-profiling lakehouse). Every page but the brand sample is indexable since the release (HUB-31).
 - **Old portfolio:** its GitHub Pages site is unpublished and the `filipe-portfolio` repository is archived (HUB-39). The repository stays public as a content source (D-007).
 - **In progress:** none.
-- **Next:** the rest of v0.4.0: [HUB-37](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/37) (Search Console).
+- **Next:** Filipe picks the next milestone from the later work in [`ROADMAP.md`](ROADMAP.md).
 
 ## Health
 
@@ -30,7 +31,7 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 
 ## Known limits
 
-- Core Web Vitals so far are Lighthouse lab values; field data comes with HUB-37.
+- Core Web Vitals so far are Lighthouse lab values. Search Console shows field data only once Chrome's user report has enough visits to the site.
 - `ASSETS_RELEASE_TOKEN` (hero videos) is a fine-grained token with an expiry date; when it expires, the build fails until Filipe renews it (ADR-0001 addendum).
 - The image check guards paths and file contents, not intent: a photo saved in an allowed directory passes it. Review stays the guard there.
 - The repository is public: drafts, and anything written in an issue, are visible even with `draft: true`.
