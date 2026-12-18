@@ -34,12 +34,6 @@ Unscheduled work, no milestone, by type.
 | [HUB-35](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/35) | Blog with RSS | blog | planned | - | Lo/- | Md/- | Planned |
 | [HUB-52](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/52) | Add the Microsoft Fabric certification once issued | profile | planned | - | Lo/- | Sm/- | Planned |
 
-### Optimizations
-
-| ID | Title | Epic | Type | Milestone | Expected/Seen Risk | Expected/Seen Size | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [HUB-61](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/61) | Font-swap layout shift on the cases index | site-quality | optimization | - | Lo/Lo | Sm/Sm | Planned |
-
 ## Delivered
 
 ### v0.4.0 Found and measured
@@ -52,6 +46,7 @@ Value: the site shows up in search and in link previews, Search Console measures
 | [HUB-37](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/37) | Search Console | public-presence | visibility | v0.4.0 Found and measured | Lo/Hi | Sm/Sm | Delivered |
 | [HUB-38](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/38) | Per-page Open Graph image | public-presence | visibility | v0.4.0 Found and measured | Lo/Lo | Md/Sm | Delivered |
 | [HUB-39](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/39) | Archive the old portfolio | public-presence | visibility | v0.4.0 Found and measured | Med/Med | Sm/Sm | Delivered |
+| [HUB-61](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/61) | Font-swap layout shift on the cases index | site-quality | optimization | v0.4.0 Found and measured | Lo/Lo | Sm/Sm | Delivered |
 
 ### v0.3.0 Portfolio ready to share
 

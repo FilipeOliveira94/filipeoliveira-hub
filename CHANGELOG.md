@@ -9,6 +9,7 @@ Delivered 2026-12-17 to 2026-12-18.
 - Google Search Console watches the whole domain: `filipeoliveira-hub.com.br` is a Domain property verified by a DNS TXT record, and its sitemap is processed with all 12 pages found (HUB-37).
 - Links to a case study or the projects page now preview with their own card, made at build time from the page title (HUB-38).
 - The old portfolio no longer competes in search: its GitHub Pages site is unpublished and its repository archived (HUB-39).
+- The cases index no longer shifts when the web font loads (HUB-61).
 - Visitor analytics was dropped: the site counts no visits and sends no visitor data to a third party (HUB-36, D-016 rejected).
 
 ## v0.3.0 Portfolio ready to share
