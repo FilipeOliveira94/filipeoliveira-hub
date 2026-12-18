@@ -46,7 +46,10 @@ test('every entry passes the schema, cites a source and ids are unique', () => {
   for (const e of entries) {
     const result = skillSchema.safeParse(e);
     assert.equal(result.success, true, JSON.stringify(result.error?.issues));
-    assert.match(e.source, /^CV\b/);
+    // The Fabric certification is newer than the CV: its source is the issued
+    // credential, as Filipe gave it in HUB-52 (D-012).
+    if (e.id === 'microsoft-fabric-data-engineer') assert.equal(e.source, "Microsoft Learn credential (Filipe's answer in HUB-52)");
+    else assert.match(e.source, /^CV\b/);
   }
   assert.equal(new Set(entries.map((e) => e.id)).size, entries.length);
 });
@@ -105,7 +108,7 @@ test('the skill groups, in PT and EN', () => {
   }
 });
 
-test('the four CV certifications, with only the year obtained (D-012)', () => {
+test('the four CV certifications and the issued Fabric one, with only the year obtained (D-012, HUB-52)', () => {
   assert.deepEqual(
     ofType('certification').map((c) => [c.name, c.issuer, c.year]),
     [
@@ -113,13 +116,14 @@ test('the four CV certifications, with only the year obtained (D-012)', () => {
       ['Professional Cloud Architect', 'Google Cloud', 2024],
       ['Associate Cloud Engineer', 'Google Cloud', 2023],
       ['Cloud Digital Leader', 'Google Cloud', 2023],
+      ['Fabric Data Engineer Associate', 'Microsoft', 2026],
     ],
   );
 });
 
-test('no course from the certifications list and no Fabric certification (D-012)', () => {
+test('no course from the certifications list (D-012)', () => {
   const all = JSON.stringify(entries.filter((e) => e.type !== 'group'));
-  for (const banned of ['Hadoop', 'Django', 'Alura', 'Fabric']) {
+  for (const banned of ['Hadoop', 'Django', 'Alura']) {
     assert.ok(!all.includes(banned), `"${banned}" must stay off the site`);
   }
 });

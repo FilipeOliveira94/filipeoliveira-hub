@@ -162,6 +162,12 @@
   issuer: Google Cloud
   year: 2023
   source: CV
+- id: microsoft-fabric-data-engineer
+  type: certification
+  name: Fabric Data Engineer Associate
+  issuer: Microsoft
+  year: 2026
+  source: Microsoft Learn credential (Filipe's answer in HUB-52)
 - id: dnc-data
   type: education
   institution: Escola DNC
