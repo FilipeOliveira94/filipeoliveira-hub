@@ -13,6 +13,7 @@ Cases and sheets of employer and client work, written only from Filipe's answers
 - 2026-11-25: Filipe approves each case before it is published; until then its diagram drafts stay in the private assets repository (D-027).
 - 2026-12-06: Filipe's answers go in the issue's T3 thread, not on the public issue; the case sources file records only what the page publishes (HUB-30, D-028). Drafts were reviewed rendered in the thread and committed only after his approval.
 - 2026-12-06: the MVP cases are the Databricks migration (`fiber-optic-isp`) and the customer-profiling lakehouse (`email-marketing-platform`), both at Stack Tecnologias, which approved being named. No company numbers, table, source or company names, or what the process was for (HUB-30).
+- 2026-12-18: the deeper versions are dropped: the detailed experience page (HUB-32) for its confidentiality and content-claims risk, and the client project sheets (HUB-33) with it. Both and this epic are closed as not planned; the short cases of HUB-30 are the professional cases (Filipe).
 
 ## Reports
 
