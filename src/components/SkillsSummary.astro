@@ -2,6 +2,8 @@
 // Skills, certifications, education and languages (I-16), from skills.yaml:
 // Filipe's CV and his answers, pinned by src/lib/skills.test.mjs. Each group
 // lists its items as tags; certifications show only the year obtained (D-012).
+// A certification or language with a `url` links its name to the public
+// credential that verifies it (HUB-71).
 // HUB-54: the featured group (the top skills by relevance) is always visible;
 // the other groups sit in one closed "More skills" block, on every width.
 // scripts/check-home.mjs fails the build when the section is missing.
@@ -74,7 +76,7 @@ const languages = all.filter((s) => s.type === 'language');
             <ul class="list">
               {certifications.map((c) => (
                 <li>
-                  <span class="name">{c.name}</span>
+                  <span class="name">{c.url ? <a href={c.url}>{c.name}</a> : c.name}</span>
                   <span class="muted">
                     {c.issuer} · {c.year}
                   </span>
@@ -108,7 +110,7 @@ const languages = all.filter((s) => s.type === 'language');
             <ul class="list">
               {languages.map((l) => (
                 <li>
-                  <span class="name">{pick(l.name)}</span>
+                  <span class="name">{l.url ? <a href={l.url}>{pick(l.name)}</a> : pick(l.name)}</span>
                   <span class="muted">{pick(l.level)}</span>
                 </li>
               ))}

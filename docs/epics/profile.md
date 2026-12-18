@@ -17,6 +17,8 @@ Filipe's CV-derived profile on the home page: experience, skills, education, cer
 - 2026-12-04: each experience entry opens to its CV description and bullets, word for word (the two internships: Filipe's LinkedIn text), with one CV number before it opens and links to the projects page (HUB-54).
 - 2026-12-04: the case highlight comes before the skills; the skills follow the relevance order Filipe approved, 12 featured and the rest in one closed "More skills" block (HUB-54).
 - 2026-12-02: the CV goes on the site as a PDF in PT and EN, linked from the hero and the footer, from the private assets repository with a SHA-256 pin per file (D-031, HUB-55). D-006 is superseded for the PDF; the HTML résumé page stays out.
+- 2026-12-18: the Microsoft Fabric Data Engineer Associate certification (2026, issuer Microsoft) joins the four CV ones; its source is the issued Microsoft Learn credential, as Filipe gave it, since the CV predates it (D-012, HUB-52).
+- 2026-12-18: each certification's name, and English, link to the public credential that verifies it (Credly, Microsoft Learn, EF SET), with the URLs Filipe gave from his LinkedIn profile; the page still shows only the year obtained (HUB-71).
 
 ## Reports
 
@@ -33,7 +35,6 @@ None yet.
 
 ## Limitations
 
-- The Microsoft Fabric certification goes in only once it is issued.
 - The CV PDF is Filipe's document as he gave it, minus the phone line: it lists the certifications' expiry and the Hadoop/Spark and Django courses, which the site pages leave out (D-012).
 - Updating the CV takes two steps: the new files in the assets repository's `cv/`, then a PR here that changes their pins in `src/lib/cv.mjs`. Until that PR merges, the build fails on the new files.
 - A PDF cannot carry `noindex`, so search engines may index the CV before HUB-31 removes `noindex` from the pages (Filipe's choice in HUB-55).

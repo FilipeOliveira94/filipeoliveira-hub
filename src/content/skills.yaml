@@ -143,25 +143,36 @@
   name: AWS Certified Cloud Practitioner
   issuer: AWS
   year: 2023
+  url: https://www.credly.com/badges/a4ffdbcb-9501-42db-b283-34a870bbd373/public_url
   source: CV
 - id: gcp-professional-cloud-architect
   type: certification
   name: Professional Cloud Architect
   issuer: Google Cloud
   year: 2024
+  url: https://www.credly.com/badges/34b8311a-5aee-4f3c-a94e-6bf7b8ce8842/public_url
   source: CV
 - id: gcp-associate-cloud-engineer
   type: certification
   name: Associate Cloud Engineer
   issuer: Google Cloud
   year: 2023
+  url: https://www.credly.com/badges/0553aa29-6446-42dc-a819-b5feb0de953c/public_url
   source: CV
 - id: gcp-cloud-digital-leader
   type: certification
   name: Cloud Digital Leader
   issuer: Google Cloud
   year: 2023
+  url: https://www.credly.com/badges/96c4333c-2c63-46f8-a1ac-a596b23d40d3/public_url
   source: CV
+- id: microsoft-fabric-data-engineer
+  type: certification
+  name: Fabric Data Engineer Associate
+  issuer: Microsoft
+  year: 2026
+  url: https://learn.microsoft.com/users/filipeoliveira-94/credentials/6d96cc8c6faac023
+  source: Microsoft Learn credential (Filipe's answer in HUB-52)
 - id: dnc-data
   type: education
   institution: Escola DNC
@@ -192,4 +203,5 @@
   type: language
   name: { pt: Inglês, en: English }
   level: { pt: Avançado, en: Advanced }
+  url: https://cert.efset.org/en/Jhz68a
   source: CV
