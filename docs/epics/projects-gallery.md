@@ -17,6 +17,7 @@ The projects page, whose cards show each project with a sourced description, an 
 ## Reports
 
 - 2026-11-29: every link tested in I-15; both Data Studio dashboards answer HTTP 200 but show a credentials error on every chart (`docs/history/ROADMAP-phases.md`, "I-15 results").
+- 2026-12-18: Filipe reconnected both dashboards' data source in Data Studio; opened logged out, every chart of Course Sales and IT Management loads, with no credentials error (HUB-51).
 
 ## User feedback
 

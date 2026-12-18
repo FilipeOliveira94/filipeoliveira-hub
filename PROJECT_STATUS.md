@@ -4,7 +4,7 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 
 | Project | Current |
 | --- | --- |
-| Last updated | 2026-12-18 (America/Sao_Paulo). The Microsoft Fabric certification on the home page (HUB-52) |
+| Last updated | 2026-12-18 (America/Sao_Paulo). The Microsoft Fabric certification on the home page, every certification linked to its public credential (HUB-52, HUB-71); Data Studio dashboards reconnected (HUB-51); blog and detailed professional pages dropped; AWS certification planned (HUB-69) |
 
 ## Now
 
@@ -26,7 +26,6 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 ## Waiting on Filipe
 
 - [HUB-34](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/34): links and material for the A Conta and PedsLetter cases.
-- [HUB-51](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/51): reconnect the Data Studio source of the Course Sales and IT Management dashboards.
 - [PR #26](https://github.com/FilipeOliveira94/filipeoliveira-hub/pull/26): close it unmerged; its evidence is now in `docs/history/status-log.md`.
 
 ## Known limits

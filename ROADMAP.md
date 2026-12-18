@@ -22,17 +22,18 @@ Unscheduled work, no milestone, by type.
 
 | ID | Title | Epic | Type | Milestone | Expected/Seen Risk | Expected/Seen Size | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [HUB-51](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/51) | Reconnect the Data Studio dashboards on the projects page | projects-gallery | user-requested | - | Lo/- | Sm/- | Planned |
+| [HUB-51](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/51) | Reconnect the Data Studio dashboards on the projects page | projects-gallery | user-requested | - | Lo/Lo | Sm/Sm | Delivered |
 
 ### Planned Features
 
 | ID | Title | Epic | Type | Milestone | Expected/Seen Risk | Expected/Seen Size | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [HUB-32](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/32) | Detailed professional experience page | professional-cases | planned | - | Hi/- | Lg/- | Planned |
-| [HUB-33](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/33) | Professional and client project sheets | professional-cases | planned | - | Hi/- | Md/- | Planned |
+| [HUB-32](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/32) | Detailed professional experience page | professional-cases | planned | - | Hi/- | Lg/- | Withdrawn |
+| [HUB-33](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/33) | Professional and client project sheets | professional-cases | planned | - | Hi/- | Md/- | Withdrawn |
 | [HUB-34](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/34) | Case studies of A Conta and PedsLetter | project-cases | planned | - | Hi/- | Lg/- | Planned |
-| [HUB-35](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/35) | Blog with RSS | blog | planned | - | Lo/- | Md/- | Planned |
+| [HUB-35](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/35) | Blog with RSS | blog | planned | - | Lo/- | Md/- | Withdrawn |
 | [HUB-52](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/52) | Add the Microsoft Fabric certification once issued | profile | planned | - | Lo/- | Sm/- | Planned |
+| [HUB-69](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/69) | Add the AWS Data Engineer Associate certification once issued | profile | planned | - | Lo/- | Sm/- | Planned |
 | [HUB-71](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/71) | Link the certifications to their public credentials | profile | user-requested | - | Lo/- | Sm/- | Planned |
 
 ## Delivered
