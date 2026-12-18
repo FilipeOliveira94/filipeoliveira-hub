@@ -22,7 +22,7 @@ Unscheduled work, no milestone, by type.
 
 | ID | Title | Epic | Type | Milestone | Expected/Seen Risk | Expected/Seen Size | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [HUB-51](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/51) | Reconnect the Data Studio dashboards on the projects page | projects-gallery | user-requested | - | Lo/- | Sm/- | Planned |
+| [HUB-51](https://github.com/FilipeOliveira94/filipeoliveira-hub/issues/51) | Reconnect the Data Studio dashboards on the projects page | projects-gallery | user-requested | - | Lo/Lo | Sm/Sm | Delivered |
 
 ### Planned Features
 
