@@ -17,7 +17,7 @@ The site is static, built with Astro and published on GitHub Pages from `FilipeO
 | Role | Responsibility |
 | --- | --- |
 | Filipe | Project owner. Picks the issue, decides scope and content, answers the issues' questions, approves plans, reviews the PR and merges it (GitHub deletes the merged branch automatically). |
-| Claude in T3 Code (Claude Opus 5.5) | Per issue: checks the rating, plans, implements on a new branch from an up-to-date `main`, runs the checks, commits, pushes the branch and opens the PR with a summary. Never merges. |
+| Claude in T3 Code (Claude Opus) | Per issue: checks the rating, plans, implements on a new branch from an up-to-date `main`, runs the checks, commits, pushes the branch and opens the PR with a summary. Never merges. |
 
 There are no PO or Reviewer bots and no review subagents in this project (see "Agent workflow" below). An issue is delivered as an open PR with a summary; Filipe approves and merges it.
 
@@ -29,7 +29,7 @@ Language, size and risk, and model policy: `~/.agents/claude/workflow.md` (repo 
 - **ID prefix:** HUB
 - **Hi areas:** deploy, personal-data, agent-ci, content-claims, client-confidentiality
 - **Release notes:** CHANGELOG.md, English
-- **Profile:** solo. Claude Opus 5.5 plans and implements; no review subagents.
+- **Profile:** solo. Claude Opus plans and implements; no review subagents.
 - **Language:** English for everything; site content always in a PT and EN pair (§6).
 - **Hi risk here** (label `hi:<area>`): `deploy`: `deploy.yml` and its schedule, the assets deploy key and the release token (D-021), DNS and Pages settings, removing `noindex`. `personal-data`: anything that could publish a photo, a phone number, or a CV file other than the pinned, approved ones (D-031). `agent-ci`: `AGENTS.md`, `.claude/`, the PR checks (`pr-text.yml`, the `build` job) and the photo guard. `content-claims`: content claims or numbers without a source (§6). `client-confidentiality`: employer or client detail in cases, sheets or issue text (the repository is public).
 - **Model exceptions:** none
