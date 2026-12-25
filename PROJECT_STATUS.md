@@ -20,7 +20,7 @@ Current state only; no history (that is in PRs, [`CHANGELOG.md`](CHANGELOG.md) a
 | Area | State | Note |
 | --- | --- | --- |
 | CI | green | The `build` job of `deploy.yml` and `pr-text` on every PR; the last three runs on `main` passed (2026-12-02) |
-| Deploy | automatic | Every push to `main` and a weekly rebuild on Mondays at 09:00 UTC for the Fi grid |
+| Deploy | automatic | Every push to `main` and a weekly rebuild on Sundays at 09:00 UTC for the Fi grid |
 | Domain | live | `make domain` checks it; it reads the live site and is not in CI |
 
 ## Waiting on Filipe
